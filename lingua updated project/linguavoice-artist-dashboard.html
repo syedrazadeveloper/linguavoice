@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LinguaVoice — Artist Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#13120e;--ink2:#46453d;--ink3:#878068;--ink4:#b8b09a;
+  --bg:#f8f7f3;--bg2:#f1efea;--bg3:#e8e5de;
+  --w:#ffffff;
+  --b:#e0ddd4;--b2:#ccc9be;
+  --teal:#0b6b58;--tl:#e4f2ee;--tb:#9fd0c5;--td:#084e40;
+  --gold:#8c6d1f;--gl:#fdf5e0;--gb:#e8d08a;
+  --red:#b83232;--rl:#fdeaea;--rb:#f0a0a0;
+  --amber:#9a6500;--al:#fef3dc;--ab:#f5c842;
+  --green:#2d7a3a;--grl:#e8f5eb;--grb:#7ec48a;
+  --sidebar:240px;
+  --r1:5px;--r2:8px;--r3:12px;--r4:18px;--r5:24px;
+  --sh1:0 1px 3px rgba(0,0,0,.05);
+  --sh2:0 3px 12px rgba(0,0,0,.07);
+  --sh3:0 8px 30px rgba(0,0,0,.09);
+  --ff:'Playfair Display',Georgia,serif;
+  --fs:'DM Sans',system-ui,sans-serif;
+}
+html,body{height:100%;font-family:var(--fs);color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--fs);cursor:pointer}
+input,select,textarea{font-family:var(--fs)}
+img{display:block}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--ink);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;position:relative;z-index:10}
+.sb-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-logo-text{font-family:var(--ff);font-size:18px;color:#fff;letter-spacing:-.01em}
+.sb-logo-text b{color:var(--tb);font-weight:400}
+.sb-artist{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.sb-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:14px;color:#fff;flex-shrink:0}
+.sb-artist-name{font-size:13px;font-weight:500;color:rgba(255,255,255,.9)}
+.sb-artist-lang{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(13,107,88,.3);border:1px solid rgba(159,208,197,.2);color:var(--tb);font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-top:4px;letter-spacing:.04em}
+.sb-nav{padding:16px 0;flex:1}
+.sb-section{padding:6px 20px 4px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;position:relative;border:none;background:none;width:100%;text-align:left}
+.sb-item:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04)}
+.sb-item.active{color:#fff;background:rgba(255,255,255,.08)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--teal);border-radius:0 2px 2px 0}
+.sb-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.sb-item.active svg{opacity:1}
+.sb-badge-count{margin-left:auto;background:var(--teal);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px}
+.sb-status{padding:14px 20px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-online-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sb-online-label{font-size:12px;color:rgba(255,255,255,.5)}
+.toggle-wrap{position:relative;width:34px;height:19px}
+.toggle-wrap input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:rgba(255,255,255,.15);border-radius:10px;cursor:pointer;transition:background .2s}
+.toggle-wrap input:checked~.toggle-track{background:var(--teal)}
+.toggle-thumb{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s;pointer-events:none}
+.toggle-wrap input:checked~.toggle-track~.toggle-thumb{transform:translateX(15px)}
+.sb-goto{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.35);padding:6px 0;cursor:pointer;transition:color .15s}
+.sb-goto:hover{color:rgba(255,255,255,.7)}
+.sb-goto svg{width:13px;height:13px}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.topbar{height:58px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 28px;gap:16px;flex-shrink:0;position:sticky;top:0;z-index:5}
+.topbar-title{font-family:var(--ff);font-size:20px;font-weight:400;color:var(--ink);flex:1}
+.topbar-title span{color:var(--teal);font-style:italic}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid transparent;white-space:nowrap;line-height:1}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--b2)}.btn-ghost:hover{background:var(--bg2)}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn-teal:hover{background:var(--td)}
+.btn-ink{background:var(--ink);color:#fff;border-color:var(--ink)}.btn-ink:hover{background:#2a2820}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-danger{background:var(--rl);color:var(--red);border-color:var(--rb)}.btn-danger:hover{background:var(--rb)}
+.content{padding:28px;flex:1}
+
+/* ── PAGE SECTIONS ── */
+.page{display:none}.page.active{display:block}
+
+/* ── METRICS ROW ── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.metric{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:18px 20px;position:relative;overflow:hidden}
+.metric::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.metric.m-earn::after{background:linear-gradient(90deg,var(--teal),var(--tb))}
+.metric.m-orders::after{background:linear-gradient(90deg,var(--gold),var(--ab))}
+.metric.m-rate::after{background:linear-gradient(90deg,var(--green),var(--grb))}
+.metric.m-rating::after{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.metric-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:8px}
+.metric-value{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.metric-sub{font-size:12px;color:var(--ink3);margin-top:5px}
+.metric-sub .up{color:var(--green)}.metric-sub .dn{color:var(--red)}
+
+/* ── CARDS ── */
+.card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:20px}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:500;color:var(--ink)}
+.card-body{padding:20px}
+.card-2col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+
+/* ── ORDERS TABLE ── */
+.orders-table{width:100%;border-collapse:collapse}
+.orders-table th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);padding:8px 14px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}
+.orders-table td{padding:12px 14px;border-bottom:1px solid var(--bg2);vertical-align:middle;font-size:13px}
+.orders-table tr:last-child td{border-bottom:none}
+.orders-table tr:hover td{background:var(--bg)}
+.order-client{font-weight:500;color:var(--ink);display:block;margin-bottom:2px}
+.order-detail{font-size:12px;color:var(--ink3)}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.s-new{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}
+.s-progress{background:var(--al);color:var(--amber);border:1px solid var(--ab)}
+.s-review{background:var(--gl);color:var(--gold);border:1px solid var(--gb)}
+.s-done{background:var(--grl);color:var(--green);border:1px solid var(--grb)}
+.s-audition{background:#f0eaff;color:#6b35c4;border:1px solid #c9b3f0}
+.order-action{display:flex;gap:6px}
+
+/* ── ALERTS ── */
+.alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:var(--r2);margin-bottom:14px;font-size:13px;line-height:1.55}
+.alert svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.alert-teal{background:var(--tl);border:1px solid var(--tb);color:var(--td)}
+.alert-amber{background:var(--al);border:1px solid var(--ab);color:var(--amber)}
+.alert-red{background:var(--rl);border:1px solid var(--rb);color:var(--red)}
+
+/* ── FORM ELEMENTS ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{margin-bottom:14px}
+.form-group.full{grid-column:1/-1}
+.label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.input,.select,.textarea{width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:14px;color:var(--ink);background:var(--w);outline:none;transition:border-color .15s}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--teal)}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23878068' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+.textarea{resize:vertical;min-height:90px;line-height:1.55}
+.hint{font-size:12px;color:var(--ink3);margin-top:4px}
+.char-count{font-size:11px;color:var(--ink4);text-align:right;margin-top:2px}
+.form-section-title{font-size:13px;font-weight:600;color:var(--ink);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--b)}
+
+/* ── PRICING BUILDER ── */
+.pricing-grid{display:grid;gap:12px;margin-bottom:20px}
+.pricing-row{background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:14px 16px;display:grid;grid-template-columns:1fr 140px 120px;gap:12px;align-items:center}
+.pricing-row-label{font-size:13px;font-weight:500;color:var(--ink)}
+.pricing-row-desc{font-size:12px;color:var(--ink3)}
+.price-input-wrap{display:flex;align-items:center;border:1px solid var(--b2);border-radius:var(--r2);overflow:hidden;background:var(--w)}
+.price-currency{padding:9px 10px;font-size:13px;color:var(--ink3);background:var(--bg2);border-right:1px solid var(--b2);flex-shrink:0}
+.price-input{border:none;outline:none;padding:9px 10px;width:100%;font-size:14px;font-family:var(--fs);color:var(--ink)}
+.addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.addon-card{background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:14px}
+.addon-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.addon-name{font-size:13px;font-weight:500;color:var(--ink)}
+.addon-price-input{display:flex;align-items:center;gap:4px}
+
+/* ── DEMO MANAGER ── */
+.demo-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.demo-item{background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.demo-play-btn{width:34px;height:34px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s;border:none}
+.demo-play-btn:hover{background:var(--teal)}
+.demo-play-btn svg{width:10px;height:10px;fill:white;margin-left:2px}
+.demo-waveform{flex:1;height:28px;display:flex;align-items:center;gap:2px}
+.demo-waveform span{display:block;flex:1;background:var(--b2);border-radius:2px}
+.demo-meta{min-width:0}
+.demo-name{font-size:13px;font-weight:500;color:var(--ink)}
+.demo-tags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.demo-tag{font-size:11px;padding:1px 7px;border-radius:20px;background:var(--bg3);color:var(--ink2);border:1px solid var(--b)}
+.demo-tag.primary{background:var(--tl);color:var(--teal);border-color:var(--tb)}
+.upload-zone{border:1.5px dashed var(--b2);border-radius:var(--r3);padding:28px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg)}
+.upload-zone:hover{border-color:var(--teal);background:var(--tl)}
+.upload-icon{font-size:28px;margin-bottom:8px}
+.upload-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.upload-sub{font-size:13px;color:var(--ink3)}
+
+/* ── JOB ALERTS ── */
+.job-alert-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:12px;overflow:hidden;transition:all .2s}
+.job-alert-card:hover{box-shadow:var(--sh2);border-color:var(--b2)}
+.jac-top{padding:16px 18px;display:flex;align-items:flex-start;gap:14px}
+.jac-badge{width:40px;height:40px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.jac-badge.new{background:var(--tl)}
+.jac-badge.audition{background:#f0eaff}
+.jac-info{flex:1;min-width:0}
+.jac-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.jac-meta{font-size:12px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:10px}
+.jac-meta span{display:flex;align-items:center;gap:4px}
+.jac-budget{font-size:14px;font-weight:600;color:var(--teal);margin-left:auto;white-space:nowrap}
+.jac-footer{padding:10px 18px;border-top:1px solid var(--b);background:var(--bg);display:flex;align-items:center;gap:8px}
+.jac-match{font-size:12px;color:var(--green);font-weight:500;flex:1}
+
+/* ── MESSAGES ── */
+.msg-layout{display:grid;grid-template-columns:260px 1fr;gap:0;height:calc(100vh - 58px - 56px - 56px);border:1px solid var(--b);border-radius:var(--r3);overflow:hidden}
+.msg-list{border-right:1px solid var(--b);overflow-y:auto}
+.msg-list-item{padding:14px 16px;border-bottom:1px solid var(--bg2);cursor:pointer;transition:background .15s;display:flex;align-items:flex-start;gap:10px}
+.msg-list-item:hover{background:var(--bg)}
+.msg-list-item.active{background:var(--tl)}
+.msg-av{width:36px;height:36px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink2);flex-shrink:0}
+.msg-item-name{font-size:13px;font-weight:500;color:var(--ink)}
+.msg-item-preview{font-size:12px;color:var(--ink3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.msg-item-time{font-size:11px;color:var(--ink4);margin-left:auto;flex-shrink:0}
+.msg-unread{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:5px;flex-shrink:0}
+.msg-thread{display:flex;flex-direction:column;background:var(--bg)}
+.msg-thread-header{padding:14px 18px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:10px}
+.msg-thread-name{font-size:14px;font-weight:500;color:var(--ink)}
+.msg-thread-sub{font-size:12px;color:var(--ink3)}
+.msg-thread-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg-bubble{max-width:72%;padding:10px 14px;border-radius:var(--r3);font-size:13px;line-height:1.55}
+.msg-bubble.them{background:var(--w);border:1px solid var(--b);color:var(--ink);border-radius:4px var(--r3) var(--r3) var(--r3)}
+.msg-bubble.me{background:var(--teal);color:#fff;margin-left:auto;border-radius:var(--r3) 4px var(--r3) var(--r3)}
+.msg-bubble-time{font-size:11px;color:var(--ink4);margin-top:3px}
+.msg-bubble-time.me{text-align:right}
+.msg-input-row{padding:12px 16px;background:var(--w);border-top:1px solid var(--b);display:flex;gap:8px;align-items:flex-end}
+.msg-input{flex:1;border:1px solid var(--b2);border-radius:var(--r2);padding:9px 12px;font-family:var(--fs);font-size:13px;resize:none;outline:none;min-height:40px;max-height:120px;transition:border-color .15s;line-height:1.45}
+.msg-input:focus{border-color:var(--teal)}
+.msg-notice{background:var(--al);border:1px solid var(--ab);border-radius:var(--r2);padding:8px 14px;font-size:12px;color:var(--amber);text-align:center;margin:0 16px 8px}
+
+/* ── EARNINGS ── */
+.earnings-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.e-bar-row{display:flex;align-items:center;gap:10px}
+.e-bar-label{font-size:12px;color:var(--ink2);width:80px;flex-shrink:0}
+.e-bar-track{flex:1;height:10px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.e-bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--tb));transition:width .8s ease}
+.e-bar-val{font-size:12px;font-weight:500;color:var(--ink);width:52px;text-align:right;flex-shrink:0}
+.payout-history{width:100%;border-collapse:collapse}
+.payout-history th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--b)}
+.payout-history td{padding:11px 12px;border-bottom:1px solid var(--bg2);font-size:13px}
+.payout-history tr:last-child td{border-bottom:none}
+
+/* ── PROFILE PHOTO ── */
+.profile-av-section{display:flex;align-items:center;gap:20px;margin-bottom:24px;padding:20px;background:var(--bg);border-radius:var(--r3);border:1px solid var(--b)}
+.profile-av-large{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:30px;color:#fff;flex-shrink:0}
+.profile-av-info{flex:1}
+.profile-av-name{font-family:var(--ff);font-size:20px;color:var(--ink);margin-bottom:4px}
+.profile-av-sub{font-size:13px;color:var(--ink3)}
+
+/* ── LANGUAGE TAGS ── */
+.lang-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.lang-tag{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--b);background:var(--bg);color:var(--ink2);cursor:pointer}
+.lang-tag.primary{background:var(--tl);color:var(--teal);border-color:var(--tb)}
+.lang-tag .remove{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:9px;cursor:pointer;margin-left:2px;flex-shrink:0}
+.lang-tag.primary .remove{background:rgba(11,107,88,.2)}
+
+/* ── AVAILABILITY ── */
+.avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.avail-day{text-align:center}
+.avail-day-name{font-size:11px;color:var(--ink3);margin-bottom:4px;font-weight:500}
+.avail-toggle{width:100%;height:36px;border-radius:var(--r1);border:1px solid var(--b2);background:var(--bg);cursor:pointer;font-size:11px;color:var(--ink2);font-family:var(--fs);font-weight:500;transition:all .15s}
+.avail-toggle.on{background:var(--tl);border-color:var(--tb);color:var(--teal)}
+
+/* ── NOTIFICATION PREFS ── */
+.notif-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bg2)}
+.notif-row:last-child{border-bottom:none}
+.notif-label{font-size:13px;color:var(--ink)}
+.notif-sub{font-size:12px;color:var(--ink3);margin-top:1px}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);margin-bottom:20px}
+.breadcrumb span{color:var(--ink3)}
+
+/* ── SAVE BAR ── */
+.save-bar{position:sticky;bottom:0;background:var(--w);border-top:1px solid var(--b);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.save-bar-note{font-size:13px;color:var(--ink3)}
+.save-bar-actions{display:flex;gap:8px}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:48px 20px;color:var(--ink3)}
+.empty-icon{font-size:40px;margin-bottom:14px}
+.empty-title{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+.empty-sub{font-size:14px;max-width:340px;margin:0 auto 20px;line-height:1.6}
+
+/* ── MOBILE SIDEBAR TOGGLE ── */
+.mob-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--ink)}
+.mob-toggle svg{width:22px;height:22px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r3);font-size:13px;font-weight:500;z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:8px;max-width:320px;box-shadow:var(--sh3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success .toast-dot{background:#4ade80}
+.toast.error .toast-dot{background:#f87171}
+.toast-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .card-2col{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .addon-grid{grid-template-columns:1fr}
+  .pricing-row{grid-template-columns:1fr 120px 100px 36px}
+  .msg-layout{grid-template-columns:1fr;height:auto}
+  .msg-list{display:none}
+  .avail-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:700px){
+  .sidebar{position:fixed;left:-240px;top:0;bottom:0;z-index:100;transition:left .25s}
+  .sidebar.open{left:0;box-shadow:var(--sh3)}
+  .mob-toggle{display:flex}
+  .metrics{grid-template-columns:1fr 1fr}
+  .content{padding:16px}
+  .topbar{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-text">Lingua<b>Voice</b></div>
+  </div>
+  <div class="sb-artist">
+    <div class="sb-av" id="sbAv">?</div>
+    <div>
+      <div class="sb-artist-name" id="sbName">Loading…</div>
+      <div class="sb-artist-lang" id="sbLang"></div>
+      <div class="sb-badge">✓ Verified Artist</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Overview</div>
+    <button class="sb-item active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="sb-item" onclick="nav('orders',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 12 2 2 4-4"/></svg>
+      Active Orders
+      <span class="sb-badge-count" id="badgeOrders" style="display:none">0</span>
+    </button>
+    <button class="sb-item" onclick="nav('jobs',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Job Alerts
+      <span class="sb-badge-count" id="badgeJobs" style="display:none">0</span>
+    </button>
+    <button class="sb-item" onclick="nav('messages',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Messages
+      <span class="sb-badge-count" id="badgeMessages" style="display:none">0</span>
+    </button>
+    <div class="sb-section" style="margin-top:8px">My Studio</div>
+    <button class="sb-item" onclick="nav('profile',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      My Profile
+    </button>
+    <button class="sb-item" onclick="nav('demos',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      Demo Manager
+    </button>
+    <button class="sb-item" onclick="nav('pricing',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      My Pricing
+    </button>
+    <div class="sb-section" style="margin-top:8px">Finance</div>
+    <button class="sb-item" onclick="nav('earnings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Earnings & Payouts
+    </button>
+    <div class="sb-section" style="margin-top:8px">Account</div>
+    <button class="sb-item" onclick="nav('settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+  <div class="sb-status">
+    <div class="sb-online-row" style="cursor:pointer" onclick="document.getElementById('availToggle').click()">
+      <div class="sb-online-label" style="font-size:12px;color:rgba(255,255,255,.5)">Available for bookings</div>
+      <div class="toggle-wrap">
+        <input type="checkbox" id="availToggle" onchange="toggleAvail(this)" style="opacity:0;width:0;height:0;position:absolute">
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+    <a href="index.html#voices" class="sb-goto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      View public profile
+    </a>
+    <div onclick="lvLogOut()" class="sb-goto" style="cursor:pointer;color:rgba(255,255,255,.4);margin-top:4px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Log out
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <div class="topbar-title" id="topbarTitle">Dashboard <span>overview</span></div>
+    <div class="topbar-actions">
+      <div style="display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r2);border:1px solid var(--b2);font-size:13px;color:var(--ink2);background:var(--bg)">
+        <span id="topbarAvailDot" style="width:8px;height:8px;border-radius:50%;background:var(--b2);flex-shrink:0"></span>
+        <span id="topbarAvailLabel">Availability</span>
+      </div>
+      <button class="btn btn-teal btn-sm" onclick="nav('jobs',document.querySelector('[onclick*=jobs]'))">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="topbarJobCount">0</span> new job alerts
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="alert alert-teal" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Welcome back! Your dashboard shows live data. Job alerts matching your languages appear in real time.</span>
+      </div>
+      <div class="metrics">
+        <div class="metric m-earn">
+          <div class="metric-label">This month</div>
+          <div class="metric-value" id="metMonthEarn">—</div>
+          <div class="metric-sub">This month</div>
+        </div>
+        <div class="metric m-orders">
+          <div class="metric-label">Active orders</div>
+          <div class="metric-value" id="metActiveOrders">—</div>
+          <div class="metric-sub">Active orders</div>
+        </div>
+        <div class="metric m-rate">
+          <div class="metric-label">Response rate</div>
+          <div class="metric-value" id="metResponseRate">—</div>
+          <div class="metric-sub">Response rate</div>
+        </div>
+        <div class="metric m-rating">
+          <div class="metric-label">Avg. rating</div>
+          <div class="metric-value" id="metRating">—</div>
+          <div class="metric-sub">Average rating</div>
+        </div>
+      </div>
+      <div class="card-2col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Orders needing action</span>
+            <button class="btn btn-ghost btn-sm" onclick="nav('orders',document.querySelector('[onclick*=orders]'))">View all</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="orders-table">
+              <thead><tr><th>Client & project</th><th>Tier</th><th>Words</th><th>Value</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">Loading orders…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">New job alerts</span>
+            <button class="btn btn-ghost btn-sm" onclick="nav('jobs',document.querySelector('[onclick*=jobs]'))">View all</button>
+          </div>
+          <div class="card-body" style="padding:12px">
+            <div id="homeJobAlerts">
+            <div style="text-align:center;padding:24px;color:var(--ink3);font-size:13px">Loading job alerts…</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ORDERS ── -->
+    <div class="page" id="page-orders">
+      <div id="ordersAlertBanner" style="margin-bottom:20px"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="activeOrdersTitle">All active orders</span>
+          <div style="display:flex;gap:8px">
+            <select class="select" style="width:auto;font-size:12px;padding:5px 28px 5px 10px"><option>All statuses</option><option>Upload needed</option><option>In progress</option><option>In review</option><option>Delivered</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="orders-table">
+            <thead><tr><th>Client & project</th><th>Language</th><th>Words</th><th>Value</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="activeOrdersBody">
+              <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOB ALERTS ── -->
+    <div class="page" id="page-jobs">
+      <div class="alert alert-teal" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>These jobs match your verified languages and gender. Submit a short audition on the client's script. All hiring goes through LinguaVoice — no direct contact.</span>
+      </div>
+      <div id="jobAlertsList">
+        <div style="text-align:center;padding:40px;color:var(--ink3);font-size:13px">Loading job alerts…</div>
+      </div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="page" id="page-messages">
+      <div class="msg-notice">🔒 All communication stays on LinguaVoice. Never share personal contact details.</div>
+      <div class="msg-layout">
+        <div class="msg-list" id="artistMsgList">
+          <div style="text-align:center;padding:32px 12px;color:var(--ink3);font-size:13px">Loading conversations…</div>
+        </div>
+        <div class="msg-thread" id="artistMsgThread">
+          <div class="msg-thread-header" id="artistMsgHeader" style="display:none"></div>
+          <div class="msg-thread-body" id="artistMsgBody">
+            <div style="text-align:center;padding:60px 20px;color:var(--ink3)">
+              <div style="font-size:32px;margin-bottom:12px">💬</div>
+              <div style="font-size:14px">Select a conversation</div>
+            </div>
+          </div>
+          <div class="msg-input-row">
+            <input type="text" id="artistMsgInput" class="msg-input" placeholder="Message client… (stays on LinguaVoice)" onkeydown="if(event.key==='Enter')artistSendMessage()"/>
+            <button class="btn btn-teal btn-sm" onclick="artistSendMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- ── PROFILE ── -->
+    <div class="page" id="page-profile">
+      <div class="profile-av-section">
+        <div class="profile-av-large" id="profileAvLarge">?</div>
+        <div class="profile-av-info">
+          <div class="profile-av-name" id="profileAvName">Loading…</div>
+          <div class="profile-av-sub" id="profileAvSub"></div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+              Change photo
+              <input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/*" style="display:none" onchange="uploadProfilePhoto(this)"/>
+            </label>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Public profile preview coming soon','success')">Preview public profile</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label class="label">First name</label><input type="text" class="input" id="artFirst" value="" placeholder="Your first name"/></div>
+        <div class="form-group"><label class="label">Last name</label><input type="text" class="input" id="artLast" value="" placeholder="Your last name"/></div>
+        <div class="form-group"><label class="label">Display name (shown publicly)</label><input type="text" class="input" id="artDisplay" value="" placeholder="Name shown on your profile"/></div>
+        <div class="form-group"><label class="label">Location</label><input type="text" class="input" id="artLocation" value="" placeholder="e.g. London, UK"/></div>
+<div class="form-group full" style="margin-bottom:14px">
+  <label class="label">Phone number</label>
+  <div style="display:flex;gap:8px">
+    <select id="artCC" class="input" style="width:90px;flex-shrink:0;padding:9px 4px;font-size:13px">
+<option value="+44">🇬🇧 +44</option>
+<option value="+1">🇺🇸 +1</option>
+<option value="+1">🇨🇦 +1</option>
+<option value="+92">🇵🇰 +92</option>
+<option value="+91">🇮🇳 +91</option>
+<option value="+971">🇦🇪 +971</option>
+<option value="+966">🇸🇦 +966</option>
+<option value="+880">🇧🇩 +880</option>
+<option value="+234">🇳🇬 +234</option>
+<option value="+233">🇬🇭 +233</option>
+<option value="+20">🇪🇬 +20</option>
+<option value="+254">🇰🇪 +254</option>
+<option value="+27">🇿🇦 +27</option>
+<option value="+256">🇺🇬 +256</option>
+<option value="+255">🇹🇿 +255</option>
+<option value="+251">🇪🇹 +251</option>
+<option value="+212">🇲🇦 +212</option>
+<option value="+213">🇩🇿 +213</option>
+<option value="+249">🇸🇩 +249</option>
+<option value="+961">🇱🇧 +961</option>
+<option value="+962">🇯🇴 +962</option>
+<option value="+964">🇮🇶 +964</option>
+<option value="+965">🇰🇼 +965</option>
+<option value="+968">🇴🇲 +968</option>
+<option value="+974">🇶🇦 +974</option>
+<option value="+973">🇧🇭 +973</option>
+<option value="+967">🇾🇪 +967</option>
+<option value="+972">🇮🇱 +972</option>
+<option value="+98">🇮🇷 +98</option>
+<option value="+90">🇹🇷 +90</option>
+<option value="+93">🇦🇫 +93</option>
+<option value="+94">🇱🇰 +94</option>
+<option value="+977">🇳🇵 +977</option>
+<option value="+95">🇲🇲 +95</option>
+<option value="+66">🇹🇭 +66</option>
+<option value="+60">🇲🇾 +60</option>
+<option value="+65">🇸🇬 +65</option>
+<option value="+63">🇵🇭 +63</option>
+<option value="+62">🇮🇩 +62</option>
+<option value="+84">🇻🇳 +84</option>
+<option value="+86">🇨🇳 +86</option>
+<option value="+81">🇯🇵 +81</option>
+<option value="+82">🇰🇷 +82</option>
+<option value="+852">🇭🇰 +852</option>
+<option value="+886">🇹🇼 +886</option>
+<option value="+7">🇷🇺 +7</option>
+<option value="+380">🇺🇦 +380</option>
+<option value="+48">🇵🇱 +48</option>
+<option value="+420">🇨🇿 +420</option>
+<option value="+36">🇭🇺 +36</option>
+<option value="+40">🇷🇴 +40</option>
+<option value="+381">🇷🇸 +381</option>
+<option value="+30">🇬🇷 +30</option>
+<option value="+33">🇫🇷 +33</option>
+<option value="+49">🇩🇪 +49</option>
+<option value="+34">🇪🇸 +34</option>
+<option value="+39">🇮🇹 +39</option>
+<option value="+351">🇵🇹 +351</option>
+<option value="+31">🇳🇱 +31</option>
+<option value="+32">🇧🇪 +32</option>
+<option value="+41">🇨🇭 +41</option>
+<option value="+43">🇦🇹 +43</option>
+<option value="+353">🇮🇪 +353</option>
+<option value="+47">🇳🇴 +47</option>
+<option value="+46">🇸🇪 +46</option>
+<option value="+45">🇩🇰 +45</option>
+<option value="+358">🇫🇮 +358</option>
+<option value="+55">🇧🇷 +55</option>
+<option value="+52">🇲🇽 +52</option>
+<option value="+54">🇦🇷 +54</option>
+<option value="+57">🇨🇴 +57</option>
+<option value="+61">🇦🇺 +61</option>
+<option value="+64">🇳🇿 +64</option>
+</select>
+    <input type="tel" id="artPhone" class="input" placeholder="7712 345678" style="flex:1" value=""/>
+  </div>
+  <div style="font-size:11px;color:var(--ink3);margin-top:4px">Include country code. Used for urgent order updates only — never shown publicly.</div>
+</div>
+        <div class="form-group full"><label class="label">Professional bio (shown on your profile)</label>
+          <textarea class="textarea" id="artBio" rows="4" placeholder="Describe your voice, experience, and what makes you unique. This is what clients read before booking you."></textarea>
+          <div class="char-count">247 / 600 characters</div>
+        </div>
+      </div>
+      <div class="form-section-title">Languages & accents</div>
+      <div class="form-group">
+        <label class="label">Primary language</label>
+        <select class="select" id="artPrimaryLang">
+          <option value="">Select primary language…</option>
+        </select>
+        <div class="hint">Your primary language is featured first on your profile.</div>
+      </div>
+      <div class="form-group">
+        <label class="label">Additional languages</label>
+        <div class="lang-tags" id="langTags">
+          <div style="font-size:13px;color:var(--ink3)">Loading languages…</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
+          <select id="addLangSelect" class="select" style="width:auto;font-size:13px;flex:1;min-width:180px">
+            <option value="">Choose a language to add…</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="requestLangVerification()">+ Request verification</button>
+        </div>
+        <div class="hint" style="margin-top:8px">Added languages appear as <strong>Pending</strong> until you upload a demo and admin approves. Once approved they show as <strong>Verified</strong> on your profile.</div>
+      </div>
+      <div class="form-section-title">Home studio</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="label">Microphone</label><input type="text" class="input" value="" placeholder="e.g. Neumann U87, Rode NT1"/></div>
+        <div class="form-group"><label class="label">Audio interface</label><input type="text" class="input" value="" placeholder="e.g. Focusrite Scarlett, UA Apollo"/></div>
+        <div class="form-group full"><label class="label">Studio setup description</label><input type="text" class="input" value="" placeholder="Describe your home studio setup, soundproofing, recording chain…"/></div>
+      </div>
+      <div class="form-section-title">Availability</div>
+      <div class="avail-grid" id="availGrid"></div>
+      <div class="form-group">
+        <label class="label">Typical turnaround</label>
+        <select class="select" style="width:auto"><option>24 hours for up to 300 words</option><option>48 hours for up to 600 words</option><option>Same day available (add-on fee)</option></select>
+      </div>
+    </div>
+
+    <!-- ── DEMO MANAGER ── -->
+    <div class="page" id="page-demos">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="demoCardTitle">Your demo reels</span>
+          <button class="btn btn-teal btn-sm" onclick="openDemoUploadModal()">+ Upload new demo</button>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--ink3);margin-bottom:16px">Audio samples shown on your public profile. MP3 only · max 60 seconds · max 10MB · max 3 demos per language.</p>
+          <div class="demo-list" id="demoList">
+            <div style="text-align:center;padding:24px;color:var(--ink3);font-size:13px">Loading your demos…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRICING ── -->
+    <div class="page" id="page-pricing">
+      <div class="alert alert-teal" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>You set all prices. LinguaVoice takes <span id="commPct">15</span>% — you keep <span id="artistPct">85</span>% of every booking. Clients see your gross price; the split happens automatically at payout.</span>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Project rates</span><span style="font-size:12px;color:var(--ink3);font-weight:400">Set your flat rate per project size</span></div>
+        <div class="card-body">
+          <div style="background:var(--al);border:1px solid var(--ab);border-radius:var(--r2);padding:12px 14px;font-size:13px;color:var(--ink2);margin-bottom:16px;line-height:1.6">
+            💡 <strong>Tip:</strong> Set a flat price per project size — clients see exactly what they pay upfront. LinguaVoice takes 15% and you receive the rest.
+          </div>
+          <div class="pricing-grid">
+            <div class="pricing-row">
+              <div><div class="pricing-row-label">Short (up to 100 words)</div><div class="pricing-row-desc">Social ads, promos, short IVR</div></div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="35" step="5" min="0" id="rate0" oninput="calcNet(this)"/></div>
+              <div style="font-size:12px;color:var(--ink3)">You keep: <strong style="color:var(--teal)" id="net0">£29.75</strong></div>
+            </div>
+            <div class="pricing-row">
+              <div><div class="pricing-row-label">Medium (101–300 words)</div><div class="pricing-row-desc">Corporate videos, e-learning, YouTube</div></div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="75" step="5" min="0" id="rate1" oninput="calcNet(this)"/></div>
+              <div style="font-size:12px;color:var(--ink3)">You keep: <strong style="color:var(--teal)" id="net1">£63.75</strong></div>
+            </div>
+            <div class="pricing-row">
+              <div><div class="pricing-row-label">Standard (301–600 words)</div><div class="pricing-row-desc">Training videos, explainers, podcasts</div></div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="130" step="5" min="0" id="rate2" oninput="calcNet(this)"/></div>
+              <div style="font-size:12px;color:var(--ink3)">You keep: <strong style="color:var(--teal)" id="net2">£110.50</strong></div>
+            </div>
+            <div class="pricing-row">
+              <div><div class="pricing-row-label">Long (601–1000 words)</div><div class="pricing-row-desc">Long-form narration, documentaries</div></div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="200" step="10" min="0" id="rate3" oninput="calcNet(this)"/></div>
+              <div style="font-size:12px;color:var(--ink3)">You keep: <strong style="color:var(--teal)" id="net3">£170.00</strong></div>
+            </div>
+            <div class="pricing-row">
+              <div><div class="pricing-row-label">Audiobook (1000+ words)</div><div class="pricing-row-desc">Books, full-length narration projects</div></div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="300" step="25" min="0" id="rate4" oninput="calcNet(this)"/></div>
+              <div style="font-size:12px;color:var(--ink3)">You keep: <strong style="color:var(--teal)" id="net4">£255.00</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Add-ons &amp; extras</span><span style="font-size:12px;color:var(--ink3);font-weight:400">Clients add these on top of your base rate</span></div>
+        <div class="card-body">
+          <div class="addon-grid">
+            <div class="addon-card">
+              <div class="addon-card-header"><div class="addon-name">📺 Commercial rights</div></div>
+              <div style="font-size:12px;color:var(--ink3);margin-bottom:10px">Ads, brand content, online campaigns</div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="50" step="5"/></div>
+            </div>
+            <div class="addon-card">
+              <div class="addon-card-header"><div class="addon-name">📡 Broadcast rights</div></div>
+              <div style="font-size:12px;color:var(--ink3);margin-bottom:10px">TV, radio, cinema broadcast</div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="120" step="10"/></div>
+            </div>
+            <div class="addon-card">
+              <div class="addon-card-header"><div class="addon-name">⚡ 24-hour rush delivery</div></div>
+              <div style="font-size:12px;color:var(--ink3);margin-bottom:10px">Guaranteed same-day turnaround</div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="40" step="5"/></div>
+            </div>
+            <div class="addon-card">
+              <div class="addon-card-header"><div class="addon-name">🔄 Extra revision</div></div>
+              <div style="font-size:12px;color:var(--ink3);margin-bottom:10px">Per revision beyond the 1 included</div>
+              <div class="price-input-wrap"><div class="price-currency">£</div><input class="price-input" type="number" value="20" step="5"/></div>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:12px">1 revision is always included free. Add-ons are optional — clients pick what they need at checkout.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Earnings preview</span></div>
+        <div class="card-body">
+          <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px">
+            <div class="form-group" style="margin-bottom:0;flex:1;min-width:140px"><label class="label">Word count</label><input type="number" class="input" value="300" id="calcWords" oninput="calcEstimate()"/></div>
+            <div class="form-group" style="margin-bottom:0;flex:1;min-width:160px"><label class="label">Rights</label>
+              <select class="select" id="calcRights" onchange="calcEstimate()">
+                <option value="0">Online only (no add-on)</option>
+                <option value="50">Commercial (+£50)</option>
+                <option value="120">Broadcast (+£120)</option>
+              </select>
+            </div>
+          </div>
+          <div style="padding:16px;background:var(--bg);border-radius:var(--r2);border:1px solid var(--b);display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div style="text-align:center"><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Client pays</div><div style="font-size:24px;font-weight:700;color:var(--ink)" id="calcTotal">—</div></div>
+            <div style="text-align:center;border-left:1px solid var(--b);border-right:1px solid var(--b)"><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">You receive</div><div style="font-size:24px;font-weight:700;color:var(--teal)" id="calcNet">—</div></div>
+            <div style="text-align:center"><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">LV fee (15%)</div><div style="font-size:24px;font-weight:700;color:var(--ink3)" id="calcFee">—</div></div>
+          </div>
+          <div id="calcHint" style="margin-top:10px;font-size:12px;color:var(--ink3);text-align:center"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EARNINGS ── -->
+    <div class="page" id="page-earnings">
+      <div class="metrics" style="margin-bottom:20px">
+        <div class="metric m-earn"><div class="metric-label">Total earnings (all time)</div><div class="metric-value" id="metAllTimeEarn">—</div><div class="metric-sub">All time</div></div>
+        <div class="metric m-orders"><div class="metric-label">This month</div><div class="metric-value" id="metMonthEarnPage">—</div><div class="metric-sub">This month</div></div>
+        <div class="metric m-rate"><div class="metric-label">Pending payout</div><div class="metric-value" id="metPending">£0</div><div class="metric-sub">Releases after client approval</div></div>
+        <div class="metric m-rating"><div class="metric-label">Next payout</div><div class="metric-value" id="metNextPayout">—</div><div class="metric-sub">Every Wednesday</div></div>
+      </div>
+      <div class="alert alert-teal" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Payouts are sent to your connected bank account every Wednesday. Funds release within 24 hours of client approval. <a href="#" style="color:var(--teal);text-decoration:underline">Change bank account →</a></span>
+      </div>
+      <div class="card-2col">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Earnings by language</span></div>
+          <div class="card-body">
+            <div class="earnings-bar" id="earningsByLang"><div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">No earnings data yet</div></div>
+          
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Earnings by category</span></div>
+          <div class="card-body">
+            <div class="earnings-bar" id="earningsByCat"><div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">No earnings data yet</div></div>
+          
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Payout history</span></div>
+        <div class="card-body" style="padding:0">
+          <table class="payout-history">
+            <thead><tr><th>Date</th><th>Orders included</th><th>Gross</th><th>LV fee (15%)</th><th>You received</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td colspan="6" id="payoutHistoryBody" style="text-align:center;padding:24px;color:var(--ink3)">No payout history yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="page-settings">
+
+      <!-- CHANGE PASSWORD -->
+      <div style="background:#fff;border:1px solid var(--b);border-radius:12px;margin-bottom:20px">
+        <div style="padding:15px 20px;border-bottom:1px solid var(--b);font-size:14px;font-weight:500;color:var(--ink)">Change password</div>
+        <div style="padding:20px">
+          <div style="margin-bottom:14px">
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Email address</label>
+            <input type="email" id="settingsEmail" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-size:14px;background:var(--bg2);color:var(--ink3);font-family:var(--fs)" disabled/>
+            <div style="font-size:12px;color:var(--ink3);margin-top:4px">Email cannot be changed here — contact support.</div>
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">New password</label>
+            <input type="password" id="settingsNewPass" placeholder="Enter new password (min 8 characters)" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-size:14px;font-family:var(--fs);outline:none;color:var(--ink)" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"/>
+          </div>
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Confirm new password</label>
+            <input type="password" id="settingsConfirmPass" placeholder="Repeat new password" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-size:14px;font-family:var(--fs);outline:none;color:var(--ink)" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"/>
+          </div>
+          <button onclick="changeArtistPassword()" style="width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fs)">Save new password</button>
+        </div>
+      </div>
+
+      <!-- BANK ACCOUNT -->
+      <div style="background:#fff;border:1px solid var(--b);border-radius:12px;margin-bottom:20px">
+        <div style="padding:15px 20px;border-bottom:1px solid var(--b);font-size:14px;font-weight:500;color:var(--ink)">Bank account (Stripe Connect)</div>
+        <div style="padding:20px">
+          <div style="background:var(--al);border:1px solid var(--ab);border-radius:8px;padding:14px;font-size:13px;color:var(--amber);line-height:1.7">
+            <strong>🏦 Bank account not connected yet</strong><br/>
+            <span style="font-size:12px;color:var(--ink2)">Once Stripe payments go live you will receive a secure link to connect your UK bank account. LinguaVoice never sees your bank details. Earnings paid every Wednesday.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- POLICY -->
+      <div style="background:#fff;border:1px solid var(--b);border-radius:12px">
+        <div style="padding:15px 20px;border-bottom:1px solid var(--b);font-size:14px;font-weight:500;color:var(--ink)">Platform policy</div>
+        <div style="padding:20px;font-size:13px;color:var(--ink2);line-height:1.7">
+          All client communication and payments must remain on LinguaVoice. Sharing personal contact details or accepting off-platform payments will result in permanent account suspension.
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- SAVE BAR (shown on editable pages) -->
+  <div class="save-bar" id="saveBar" style="display:none">
+    <span class="save-bar-note">Unsaved changes</span>
+    <div class="save-bar-actions">
+      <button class="btn btn-ghost" onclick="hideSaveBar()">Discard</button>
+      <button class="btn btn-teal" onclick="saveCurrentPage()">Save changes</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- DEMO UPLOAD MODAL -->
+<div id="demoUploadModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+  <div style="background:var(--w);border-radius:var(--r4);padding:28px;max-width:460px;width:100%;box-shadow:var(--sh3);position:relative">
+    <button onclick="closeDemoModal()" style="position:absolute;top:12px;right:12px;background:var(--bg2);border:1px solid var(--b);border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;color:var(--ink2)">×</button>
+    <div style="font-family:var(--ff);font-size:20px;color:var(--ink);margin-bottom:4px">Upload a demo</div>
+    <div style="font-size:13px;color:var(--ink3);margin-bottom:20px">MP3 only · max 60 seconds · max 10MB · max 3 per language</div>
+    <div class="form-group">
+      <label class="label">Language</label>
+      <select id="demoLangSelect" class="select">
+        <option value="">Choose language…</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="label">Category</label>
+      <select id="demoCatSelect" class="select">
+        <option value="Commercial">Commercial / Advertisement</option>
+        <option value="E-learning">E-learning / Training</option>
+        <option value="Corporate">Corporate video</option>
+        <option value="IVR">IVR / Phone system</option>
+        <option value="Documentary">Documentary / Narration</option>
+        <option value="Audiobook">Audiobook</option>
+        <option value="General">General demo</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="label">Demo title</label>
+      <input type="text" id="demoTitleInput" class="input" placeholder="e.g. Urdu — IVR Phone System Demo"/>
+    </div>
+    <div style="margin-bottom:16px">
+      <label class="label">MP3 file</label>
+      <label style="display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--b2);border-radius:var(--r2);padding:20px;cursor:pointer;background:var(--bg);transition:all .15s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--b2)'">
+        <span style="font-size:22px">🎙️</span>
+        <span id="demoFileLabel" style="font-size:13px;color:var(--ink2)">Click to choose MP3 file</span>
+        <input type="file" id="demoFileInput" accept=".mp3,audio/mpeg" style="display:none" onchange="onDemoFileChosen(this)"/>
+      </label>
+    </div>
+    <div id="demoUploadMsg" style="display:none;padding:10px 12px;border-radius:var(--r2);font-size:13px;margin-bottom:12px"></div>
+    <button id="demoUploadBtn" class="btn btn-teal" style="width:100%;padding:12px" onclick="submitDemoUpload()">Upload demo →</button>
+  </div>
+</div>
+
+<!-- SCRIPT MODAL -->
+<div id="scriptModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+  <div style="background:var(--w);border-radius:var(--r4);padding:28px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:var(--sh3);position:relative">
+    <button onclick="document.getElementById('scriptModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:var(--bg2);border:1px solid var(--b);border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;color:var(--ink2)">×</button>
+    <div id="scriptModalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+// ── TOAST ──
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── NAV ──
+function nav(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+  if (btn) btn.classList.add('active');
+  const titles = {
+    dashboard:['Dashboard','overview'], orders:['Active','orders'],
+    jobs:['Job','alerts'], messages:['Client','messages'],
+    profile:['My','profile'], demos:['Demo','manager'],
+    pricing:['My','pricing'], earnings:['Earnings','& payouts'],
+    settings:['Account','settings']
+  };
+  const t = titles[page] || ['Dashboard',''];
+  const titleEl = document.getElementById('topbarTitle');
+  if (titleEl) titleEl.innerHTML = t[0] + ' <span>' + t[1] + '</span>';
+  const editPages = ['profile','pricing'];
+  const saveBar = document.getElementById('saveBar');
+  if (saveBar) saveBar.style.display = editPages.includes(page) ? 'flex' : 'none';
+  document.getElementById('sidebar')?.classList.remove('open');
+  // Per-page data loaders
+  if (page === 'dashboard') { loadDashboard(); loadJobAlerts(); }
+  if (page === 'orders') loadDashboard();
+  if (page === 'jobs') loadJobAlerts();
+  if (page === 'demos') loadArtistDemos();
+  if (page === 'messages') artistLoadMessages();
+  if (page === 'pricing') loadArtistPricing();
+  if (page === 'earnings') { loadDashboard(); loadPayoutHistory(); }
+  if (page === 'settings') loadSettingsEmail();
+}
+
+// ── SAVE BAR ──
+function hideSaveBar() { document.getElementById('saveBar').style.display = 'none'; }
+function saveCurrentPage() {
+  const page = document.querySelector('.page.active');
+  if (!page) return;
+  if (page.id === 'page-pricing') saveArtistPricing();
+  else saveArtistProfile();
+}
+document.querySelectorAll('.input,.select,.textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    const ep = ['page-profile','page-pricing','page-demos','page-settings'];
+    const page = document.querySelector('.page.active');
+    if (page && ep.includes(page.id)) document.getElementById('saveBar').style.display = 'flex';
+  });
+});
+
+function toggleAvail(el) {
+  const available = el.checked;
+  updateAvailLabel(available);
+  showToast(
+    available ? 'You are now visible to clients and available for bookings' : 'Profile hidden — you won\'t appear in search.',
+    available ? 'success' : 'error'
+  );
+  if (window.saveAvailability) window.saveAvailability(available);
+}
+
+function updateAvailLabel(available) {
+  const label = document.getElementById('topbarAvailLabel');
+  const dot   = document.getElementById('topbarAvailDot');
+  if (label) label.textContent = available ? 'Available' : 'Unavailable';
+  if (dot)   dot.style.background = available ? 'var(--green)' : 'var(--b2)';
+}
+
+// ── DEMO WAVEFORMS ──
+const heights = [30,55,70,45,85,60,75,40,90,55,65,50,80,45,70,60,35,75,50,85];
+let playingDemo = null;
+function toggleDemo(btn) {
+  const item = btn.closest('.demo-item');
+  const isPlaying = item.classList.contains('playing');
+  if (playingDemo && playingDemo !== item) {
+    playingDemo.classList.remove('playing');
+    stopWaveform(playingDemo);
+    playingDemo.querySelector('.demo-play-btn').innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+  }
+  if (isPlaying) {
+    item.classList.remove('playing'); stopWaveform(item);
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+    playingDemo = null;
+  } else {
+    item.classList.add('playing'); startWaveform(item);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>';
+    playingDemo = item;
+  }
+}
+function startWaveform(item) {
+  item.querySelectorAll('.demo-waveform span').forEach((s, i) => {
+    s.style.animation = `pulse ${0.5+(i%3)*0.2}s ease-in-out infinite`;
+    s.style.animationDelay = (i*0.05)+'s'; s.style.background = 'var(--teal)';
+  });
+}
+function stopWaveform(item) {
+  item.querySelectorAll('.demo-waveform span').forEach(s => { s.style.animation='none'; s.style.background='var(--b2)'; });
+}
+
+// ── LANGUAGE TAGS ──
+function removeLang(x) { x.closest('.lang-tag').remove(); document.getElementById('saveBar').style.display='flex'; }
+
+// ── AVAILABILITY DAYS ──
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const defaultOn = [true,true,true,true,true,false,false];
+const grid = document.getElementById('availGrid');
+if (grid) {
+  days.forEach((d,i) => {
+    const div = document.createElement('div'); div.className = 'avail-day';
+    div.innerHTML = `<div class="avail-day-name">${d}</div><button class="avail-toggle ${defaultOn[i]?'on':''}" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'On':'Off';document.getElementById('saveBar').style.display='flex'">${defaultOn[i]?'On':'Off'}</button>`;
+    grid.appendChild(div);
+  });
+}
+
+// ── PRICING CALC ──
+let PLATFORM_COMMISSION = 0.15;
+function calcNet(input) {
+  const val = parseFloat(input.value) || 0;
+  const net = (val * (1-PLATFORM_COMMISSION)).toFixed(2);
+  const row = input.closest('.pricing-row');
+  const idx = [...document.querySelectorAll('.pricing-row')].indexOf(row);
+  const netEl = document.getElementById('net'+idx);
+  if (netEl) netEl.textContent = '£'+net;
+  calcEstimate();
+}
+function calcEstimate() { /* handled in Supabase script block */ }
+
+// ── SCRIPT MODAL ──
+function showScriptModal(html) {
+  document.getElementById('scriptModalContent').innerHTML = html;
+  document.getElementById('scriptModal').style.display = 'flex';
+}
+
+const styleEl = document.createElement('style');
+styleEl.textContent = '@keyframes pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}';
+document.head.appendChild(styleEl);
+window.addEventListener('load', async () => {
+  populateLangSelects();
+  calcEstimate();
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return; }
+  await loadArtistProfile();
+  loadCommission();
+  loadArtistDemos();
+  loadArtistPricing();
+  loadDashboard();
+  loadJobAlerts();
+});
+</script>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://uyzqijsyqwualyapdfbq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_e2tQ8dISC_FLk0PJMsmFig_EmmVxEEd';
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ── LOGOUT ──
+async function lvLogOut() {
+  await db.auth.signOut();
+  sessionStorage.setItem('lv_logout', '1');
+  window.location.href = 'index.html';
+}
+// ── MASTER LANGUAGE LIST ──
+// Single source of truth — matches admin panel and homepage search
+const MASTER_LANGUAGES = [
+  {value:'british-rp',       label:'British English — RP / Received Pronunciation'},
+  {value:'british-london',   label:'British English — London / Estuary'},
+  {value:'british-northern', label:'British English — Northern'},
+  {value:'british-scottish', label:'British English — Scottish'},
+  {value:'british-welsh',    label:'British English — Welsh'},
+  {value:'british-midlands', label:'British English — Midlands'},
+  {value:'british-irish',    label:'British English — Irish'},
+  {value:'urdu',             label:'Urdu'},
+  {value:'punjabi',          label:'Punjabi'},
+  {value:'hindi',            label:'Hindi'},
+  {value:'bengali',          label:'Bengali'},
+  {value:'gujarati',         label:'Gujarati'},
+  {value:'tamil',            label:'Tamil'},
+  {value:'nepali',           label:'Nepali'},
+  {value:'sinhala',          label:'Sinhala'},
+  {value:'arabic',           label:'Arabic (MSA)'},
+  {value:'arabic-gulf',      label:'Arabic — Gulf dialect'},
+  {value:'arabic-levantine', label:'Arabic — Levantine'},
+  {value:'arabic-egyptian',  label:'Arabic — Egyptian'},
+  {value:'farsi',            label:'Farsi / Persian'},
+  {value:'turkish',          label:'Turkish'},
+  {value:'hebrew',           label:'Hebrew'},
+  {value:'mandarin',         label:'Mandarin Chinese'},
+  {value:'cantonese',        label:'Cantonese'},
+  {value:'japanese',         label:'Japanese'},
+  {value:'korean',           label:'Korean'},
+  {value:'french',           label:'French'},
+  {value:'spanish',          label:'Spanish'},
+  {value:'german',           label:'German'},
+  {value:'italian',          label:'Italian'},
+  {value:'portuguese',       label:'Portuguese'},
+  {value:'polish',           label:'Polish'},
+  {value:'romanian',         label:'Romanian'},
+  {value:'dutch',            label:'Dutch'},
+  {value:'swedish',          label:'Swedish'},
+  {value:'greek',            label:'Greek'},
+  {value:'yoruba',           label:'Yoruba'},
+  {value:'hausa',            label:'Hausa'},
+  {value:'igbo',             label:'Igbo'},
+  {value:'twi',              label:'Twi / Akan'},
+  {value:'swahili',          label:'Swahili'},
+  {value:'amharic',          label:'Amharic'},
+  {value:'somali',           label:'Somali'},
+  {value:'tigrinya',         label:'Tigrinya'},
+  {value:'other',            label:'Other'},
+];
+
+function populateLangSelects() {
+  const opts = MASTER_LANGUAGES.map(l=>`<option value="${l.value}">${l.label}</option>`).join('');
+  const primary = document.getElementById('artPrimaryLang');
+  if(primary) primary.innerHTML = '<option value="">Select primary language…</option>' + opts;
+  const add = document.getElementById('addLangSelect');
+  if(add) add.innerHTML = '<option value="">Choose a language to add…</option>' + opts;
+  const demo = document.getElementById('demoLangSelect');
+  if(demo) demo.innerHTML = '<option value="">Choose language…</option>' + opts;
+}
+
+// ── PROFILE PHOTO UPLOAD ──
+async function uploadProfilePhoto(input) {
+  const file = input.files[0]; if(!file) return;
+  const allowedExts = ['jpg','jpeg','png','webp','gif','heic','heif','bmp','tiff'];
+  const ext = file.name.split('.').pop().toLowerCase();
+  const isImage = file.type.startsWith('image/') || allowedExts.includes(ext);
+  if(!isImage) { showToast('Please choose an image file — JPG, PNG or WebP','error'); return; }
+  if(file.size > 10*1024*1024) { showToast('Image too large — maximum 10MB','error'); return; }
+  const { data: { user } } = await db.auth.getUser(); if(!user) return;
+  showToast('Uploading photo…','success');
+  try {
+    // Convert to PNG via canvas — guarantees correct format regardless of input
+    const blob = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX = 400;
+        const ratio = Math.min(MAX/img.width, MAX/img.height, 1);
+        canvas.width  = Math.round(img.width  * ratio);
+        canvas.height = Math.round(img.height * ratio);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('Canvas conversion failed')), 'image/png', 0.9);
+      };
+      img.onerror = () => reject(new Error('Could not read image file'));
+      img.src = URL.createObjectURL(file);
+    });
+
+    const path = `avatars/${user.id}.png`;
+
+    // Try avatars bucket first
+    let publicUrl = null;
+    const { error: e1 } = await db.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/png' });
+    if(!e1) {
+      publicUrl = db.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    } else {
+      // Fall back to scripts bucket (allows more types)
+      const { error: e2 } = await db.storage.from('scripts').upload(path, blob, { upsert: true, contentType: 'image/png' });
+      if(e2) { showToast('Upload failed — please create an "avatars" storage bucket in Supabase','error'); return; }
+      publicUrl = db.storage.from('scripts').getPublicUrl(path).data.publicUrl;
+    }
+
+    await db.from('profiles').update({ avatar_url: publicUrl }).eq('id', user.id);
+    ['profileAvLarge','sbAv'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) {
+        el.style.backgroundImage = `url(${publicUrl}?t=${Date.now()})`;
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+        el.textContent = '';
+      }
+    });
+    showToast('Profile photo updated!','success');
+  } catch(e) { showToast('Error: '+e.message,'error'); }
+}
+
+// ── FLAT-RATE calcNet ──
+function calcNet(input) {
+  const val = parseFloat(input.value) || 0;
+  const net = (val * (1 - PLATFORM_COMMISSION)).toFixed(2);
+  const row = input.closest('.pricing-row');
+  const idx = [...document.querySelectorAll('.pricing-row')].indexOf(row);
+  const netEl = document.getElementById('net'+idx);
+  if(netEl) netEl.textContent = '£'+net;
+  calcEstimate();
+}
+
+// ── FLAT-RATE calcEstimate ──
+function calcEstimate() {
+  const words = parseInt(document.getElementById('calcWords')?.value) || 0;
+  const rights = parseInt(document.getElementById('calcRights')?.value) || 0;
+
+  // Tier base prices (what artist set)
+  const r0 = parseFloat(document.getElementById('rate0')?.value) || 35;   // 0-100 words
+  const r1 = parseFloat(document.getElementById('rate1')?.value) || 75;   // 101-300
+  const r2 = parseFloat(document.getElementById('rate2')?.value) || 130;  // 301-600
+  const r3 = parseFloat(document.getElementById('rate3')?.value) || 200;  // 601-1000
+  const r4 = parseFloat(document.getElementById('rate4')?.value) || 300;  // 1001+
+
+  // Derive per-word rates from tier prices (price / midpoint of tier)
+  const pw0 = r0 / 100;        // £ per word for tier 0
+  const pw1 = r1 / 300;        // £ per word for tier 1
+  const pw2 = r2 / 600;        // £ per word for tier 2
+  const pw3 = r3 / 1000;       // £ per word for tier 3
+  const pw4 = r4 / 1500;       // £ per word for tier 4 (base rate continues scaling)
+
+  let gross = 0;
+
+  if (words <= 100) {
+    gross = r0; // flat for small jobs
+  } else if (words <= 300) {
+    gross = r1 + (words - 300) * pw1; // scale within tier
+    if (gross < r0) gross = r1;
+    gross = r1;
+    // Linear interpolation between tier prices
+    gross = r0 + (r1 - r0) * ((words - 100) / 200);
+  } else if (words <= 600) {
+    gross = r1 + (r2 - r1) * ((words - 300) / 300);
+  } else if (words <= 1000) {
+    gross = r2 + (r3 - r2) * ((words - 600) / 400);
+  } else if (words <= 3000) {
+    // Scale linearly from r3 to 3x r4 for up to 3000 words
+    gross = r3 + (r4 - r3) * ((words - 1000) / 2000);
+  } else {
+    // Beyond 3000: use audiobook per-word rate that scales continuously
+    gross = r4 + (words - 3000) * pw4;
+  }
+
+  gross += rights;
+  const fee = gross * PLATFORM_COMMISSION;
+  const net = gross - fee;
+
+  const ct = document.getElementById('calcTotal'); if(ct) ct.textContent = '£'+Math.round(gross);
+  const cn = document.getElementById('calcNet');   if(cn) cn.textContent = '£'+Math.round(net);
+  const cf = document.getElementById('calcFee');   if(cf) cf.textContent = '£'+Math.round(fee);
+
+  // Show word count context
+  const hint = document.getElementById('calcHint');
+  if(hint) {
+    const tier = words<=100?'Short':words<=300?'Medium':words<=600?'Standard':words<=1000?'Long':'Audiobook/Long-form';
+    hint.textContent = tier+' project · '+words.toLocaleString()+' words · £'+Math.round(gross/words*100)/100+'/word effective rate';
+  }
+}
+
+window.saveAvailability = async function(available) {
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    if (user) await db.from('artists').update({ is_available: available }).eq('id', user.id);
+  } catch(e) { console.error('Avail save error:', e); }
+};
+
+// ── COMMISSION ──
+async function loadCommission() {
+  try {
+    const { data } = await db.from('platform_settings').select('commission_pct, artist_pct').single();
+    if (data) {
+      PLATFORM_COMMISSION = (data.commission_pct || 15) / 100;
+      const artistPct = data.artist_pct || Math.round((1 - PLATFORM_COMMISSION) * 100);
+      const commEl = document.getElementById('commPct'); if(commEl) commEl.textContent = Math.round(PLATFORM_COMMISSION*100);
+      const artEl = document.getElementById('artistPct'); if(artEl) artEl.textContent = artistPct;
+    }
+  } catch(e) {}
+}
+
+// ── LOAD ARTIST PROFILE ──
+async function loadArtistProfile() {
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) { window.location.href = 'index.html'; return; }
+
+  const { data: profile } = await db.from('profiles').select('*').eq('id', user.id).single();
+  const { data: artist }  = await db.from('artists').select('*').eq('id', user.id).single();
+  const { data: langs }   = await db.from('artist_languages').select('*').eq('artist_id', user.id);
+
+  // Use display_name from artists OR full_name from profiles OR user metadata
+  const displayName = artist?.display_name || profile?.full_name || user.user_metadata?.full_name || '';
+  const email = profile?.email || user.email || '';
+
+  // Availability toggle
+  const availT = document.getElementById('availToggle');
+  if (availT && artist) {
+    availT.checked = artist.is_available === true;
+    updateAvailLabel(artist.is_available === true);
+  }
+
+  if (displayName) {
+    const nameParts = displayName.trim().split(' ');
+    const initials = nameParts.length > 1
+      ? (nameParts[0][0] + nameParts[nameParts.length-1][0]).toUpperCase()
+      : (nameParts[0]?.[0] || '?').toUpperCase();
+
+    // Sidebar
+    const sbAv = document.getElementById('sbAv'); if(sbAv) sbAv.textContent = initials;
+    const sbName = document.getElementById('sbName'); if(sbName) sbName.textContent = displayName;
+    const sbLang = document.getElementById('sbLang');
+    if (sbLang) {
+      const additionalLangs = (langs||[]).filter(l => !l.is_primary).map(l=>l.language);
+      const allLangs = [...new Set([artist?.primary_language, ...additionalLangs].filter(Boolean))];
+      sbLang.textContent = allLangs.slice(0,3).map(l=>l.charAt(0).toUpperCase()+l.slice(1)).join(' · ');
+    }
+
+    // Profile page header
+    const profileAvLarge = document.getElementById('profileAvLarge'); if(profileAvLarge) profileAvLarge.textContent = initials;
+    const profileAvName = document.getElementById('profileAvName'); if(profileAvName) profileAvName.textContent = displayName;
+    const profileAvSub = document.getElementById('profileAvSub');
+    if (profileAvSub) {
+      const additionalLangs2 = (langs||[]).filter(l => !l.is_primary).map(l=>l.language);
+      const langList = [...new Set([artist?.primary_language, ...additionalLangs2].filter(Boolean))]
+        .map(l=>l.charAt(0).toUpperCase()+l.slice(1)).join(' · ');
+      profileAvSub.textContent = (langList||'') + (profile?.location ? ' · '+profile.location : '') + ' · Verified Artist';
+    }
+  }
+
+  // Profile form fields
+  const el = id => document.getElementById(id);
+  const nameParts = displayName.split(' ');
+  if(el('artFirst'))    el('artFirst').value    = nameParts[0] || '';
+  if(el('artLast'))     el('artLast').value     = nameParts.slice(1).join(' ') || '';
+  if(el('artDisplay'))  el('artDisplay').value  = displayName;
+  if(el('artLocation')) el('artLocation').value = profile?.location || '';
+  if(el('settingsEmail')) el('settingsEmail').value = email;
+
+  // Studio fields from artists table
+  if(artist) {
+    const micEl = document.querySelector('input[placeholder*="Neumann"]');
+    if(micEl && artist.microphone) micEl.value = artist.microphone;
+    const ifaceEl = document.querySelector('input[placeholder*="Focusrite"]');
+    if(ifaceEl && artist.audio_interface) ifaceEl.value = artist.audio_interface;
+    const studioEl = document.querySelector('input[placeholder*="home studio"]');
+    if(studioEl && artist.studio_description) studioEl.value = artist.studio_description;
+  }
+
+  // Phone
+  if (profile?.phone) {
+    const ph = profile.phone;
+    const ccEl = el('artCC');
+    if (ccEl) {
+      const matched = Array.from(ccEl.options).map(o=>o.value).find(cc=>ph.startsWith(cc));
+      if (matched) { ccEl.value = matched; if(el('artPhone')) el('artPhone').value = ph.slice(matched.length); }
+      else { if(el('artPhone')) el('artPhone').value = ph; }
+    }
+  }
+
+  // Primary language — from artists table
+  if (artist?.primary_language) {
+    const plEl = el('artPrimaryLang');
+    if (plEl) plEl.value = artist.primary_language;
+  }
+
+  // Load additional languages
+  await loadAdditionalLanguages(artist?.primary_language);
+}
+
+// ── SAVE ARTIST PROFILE ──
+async function saveArtistProfile() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const el = id => document.getElementById(id);
+  const cc = el('artCC')?.value || '+44';
+  const ph = el('artPhone')?.value?.trim().replace(/\s/g,'') || '';
+  const phone = ph ? cc+ph : null;
+  const firstName = el('artFirst')?.value?.trim() || '';
+  const lastName  = el('artLast')?.value?.trim()  || '';
+  const fullName  = (firstName + ' ' + lastName).trim();
+  const displayName = el('artDisplay')?.value?.trim() || fullName;
+
+  // Update profiles table
+  const { error: pe } = await db.from('profiles').update({
+    full_name: fullName, location: el('artLocation')?.value||null, phone,
+    updated_at: new Date().toISOString()
+  }).eq('id', user.id);
+  if (pe) { showToast('Error saving: '+pe.message,'error'); return; }
+
+  // Update artists table
+  const bioEl = document.getElementById('artBio');
+  const micEl = document.querySelector('input[placeholder*="Neumann"]');
+  const ifaceEl = document.querySelector('input[placeholder*="Focusrite"]');
+  const studioEl = document.querySelector('input[placeholder*="home studio"]');
+  const primaryLang = el('artPrimaryLang')?.value || null;
+
+  await db.from('artists').update({
+    display_name: displayName,
+    bio: bioEl?.value || null,
+    primary_language: primaryLang,
+    microphone: micEl?.value || null,
+    audio_interface: ifaceEl?.value || null,
+    studio_description: studioEl?.value || null,
+    updated_at: new Date().toISOString()
+  }).eq('id', user.id);
+
+  showToast('Profile saved successfully','success');
+  hideSaveBar();
+  loadArtistProfile();
+}
+
+// ── LOAD ADDITIONAL LANGUAGES FROM DB ──
+async function loadAdditionalLanguages(primaryLang) {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const { data: langs } = await db.from('artist_languages').select('*').eq('artist_id', user.id);
+  const container = document.getElementById('langTags'); if (!container) return;
+
+  // Build the bio field too (was previously separate)
+  const { data: artist } = await db.from('artists').select('bio').eq('id', user.id).single();
+  const bioEl = document.getElementById('artBio');
+  if (bioEl && artist?.bio) bioEl.value = artist.bio;
+
+  if (!langs || langs.length === 0) {
+    container.innerHTML = '<div style="font-size:13px;color:var(--ink3);padding:4px 0">No additional languages added yet. Select one below and click Request verification.</div>';
+    return;
+  }
+  container.innerHTML = langs.map(l => {
+    const verified = l.is_verified === true;
+    const langDisplay = l.language.charAt(0).toUpperCase() + l.language.slice(1);
+    return `<div class="lang-tag ${verified?'primary':''}">
+      ${langDisplay}
+      <span style="font-size:10px;padding:1px 5px;border-radius:10px;background:${verified?'rgba(11,107,88,.15)':'rgba(154,101,0,.12)'};color:${verified?'var(--teal)':'var(--amber)'};margin-left:4px;font-weight:600">${verified?'✓ Verified':'Pending'}</span>
+      ${!verified?`<span class="remove" onclick="removeLangDB('${l.id}',this)" style="margin-left:4px">×</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+async function requestLangVerification() {
+  const sel = document.getElementById('addLangSelect');
+  const lang = sel?.value;
+  if (!lang) { showToast('Please choose a language first','error'); return; }
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  // Check not already added
+  const { data: existing } = await db.from('artist_languages').select('id').eq('artist_id',user.id).eq('language',lang).maybeSingle();
+  if (existing) { showToast('You already have this language listed','error'); return; }
+  const { error } = await db.from('artist_languages').insert({ artist_id: user.id, language: lang, is_verified: false });
+  if (error) { showToast('Could not add language: '+error.message,'error'); return; }
+  showToast('Language verification requested! Upload a demo in this language — admin will verify and approve it.','success');
+  sel.value = '';
+  loadAdditionalLanguages();
+}
+
+async function removeLangDB(id, el) {
+  if (!confirm('Remove this language?')) return;
+  await db.from('artist_languages').delete().eq('id', id);
+  el.closest('.lang-tag').remove();
+  showToast('Language removed','success');
+}
+
+// ── SETTINGS EMAIL ──
+async function loadSettingsEmail() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const el = document.getElementById('settingsEmail');
+  if (el) el.value = user.email || '';
+}
+
+// ── CHANGE PASSWORD ──
+async function changeArtistPassword() {
+  const p1 = document.getElementById('settingsNewPass')?.value;
+  const p2 = document.getElementById('settingsConfirmPass')?.value;
+  if (!p1) { showToast('Enter a new password','error'); return; }
+  if (p1 !== p2) { showToast('Passwords do not match','error'); return; }
+  if (p1.length < 8) { showToast('Password must be at least 8 characters','error'); return; }
+  const { error } = await db.auth.updateUser({ password: p1 });
+  if (error) { showToast('Error updating password: '+error.message,'error'); return; }
+  showToast('Password updated successfully','success');
+  document.getElementById('settingsNewPass').value = '';
+  document.getElementById('settingsConfirmPass').value = '';
+}
+
+// ── MAIN DASHBOARD LOADER ──
+async function loadDashboard() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+
+  // Set safe empty states immediately so "Loading…" never sticks
+  const tbody = document.getElementById('ordersTableBody');
+  const abody = document.getElementById('activeOrdersBody');
+  const emptyRow = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">No active orders yet — submit auditions to get hired!</td></tr>';
+  if (tbody) tbody.innerHTML = emptyRow;
+  if (abody) abody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">No active orders yet.</td></tr>';
+
+  const { data: orders, error } = await db.from('orders').select('*').eq('artist_id', user.id).order('created_at', { ascending: false });
+  if (error) { console.error('Orders error:', error); return; }
+  if (!orders) return;
+
+  const active = orders.filter(o => ['escrow_held','recording','audio_delivered','awaiting_approval'].includes(o.status));
+  const completed = orders.filter(o => o.status === 'completed');
+  const now = new Date();
+  const monthEarnings = completed.filter(o => {
+    const d = new Date(o.created_at);
+    return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+  }).reduce((s,o) => s+(o.artist_pence||0), 0) / 100;
+  const allTime = completed.reduce((s,o) => s+(o.artist_pence||0), 0) / 100;
+  const pending = active.reduce((s,o) => s+(o.artist_pence||0), 0) / 100;
+
+  const { data: artistMeta } = await db.from('artists').select('rating_avg,rating_count,response_rate,total_earnings,is_available').eq('id', user.id).single();
+
+  // Metrics
+  const setM = (id,v) => { const el=document.getElementById(id); if(el)el.textContent=v; };
+  setM('metMonthEarn', '£'+monthEarnings.toFixed(0));
+  setM('metActiveOrders', active.length);
+  setM('metResponseRate', artistMeta?.response_rate != null ? artistMeta.response_rate+'%' : '—');
+  setM('metRating', artistMeta?.rating_avg && artistMeta.rating_count > 0 ? artistMeta.rating_avg.toFixed(1)+' ★' : '—');
+  setM('metAllTimeEarn', '£'+(artistMeta?.total_earnings != null ? (artistMeta.total_earnings/100).toFixed(0) : allTime.toFixed(0)));
+  setM('metMonthEarnPage', '£'+monthEarnings.toFixed(0));
+  setM('metPending', '£'+pending.toFixed(0));
+
+  // Sidebar badge
+  const badgeO = document.getElementById('badgeOrders');
+  if (badgeO) { if(active.length>0){badgeO.textContent=active.length;badgeO.style.display='inline-block'} else badgeO.style.display='none'; }
+
+  // Orders alert banner
+  const banner = document.getElementById('ordersAlertBanner');
+  if (banner) {
+    const needUpload = active.filter(o => o.status==='escrow_held' || o.status==='recording');
+    if (needUpload.length > 0) {
+      banner.innerHTML = `<div class="alert alert-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span><strong>${needUpload.length} order${needUpload.length>1?'s':''}</strong> need your audio delivery. All files must be uploaded inside LinguaVoice.</span></div>`;
+    } else { banner.innerHTML = ''; }
+  }
+
+  // Active orders title
+  const ordTitle = document.getElementById('activeOrdersTitle');
+  if (ordTitle) ordTitle.textContent = 'All active orders (' + active.length + ')';
+
+  loadHomeOrders(active);
+  loadActiveOrders(active);
+  loadEarnings(orders);
+}
+
+// ── HOME ORDERS MINI TABLE ──
+function loadHomeOrders(active) {
+  const tbody = document.getElementById('ordersTableBody'); if (!tbody) return;
+  if (active.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">No active orders yet — submit auditions to get hired!</td></tr>'; return;
+  }
+  const sm = {
+    escrow_held:'<span class="status-pill s-new">Script ready</span>',
+    recording:'<span class="status-pill s-progress">Recording</span>',
+    audio_delivered:'<span class="status-pill s-review">Delivered</span>',
+    awaiting_approval:'<span class="status-pill s-review">In review</span>',
+  };
+  tbody.innerHTML = active.slice(0,5).map(o => {
+    const due = o.deadline ? new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
+    const val = o.artist_pence ? '£'+(o.artist_pence/100).toFixed(0) : '—';
+    return `<tr>
+      <td><span class="order-client">${o.artist_name||'Client'}</span><span class="order-detail">${o.word_count?o.word_count+' words':''}</span></td>
+      <td style="font-size:12px">${o.rate_tier||'—'}</td>
+      <td style="font-size:13px">${o.word_count||'—'}</td>
+      <td style="font-weight:500;color:var(--teal)">${val}</td>
+      <td style="font-size:12px;color:var(--ink3)">${due}</td>
+      <td>${sm[o.status]||o.status}</td>
+      <td>${(o.script_text||o.script_filename)?`<button class="btn btn-ghost btn-sm" onclick="viewScript('${o.id}')">View script</button>`:'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── ACTIVE ORDERS FULL TABLE ──
+function loadActiveOrders(active) {
+  const tbody = document.getElementById('activeOrdersBody'); if (!tbody) return;
+  if (active.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">No active orders yet.</td></tr>'; return;
+  }
+  const sm = {
+    escrow_held:'<span class="status-pill s-new">Script ready</span>',
+    recording:'<span class="status-pill s-progress">Recording</span>',
+    audio_delivered:'<span class="status-pill s-review">Delivered</span>',
+    awaiting_approval:'<span class="status-pill s-review">In review</span>',
+    completed:'<span class="status-pill s-done">Completed</span>',
+  };
+  tbody.innerHTML = active.map(o => {
+    const due = o.deadline ? new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
+    const val = o.artist_pence ? '£'+(o.artist_pence/100).toFixed(0) : '—';
+    return `<tr>
+      <td><span class="order-client">${o.artist_name||'Client'}</span><span class="order-detail">${o.direction_notes?o.direction_notes.substring(0,50)+'…':''}</span></td>
+      <td style="font-size:12px">${o.rate_tier||'—'}</td>
+      <td style="font-size:13px">${o.word_count||'—'}</td>
+      <td style="font-weight:500;color:var(--teal)">${val}</td>
+      <td style="font-size:12px;color:var(--ink3)">${due}</td>
+      <td>${sm[o.status]||o.status}</td>
+      <td><div style="display:flex;gap:4px">
+        ${(o.script_text||o.script_filename)?`<button class="btn btn-ghost btn-sm" onclick="viewScript('${o.id}')">Script</button>`:''}
+        <button class="btn btn-teal btn-sm" onclick="showToast('Audio upload coming with Stripe payments','success')">Upload audio</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── VIEW SCRIPT (proper modal) ──
+async function viewScript(orderId) {
+  const { data: o } = await db.from('orders').select('*').eq('id', orderId).single(); if (!o) return;
+  const due = o.deadline ? new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : 'Flexible';
+  showScriptModal(`
+    <div style="font-family:var(--ff);font-size:20px;color:var(--ink);margin-bottom:4px">Order script</div>
+    <div style="font-size:13px;color:var(--ink3);margin-bottom:20px">${o.artist_name||'Client'} · Due ${due}</div>
+    ${o.direction_notes?`<div style="background:var(--al);border:1px solid var(--ab);border-radius:var(--r2);padding:12px;font-size:13px;color:var(--amber);margin-bottom:14px;line-height:1.6"><strong>Direction notes:</strong> ${o.direction_notes}</div>`:''}
+    <div style="background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:14px;font-size:13px;color:var(--ink2);line-height:1.7;white-space:pre-wrap;max-height:50vh;overflow-y:auto">${o.script_text||'No script text — file: '+(o.script_filename||'none')}</div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      ${o.word_count?`<span style="font-size:12px;color:var(--ink3)">${o.word_count} words</span>`:''}
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="document.getElementById('scriptModal').style.display='none'">Close</button>
+    </div>
+  `);
+}
+
+// ── JOB ALERTS ──
+async function loadJobAlerts() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+
+  // Safe state immediately
+  const homeContainer = document.getElementById('homeJobAlerts');
+  const fullContainer = document.getElementById('jobAlertsList');
+  const loadingMsg = '<div style="text-align:center;padding:24px;color:var(--ink3);font-size:13px">Loading job alerts…</div>';
+  if (homeContainer) homeContainer.innerHTML = loadingMsg;
+
+  const { data: artist } = await db.from('artists').select('primary_language, is_available').eq('id', user.id).single();
+  const { data: langs }  = await db.from('artist_languages').select('language').eq('artist_id', user.id);
+
+  const unavailMsg = '<div style="text-align:center;padding:32px;color:var(--ink3)"><div style="font-size:32px;margin-bottom:8px">🔕</div><div style="font-size:14px;font-weight:500;color:var(--ink2)">You are currently unavailable</div><p style="font-size:13px;margin-top:6px">Toggle "Available for bookings" to see job alerts.</p></div>';
+  if (!artist?.is_available) {
+    if (homeContainer) homeContainer.innerHTML = unavailMsg;
+    if (fullContainer) fullContainer.innerHTML = unavailMsg;
+    return;
+  }
+
+  const allLangs = [...new Set([artist.primary_language, ...(langs?.map(l=>l.language)||[])].filter(Boolean))];
+  const { data: jobs } = await db.from('jobs').select('*').eq('status','open').in('language', allLangs).order('created_at',{ascending:false}).limit(20);
+
+  // Update badges
+  const badgeJ = document.getElementById('badgeJobs');
+  const jobCount = jobs?.length || 0;
+  if (badgeJ) { if(jobCount>0){badgeJ.textContent=jobCount;badgeJ.style.display='inline-block'} else badgeJ.style.display='none'; }
+  const topCount = document.getElementById('topbarJobCount'); if(topCount) topCount.textContent = jobCount;
+
+  const noJobsMsg = '<div style="text-align:center;padding:32px;color:var(--ink3)"><div style="font-size:32px;margin-bottom:8px">🎙️</div><div style="font-size:14px;font-weight:500;color:var(--ink2)">No matching jobs right now</div><p style="font-size:13px;margin-top:6px">New jobs matching your languages will appear here instantly.</p></div>';
+  if (!jobs || jobs.length === 0) {
+    if (homeContainer) homeContainer.innerHTML = noJobsMsg;
+    if (fullContainer) fullContainer.innerHTML = noJobsMsg;
+    return;
+  }
+
+  const buildCard = (j, compact) => {
+    const posted = new Date(j.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const wc = j.script ? j.script.trim().split(/\s+/).length : null;
+    const budget = j.budget_min && j.budget_max ? '£'+j.budget_min+'–£'+j.budget_max : j.budget_min ? 'From £'+j.budget_min : 'TBD';
+    const lang = j.language ? j.language.charAt(0).toUpperCase()+j.language.slice(1) : '—';
+    return `<div class="job-alert-card">
+      <div class="jac-top">
+        <div class="jac-badge new">🎙️</div>
+        <div class="jac-info">
+          <div class="jac-title">${lang}${j.gender&&j.gender!=='any'?' '+j.gender.charAt(0).toUpperCase()+j.gender.slice(1):''} — ${j.use_case||'Voiceover project'}</div>
+          <div class="jac-meta">
+            <span>📍 Remote</span>
+            ${wc?'<span>📋 ~'+wc+' words</span>':''}
+            ${j.deadline?'<span>📅 '+new Date(j.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</span>':''}
+            <span>🗓 Posted ${posted}</span>
+          </div>
+          ${!compact&&j.script?`<div style="margin-top:8px;font-size:12px;color:var(--ink2);background:var(--bg);padding:8px 10px;border-radius:var(--r1);border:1px solid var(--b)"><strong>Script preview:</strong> "${j.script.substring(0,120)}${j.script.length>120?'…':''}"</div>`:''}
+        </div>
+        <div class="jac-budget">${budget}</div>
+      </div>
+      <div class="jac-footer">
+        <span class="jac-match">✓ Matches your ${lang} profile</span>
+        <button class="btn btn-ghost btn-sm">View brief</button>
+        <button class="btn btn-teal btn-sm" onclick="submitAudition('${j.id}',this)">Submit audition →</button>
+      </div>
+    </div>`;
+  };
+
+  if (homeContainer) homeContainer.innerHTML = buildCard(jobs[0], true);
+  if (fullContainer) fullContainer.innerHTML = jobs.map(j => buildCard(j, false)).join('');
+}
+
+// ── SUBMIT AUDITION ──
+async function submitAudition(jobId, btn) {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const { data: existing } = await db.from('auditions').select('id').eq('job_id',jobId).eq('artist_id',user.id).maybeSingle();
+  if (existing) { showToast('You already submitted an audition for this job','error'); return; }
+  if (btn) { btn.textContent = 'Submitting…'; btn.disabled = true; }
+  const { error } = await db.from('auditions').insert({ job_id:jobId, artist_id:user.id, status:'submitted' });
+  if (error) { showToast('Could not submit: '+error.message,'error'); if(btn){btn.textContent='Submit audition →';btn.disabled=false;} return; }
+  showToast('Audition submitted! The client will be notified.','success');
+  if (btn) { btn.textContent = '✓ Submitted'; btn.style.background = 'var(--green)'; btn.disabled = true; }
+}
+
+// ── EARNINGS ──
+function loadEarnings(orders) {
+  const completed = orders.filter(o => o.status === 'completed');
+  // By language
+  const byLang = {};
+  completed.forEach(o => { const l=o.language||'Other'; byLang[l]=(byLang[l]||0)+(o.artist_pence||0)/100; });
+  const langEl = document.getElementById('earningsByLang');
+  if (langEl) {
+    if (!Object.keys(byLang).length) { langEl.innerHTML='<div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">No earnings yet</div>'; }
+    else {
+      const maxL = Math.max(...Object.values(byLang),1);
+      langEl.innerHTML = Object.entries(byLang).sort((a,b)=>b[1]-a[1]).map(([l,v])=>
+        `<div class="e-bar-row"><div class="e-bar-label">${l.charAt(0).toUpperCase()+l.slice(1)}</div><div class="e-bar-track"><div class="e-bar-fill" style="width:${Math.round(v/maxL*100)}%"></div></div><div class="e-bar-val">£${v.toFixed(0)}</div></div>`
+      ).join('');
+    }
+  }
+  // By category
+  const byCat = {};
+  completed.forEach(o => { const c=o.use_case||o.booking_type||'Other'; byCat[c]=(byCat[c]||0)+(o.artist_pence||0)/100; });
+  const catEl = document.getElementById('earningsByCat');
+  if (catEl) {
+    if (!Object.keys(byCat).length) { catEl.innerHTML='<div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">No earnings yet</div>'; }
+    else {
+      const maxC = Math.max(...Object.values(byCat),1);
+      catEl.innerHTML = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+        `<div class="e-bar-row"><div class="e-bar-label">${c}</div><div class="e-bar-track"><div class="e-bar-fill" style="width:${Math.round(v/maxC*100)}%"></div></div><div class="e-bar-val">£${v.toFixed(0)}</div></div>`
+      ).join('');
+    }
+  }
+}
+
+// ── PRICING — load from DB ──
+async function loadArtistPricing() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const { data: tiers } = await db.from('pricing').select('*').eq('artist_id', user.id);
+  const { data: addons } = await db.from('pricing_addons').select('*').eq('artist_id', user.id);
+
+  // Map tiers to the 3 pricing rows by tier name
+  if (tiers && tiers.length > 0) {
+    const inputs = document.querySelectorAll('.price-input');
+    tiers.sort((a,b) => (a.word_limit_min||0) - (b.word_limit_min||0));
+    tiers.forEach((tier, i) => {
+      if (inputs[i]) {
+        inputs[i].value = parseFloat(tier.rate_per_word || 0).toFixed(2);
+        calcNet(inputs[i]);
+      }
+    });
+  }
+
+  // Map addons
+  if (addons && addons.length > 0) {
+    const addonInputs = document.querySelectorAll('.addon-card .price-input');
+    addons.forEach((a, i) => {
+      if (addonInputs[i]) addonInputs[i].value = parseFloat(a.price || 0).toFixed(0);
+    });
+  }
+}
+
+async function saveArtistPricing() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const inputs = document.querySelectorAll('.pricing-row .price-input');
+  const tiers = [
+    { tier: 'starter', word_limit_min: 1, word_limit_max: 150 },
+    { tier: 'standard', word_limit_min: 151, word_limit_max: 500 },
+    { tier: 'extended', word_limit_min: 501, word_limit_max: 99999 },
+  ];
+  // Upsert each tier
+  for (let i = 0; i < tiers.length; i++) {
+    const rate = parseFloat(inputs[i]?.value) || 0;
+    const { data: existing } = await db.from('pricing').select('id').eq('artist_id', user.id).eq('tier', tiers[i].tier).maybeSingle();
+    if (existing) {
+      await db.from('pricing').update({ rate_per_word: rate }).eq('id', existing.id);
+    } else {
+      await db.from('pricing').insert({ artist_id: user.id, ...tiers[i], rate_per_word: rate });
+    }
+  }
+  // Save addons
+  const addonCards = document.querySelectorAll('.addon-card');
+  const addonNames = ['Commercial rights','Broadcast rights','24-hour fast delivery','Second language','Full audio mastering','Extra revision'];
+  await db.from('pricing_addons').delete().eq('artist_id', user.id);
+  const addonRows = [];
+  addonCards.forEach((card, i) => {
+    const input = card.querySelector('.price-input');
+    const price = parseFloat(input?.value) || 0;
+    if (price > 0) addonRows.push({ artist_id: user.id, name: addonNames[i]||'Add-on', price });
+  });
+  if (addonRows.length > 0) await db.from('pricing_addons').insert(addonRows);
+  showToast('Pricing saved successfully','success');
+  hideSaveBar();
+}
+
+// ── PAYOUTS — load real history ──
+async function loadPayoutHistory() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const { data: payouts } = await db.from('payouts').select('*').eq('artist_id', user.id).order('created_at', { ascending: false });
+  const tbody = document.querySelector('.payout-history tbody'); if (!tbody) return;
+  if (!payouts || payouts.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">No payout history yet. Payouts are sent every Wednesday once orders are approved.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = payouts.map(p => {
+    const date = new Date(p.paid_at||p.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const gross = p.amount_pence ? (p.amount_pence/100).toFixed(2) : '—';
+    const fee = p.amount_pence ? (p.amount_pence * PLATFORM_COMMISSION / (1-PLATFORM_COMMISSION) / 100).toFixed(2) : '—';
+    const isPaid = p.status === 'paid';
+    return `<tr>
+      <td>${date}</td>
+      <td style="font-size:12px;color:var(--ink3)">—</td>
+      <td style="font-weight:500">£${gross}</td>
+      <td style="font-size:12px;color:var(--ink3)">£${fee}</td>
+      <td style="font-weight:500;color:var(--teal)">£${gross}</td>
+      <td><span class="status-pill ${isPaid?'s-done':'s-progress'}">${isPaid?'Paid':'Pending'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── DEMO MANAGER ──
+async function loadArtistDemos() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const list = document.getElementById('demoList'); if (!list) return;
+  const titleEl = document.getElementById('demoCardTitle');
+
+  const { data: demos, error } = await db.from('demos').select('*').eq('artist_id', user.id).order('sort_order');
+
+  if (error) {
+    list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--red);font-size:13px">Error loading demos. Please refresh.</div>';
+    console.error('Demo load error:', error);
+    return;
+  }
+
+  if (titleEl) titleEl.textContent = `Your demo reels${demos&&demos.length?' ('+demos.length+')':''}`;
+
+  if (!demos || demos.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:32px;color:var(--ink3)">
+      <div style="font-size:36px;margin-bottom:10px">🎙️</div>
+      <div style="font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:4px">No demos uploaded yet</div>
+      <div style="font-size:13px;margin-bottom:16px">Upload an MP3 (max 60 seconds, 10MB) to appear on your public profile.</div>
+      <button class="btn btn-ghost btn-sm" onclick="openDemoUploadModal()">Upload your first demo</button>
+    </div>`;
+    return;
+  }
+
+  const bh = [30,55,70,45,85,60,75,40,90,55,65,50,80,45,70,60,35,75,50,85];
+  list.innerHTML = demos.map(d => `
+    <div class="demo-item">
+      <button class="demo-play-btn" onclick="toggleDemo(this)">
+        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+      </button>
+      <div class="demo-waveform">${bh.map(h=>'<span style="height:'+h+'%;transition:background .15s"></span>').join('')}</div>
+      <div class="demo-meta" style="flex:1;min-width:0;margin-left:10px">
+        <div class="demo-name">${d.title||'Demo'}</div>
+        <div class="demo-tags">
+          <span class="demo-tag primary">${d.language||'General'}</span>
+          <span class="demo-tag">${d.category||'Demo'}</span>
+          ${d.duration_seconds?`<span class="demo-tag">${Math.floor(d.duration_seconds/60)}:${(d.duration_seconds%60).toString().padStart(2,'0')}</span>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-danger btn-sm" onclick="deleteDemo('${d.id}','${d.file_url||''}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+async function deleteDemo(demoId, fileUrl) {
+  if (!confirm('Delete this demo? This cannot be undone.')) return;
+  try {
+    const { data: { user } } = await db.auth.getUser(); if (!user) return;
+    if (fileUrl) {
+      const urlParts = fileUrl.split('/demos/');
+      if (urlParts.length > 1) await db.storage.from('demos').remove(['demos/'+urlParts[1]]);
+    }
+    await db.from('demos').delete().eq('id', demoId).eq('artist_id', user.id);
+    showToast('Demo deleted','success');
+    loadArtistDemos();
+  } catch(e) { showToast('Could not delete: '+e.message,'error'); }
+}
+
+// ── DEMO UPLOAD MODAL ──
+function openDemoUploadModal() {
+  document.getElementById('demoUploadModal').style.display = 'flex';
+  document.getElementById('demoFileLabel').textContent = 'Click to choose MP3 file';
+  document.getElementById('demoFileInput').value = '';
+  document.getElementById('demoTitleInput').value = '';
+  document.getElementById('demoUploadMsg').style.display = 'none';
+  document.getElementById('demoUploadBtn').disabled = false;
+  document.getElementById('demoUploadBtn').textContent = 'Upload demo →';
+  // Pre-select primary language from profile select
+  const primaryLang = document.getElementById('artPrimaryLang')?.value;
+  const demoSel = document.getElementById('demoLangSelect');
+  if(demoSel && primaryLang) demoSel.value = primaryLang;
+}
+
+function closeDemoModal() {
+  document.getElementById('demoUploadModal').style.display = 'none';
+}
+
+function onDemoFileChosen(input) {
+  const file = input.files[0];
+  if (file) {
+    document.getElementById('demoFileLabel').textContent = file.name + ' (' + (file.size/1024/1024).toFixed(1) + 'MB)';
+    // Auto-fill title if empty
+    const titleEl = document.getElementById('demoTitleInput');
+    if (titleEl && !titleEl.value) {
+      const lang = document.getElementById('demoLangSelect')?.value || '';
+      const cat  = document.getElementById('demoCatSelect')?.value || '';
+      const langDisplay = lang.charAt(0).toUpperCase() + lang.slice(1);
+      titleEl.value = langDisplay + (cat ? ' — ' + cat : '') + ' Demo';
+    }
+  }
+}
+
+function showDemoMsg(msg, ok) {
+  const el = document.getElementById('demoUploadMsg');
+  el.style.display = 'block';
+  el.style.background = ok ? 'var(--grl)' : 'var(--rl)';
+  el.style.border = '1px solid ' + (ok ? 'var(--grb)' : 'var(--rb)');
+  el.style.color = ok ? 'var(--green)' : 'var(--red)';
+  el.textContent = msg;
+}
+
+async function submitDemoUpload() {
+  const lang  = document.getElementById('demoLangSelect')?.value;
+  const cat   = document.getElementById('demoCatSelect')?.value;
+  const title = document.getElementById('demoTitleInput')?.value?.trim();
+  const input = document.getElementById('demoFileInput');
+  const file  = input?.files[0];
+  const btn   = document.getElementById('demoUploadBtn');
+
+  if (!lang)  { showDemoMsg('Please choose a language.', false); return; }
+  if (!file)  { showDemoMsg('Please choose an MP3 file.', false); return; }
+  if (!title) { showDemoMsg('Please enter a title for this demo.', false); return; }
+
+  // Validate file type
+  if (file.type !== 'audio/mpeg' && !file.name.toLowerCase().endsWith('.mp3')) {
+    showDemoMsg('Only MP3 files are accepted.', false); return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    showDemoMsg('File too large — maximum 10MB.', false); return;
+  }
+
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+
+  // Check 3-per-language limit
+  const { data: existing } = await db.from('demos').select('id').eq('artist_id', user.id).eq('language', lang);
+  if (existing && existing.length >= 3) {
+    showDemoMsg('Maximum 3 demos per language. Please delete an existing ' + lang + ' demo first.', false);
+    return;
+  }
+
+  // Check duration
+  const audio = new Audio();
+  const objUrl = URL.createObjectURL(file);
+  audio.src = objUrl;
+
+  audio.addEventListener('loadedmetadata', async () => {
+    URL.revokeObjectURL(objUrl);
+    if (audio.duration > 62) {
+      showDemoMsg('Demo must be 60 seconds or less — yours is ' + Math.round(audio.duration) + 's.', false);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Uploading…';
+    showDemoMsg('Uploading your demo…', true);
+
+    try {
+      const fileName = 'demos/' + user.id + '/' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      const { error: uploadErr } = await db.storage.from('demos').upload(fileName, file, { upsert: false });
+      if (uploadErr) { showDemoMsg('Upload failed: ' + uploadErr.message, false); btn.disabled=false; btn.textContent='Upload demo →'; return; }
+
+      const { data: urlData } = db.storage.from('demos').getPublicUrl(fileName);
+
+      const { error: dbErr } = await db.from('demos').insert({
+        artist_id: user.id,
+        title: title,
+        language: lang,
+        category: cat,
+        file_url: urlData.publicUrl,
+        duration_seconds: Math.round(audio.duration)
+      });
+      if (dbErr) { showDemoMsg('Could not save demo: ' + dbErr.message, false); btn.disabled=false; btn.textContent='Upload demo →'; return; }
+
+      showDemoMsg('Demo uploaded successfully!', true);
+      setTimeout(() => { closeDemoModal(); loadArtistDemos(); }, 1200);
+    } catch(e) {
+      showDemoMsg('Error: ' + e.message, false);
+      btn.disabled = false; btn.textContent = 'Upload demo →';
+    }
+  });
+
+  audio.addEventListener('error', () => {
+    showDemoMsg('Could not read audio file — please try again.', false);
+  });
+}
+
+// ── MESSAGES ──
+async function artistLoadMessages() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const list = document.getElementById('artistMsgList');
+  if (list) list.innerHTML = '<div style="text-align:center;padding:24px 12px;color:var(--ink3);font-size:13px">Loading…</div>';
+  const { data: orders } = await db.from('orders').select('id,artist_name,value_pence,status').eq('artist_id',user.id).order('created_at',{ascending:false});
+  if (!list) return;
+  if (!orders || orders.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:24px 12px;color:var(--ink3);font-size:13px">No conversations yet.<br/>Messages appear here when clients book you.</div>';
+    return;
+  }
+  // Update badge
+  const badgeM = document.getElementById('badgeMessages');
+  if (badgeM) { badgeM.textContent = orders.length; badgeM.style.display = 'inline-block'; }
+
+  list.innerHTML = orders.map((o,i) =>
+    `<div class="msg-list-item ${i===0?'active':''}" onclick="artistLoadThread('${o.id}','${(o.artist_name||'Client').replace(/'/g,"\'")}',this)">
+      <div class="msg-av">${(o.artist_name||'C')[0].toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div class="msg-item-name">${o.artist_name||'Client'}</div>
+        <div class="msg-item-preview">${o.value_pence?'£'+(o.value_pence/100).toFixed(0)+' · ':''} ${o.status}</div>
+      </div>
+    </div>`
+  ).join('');
+  if (orders[0]) artistLoadThread(orders[0].id, orders[0].artist_name||'Client', list.firstChild);
+}
+
+async function artistLoadThread(orderId, clientName, el) {
+  document.querySelectorAll('.msg-list-item').forEach(l => l.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const body = document.getElementById('artistMsgBody'); if (!body) return;
+  const header = document.getElementById('artistMsgHeader');
+  if (header) { header.style.display='flex'; header.innerHTML=`<div class="msg-thread-name">${clientName}</div>`; }
+  const { data: msgs } = await db.from('messages').select('*').eq('order_id',orderId).order('created_at');
+  const { data: { user } } = await db.auth.getUser();
+  if (!msgs || msgs.length === 0) {
+    body.innerHTML = '<div style="text-align:center;padding:32px;color:var(--ink3);font-size:13px">No messages yet — send the first one!</div>';
+  } else {
+    body.innerHTML = msgs.map(m => {
+      const isMe = m.sender_id === user?.id;
+      return `<div style="display:flex;justify-content:${isMe?'flex-end':'flex-start'};margin-bottom:10px">
+        <div class="msg-bubble ${isMe?'me':'them'}">${m.body}</div>
+      </div>`;
+    }).join('');
+  }
+  body.scrollTop = body.scrollHeight;
+  // Store on body element for sending
+  body.dataset.orderId = orderId;
+  body.dataset.clientName = clientName;
+  const inp = document.getElementById('artistMsgInput');
+  if (inp) inp.placeholder = 'Message '+clientName+'…';
+}
+
+async function artistSendMessage() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const body = document.getElementById('artistMsgBody');
+  const inp  = document.getElementById('artistMsgInput');
+  if (!body || !inp || !inp.value.trim()) return;
+  const orderId = body.dataset.orderId;
+  const clientName = body.dataset.clientName;
+  if (!orderId) { showToast('Select a conversation first','error'); return; }
+  const { error } = await db.from('messages').insert({ order_id:orderId, sender_id:user.id, body:inp.value.trim() });
+  if (error) { showToast('Could not send: '+error.message,'error'); return; }
+  inp.value = '';
+  artistLoadThread(orderId, clientName, null);
+}
+
+// ── INIT ──
+
+</script>
+</body>
+</html>

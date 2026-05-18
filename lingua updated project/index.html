@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LinguaVoice — Premium UK & Multilingual Voiceover Marketplace</title>
+<meta name="description" content="The UK's only premium multilingual voiceover marketplace. Hand-picked British talent. Urdu, Arabic, Punjabi, Hindi, Bengali and 50+ languages. Home studio quality guaranteed."/>
+<meta name="keywords" content="UK voiceover marketplace, British voice actor, multilingual voiceover UK, Urdu voice artist UK, Arabic voice actor UK, premium voiceover agency UK"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --w:#fff;--off:#fafaf8;--surf:#f5f4f0;--surf2:#eeecea;
+  --b:#e4e2db;--b2:#d0cec6;
+  --ink:#18180f;--ink2:#4a4940;--ink3:#8a8878;
+  --teal:#0c6b5a;--tl:#e5f2ef;--tb:#a8d4cc;
+  --gold:#9a7c2e;--gl:#fdf6e3;
+  --r1:6px;--r2:10px;--r3:16px;--r4:24px;--r5:32px;
+  --s1:0 1px 4px rgba(0,0,0,.06);--s2:0 4px 16px rgba(0,0,0,.08);--s3:0 12px 40px rgba(0,0,0,.10);
+  --ff:'Playfair Display',Georgia,serif;--fs:'Inter',system-ui,sans-serif;--mw:1160px;
+}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}body{font-family:var(--fs);color:var(--ink);background:var(--w);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--b)}
+.ni{max-width:var(--mw);margin:0 auto;padding:0 1.75rem;height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--ff);font-size:21px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.logo b{color:var(--teal);font-weight:400}
+.nl{display:flex;align-items:center;gap:1.75rem;list-style:none}
+.nl a{color:var(--ink2);font-size:14px;transition:color .15s}.nl a:hover{color:var(--ink)}
+.nr{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r2);font-family:var(--fs);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid transparent;white-space:nowrap;line-height:1}
+.bg{background:transparent;color:var(--ink);border-color:var(--b2)}.bg:hover{background:var(--surf)}
+.bd{background:var(--ink);color:#fff;border-color:var(--ink)}.bd:hover{background:#2c2c1e}
+.bt{background:var(--teal);color:#fff;border-color:var(--teal)}.bt:hover{background:#0a5a4b}
+.bot{background:transparent;color:var(--teal);border-color:var(--teal)}.bot:hover{background:var(--tl)}
+.bl{padding:13px 28px;font-size:15px;border-radius:var(--r3)}
+.hbg{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--ink)}
+.hbg svg{width:22px;height:22px}
+
+/* HERO */
+.hero{background:var(--w);padding:88px 1.75rem 72px;border-bottom:1px solid var(--b);text-align:center}
+.hkick{display:inline-flex;align-items:center;gap:8px;background:var(--gl);border:1px solid #e8d9a0;color:var(--gold);font-size:12px;font-weight:600;padding:5px 14px;border-radius:40px;margin-bottom:28px;letter-spacing:.05em;text-transform:uppercase}
+.hkick::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero h1{font-family:var(--ff);font-size:clamp(36px,5.5vw,66px);font-weight:400;line-height:1.1;color:var(--ink);letter-spacing:-.025em;max-width:780px;margin:0 auto 18px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:17px;color:var(--ink2);max-width:540px;margin:0 auto 18px;font-weight:300;line-height:1.7}
+.hq{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--ink3);margin-bottom:42px;flex-wrap:wrap}
+.hqd{width:4px;height:4px;border-radius:50%;background:var(--ink3)}
+
+/* SEARCH */
+.sbox{max-width:680px;margin:0 auto 10px;background:var(--w);border:1.5px solid var(--b2);border-radius:50px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:8px;box-shadow:var(--s2);flex-wrap:nowrap;width:100%}
+.sdiv{width:1px;height:28px;background:var(--b);flex-shrink:0;margin:0 2px}
+.ssel{border:none;outline:none;font-family:var(--fs);font-size:14px;color:var(--ink);background:transparent;cursor:pointer;padding:8px 4px;flex:1;min-width:0;max-width:100%}
+.gbtns{display:flex;gap:2px;padding:2px;background:var(--surf);border-radius:var(--r2);flex-shrink:0}
+.gb{padding:7px 12px;border-radius:var(--r1);font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink2);transition:all .15s;white-space:nowrap}
+.gb.on{background:var(--w);color:var(--ink);box-shadow:var(--s1)}
+.shint{font-size:13px;color:var(--ink3);text-align:center;margin-bottom:36px}
+.hstats{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.hs strong{display:block;font-size:21px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.hs span{font-size:12px;color:var(--ink3)}
+.hsep{width:1px;height:28px;background:var(--b)}
+
+/* SECTIONS */
+section{padding:80px 1.75rem}
+.si{max-width:var(--mw);margin:0 auto}
+.slbl{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.stitle{font-family:var(--ff);font-size:clamp(26px,3.2vw,40px);font-weight:400;line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
+.ssub{font-size:15px;color:var(--ink2);max-width:500px;line-height:1.7;font-weight:300}
+.sh{margin-bottom:48px}
+.sh.c{text-align:center}.sh.c .ssub{margin:0 auto}
+.sh.sp{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px}
+
+/* TRUST */
+.trust{background:var(--off);border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:16px 1.75rem}
+.trust-i{max-width:var(--mw);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
+.ti svg{width:14px;height:14px;color:var(--teal);flex-shrink:0}
+
+/* VOICE CARDS */
+.vs{background:var(--off);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-items:stretch}
+.vc{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);overflow:hidden;transition:all .2s;position:relative;display:flex;flex-direction:column}
+.vc:hover{box-shadow:var(--s2);transform:translateY(-2px);border-color:var(--b2)}
+.vpb{position:absolute;top:12px;right:12px;background:var(--gl);border:1px solid #e8d9a0;color:var(--gold);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase}
+.vc-featured{border-color:#e8d9a0;box-shadow:0 2px 12px rgba(140,109,31,.12)}
+.vc-featured:hover{border-color:var(--gold)}
+.vbook{padding:8px 14px 14px;display:flex;gap:8px}
+.vbook-btn{flex:1;padding:10px;border-radius:var(--r2);background:var(--teal);color:#fff;border:none;font-family:var(--fs);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.vbook-btn:hover{background:var(--td)}
+.vbook-post{padding:10px 12px;border-radius:var(--r2);background:transparent;color:var(--ink3);border:1px solid var(--b2);font-family:var(--fs);font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.vbook-post:hover{background:var(--surf);color:var(--ink);border-color:var(--b2)}
+/* Booking modal styles */
+.bm-artist{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surf);border-radius:var(--r2);margin-bottom:20px;border:1px solid var(--b)}
+.bm-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:20px;color:#fff;flex-shrink:0}
+.bm-name{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.bm-lang{font-size:13px;color:var(--ink2)}
+.bm-rating{font-size:12px;color:var(--ink3);margin-top:2px}
+.rate-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.rate-card{border:1.5px solid var(--b2);border-radius:var(--r2);padding:12px 10px;text-align:center;cursor:pointer;transition:all .15s;background:var(--w)}
+.rate-card:hover{border-color:var(--teal);background:var(--tl)}
+.rate-card.selected{border-color:var(--teal);background:var(--tl);box-shadow:0 0 0 2px rgba(11,107,88,.15)}
+.rate-card-tier{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:4px}
+.rate-card-price{font-size:18px;font-weight:700;color:var(--ink)}
+.rate-card-range{font-size:10px;color:var(--ink3);margin-top:2px}
+.addon-toggles{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.addon-toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--b2);border-radius:var(--r2);cursor:pointer;transition:all .15s;background:var(--w)}
+.addon-toggle:hover{border-color:var(--teal);background:var(--tl)}
+.addon-toggle.on{border-color:var(--teal);background:var(--tl)}
+.addon-name{font-size:13px;font-weight:500;color:var(--ink)}
+.addon-price{font-size:12px;color:var(--teal);font-weight:600}
+.bm-total{background:var(--ink);color:#fff;border-radius:var(--r2);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bm-total-label{font-size:13px;opacity:.7}
+.bm-total-amount{font-size:22px;font-weight:700}
+.bm-escrow-note{font-size:12px;color:var(--ink3);text-align:center;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.vct{padding:18px 18px 12px;display:flex;align-items:flex-start;gap:12px;min-height:110px}
+.vav{width:52px;height:52px;border-radius:50%;background:var(--surf);border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:20px;color:var(--ink2);flex-shrink:0;position:relative}
+.vao{position:absolute;bottom:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid white}
+.vn{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl{font-size:12px;color:var(--ink2);margin-bottom:6px;font-weight:300;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vtags{display:flex;flex-wrap:wrap;gap:4px;max-height:48px;overflow:hidden}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--surf);color:var(--ink2);border:1px solid var(--b)}
+.tagt{background:var(--tl);color:var(--teal);border-color:var(--tb)}
+.vp{padding:0 16px 12px}
+.wv{height:44px;background:var(--surf);border-radius:var(--r2);display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--b);cursor:pointer;transition:border-color .15s}
+.wv:hover{border-color:var(--tb)}.wv.playing{border-color:var(--teal)}
+.wvplay{width:28px;height:28px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.wv.playing .wvplay{background:var(--teal)}
+.wvplay svg{width:9px;height:9px;fill:white;margin-left:2px}
+.wvb{display:flex;align-items:center;gap:2px;flex:1;height:26px}
+.wvb span{display:block;flex:1;border-radius:2px;background:var(--b2)}
+.wv:hover .wvb span,.wv.playing .wvb span{background:var(--tb)}
+.wv.playing .wvb span{animation:pulse .7s ease-in-out infinite}
+.wv.playing .wvb span:nth-child(2n){animation-delay:.12s}
+.wv.playing .wvb span:nth-child(3n){animation-delay:.24s}
+@keyframes pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+.wvd{font-size:11px;color:var(--ink3);white-space:nowrap}
+.vstudio{font-size:11px;color:var(--ink3);padding:0 16px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf{padding:12px 16px;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.vpr{font-size:14px;font-weight:600;color:var(--ink)}.vpr small{font-size:12px;color:var(--ink3);font-weight:400}
+.vrt{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2)}
+.stars{color:#f59e0b;letter-spacing:-1px;font-size:13px}
+
+/* HOW */
+.how{background:var(--w)}
+.htabs{display:flex;gap:4px;background:var(--surf);padding:4px;border-radius:var(--r2);width:fit-content;border:1px solid var(--b);margin-bottom:44px}
+.htab{padding:8px 22px;border-radius:var(--r1);font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink2);transition:all .15s}
+.htab.on{background:var(--w);color:var(--ink);box-shadow:var(--s1)}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surf);border:1px solid var(--b);border-radius:var(--r3);overflow:hidden}
+.hstep{background:var(--w);padding:28px;border-right:1px solid var(--b);border-bottom:1px solid var(--b)}
+.hstep:nth-child(3n){border-right:none}
+.hstep:nth-child(n+4){border-bottom:none}
+.snum{font-family:var(--ff);font-size:38px;color:var(--b2);line-height:1;margin-bottom:14px}
+.sico{font-size:22px;margin-bottom:10px}
+.stit{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.sdesc{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* JOB POSTING */
+.job{background:var(--off);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.jflow{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.jform{background:var(--w);border:1px solid var(--b);border-radius:var(--r4);padding:28px;box-shadow:var(--s3)}
+.jft{font-family:var(--ff);font-size:22px;margin-bottom:5px}
+.jfs{font-size:13px;color:var(--ink2);margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.fi,.fsel,.fta{width:100%;padding:10px 13px;border:1px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:14px;color:var(--ink);background:var(--w);outline:none;transition:border-color .15s}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--teal)}
+.fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8878' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;cursor:pointer}
+.fta{resize:vertical;min-height:80px;line-height:1.5}
+.grow{display:flex;gap:6px}
+.gopt{flex:1;padding:10px;border:1.5px solid var(--b2);border-radius:var(--r2);text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);transition:all .15s}
+.gopt.on{border-color:var(--teal);background:var(--tl);color:var(--teal)}
+.npreview{background:var(--tl);border:1px solid var(--tb);border-radius:var(--r2);padding:14px 16px;margin:14px 0;font-size:13px;color:var(--teal);display:flex;align-items:flex-start;gap:10px}
+.npreview svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.jbens{display:flex;flex-direction:column;gap:18px}
+.jbc{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:22px}
+.jbi{font-size:26px;margin-bottom:8px}
+.jbt{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.jbd{font-size:14px;color:var(--ink2);line-height:1.65;font-weight:300}
+
+/* DASHBOARD */
+.dash{background:var(--w)}
+.dprev{background:var(--ink);border-radius:var(--r4);overflow:hidden;box-shadow:var(--s3);max-width:960px;margin:0 auto}
+.dnav{background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);padding:14px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dlogo{font-family:var(--ff);font-size:16px;color:rgba(255,255,255,.9)}.dlogo span{color:var(--teal)}
+.dtabs{display:flex;gap:2px;flex:1;margin:0 16px;flex-wrap:wrap}
+.dnt{padding:6px 12px;border-radius:var(--r1);font-size:12px;color:rgba(255,255,255,.45);cursor:pointer;background:none;border:none}
+.dnt.on{background:rgba(255,255,255,.08);color:rgba(255,255,255,.9)}
+.dbody{padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:16px}
+.dml{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.dmv{font-size:24px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.dms{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
+.drow{padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);padding:16px}
+.dct{font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.or{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.or:last-child{border-bottom:none}
+.oc{font-size:13px;color:rgba(255,255,255,.8)}
+.ol{font-size:11px;color:rgba(255,255,255,.35)}
+.os{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500}
+.new{background:rgba(13,122,107,.2);color:#6dd4c5}
+.prog{background:rgba(234,179,8,.15);color:#fbbf24}
+.done{background:rgba(34,197,94,.12);color:#4ade80}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pr:last-child{border-bottom:none}
+.prl{font-size:13px;color:rgba(255,255,255,.65)}
+.prv{font-size:13px;font-weight:600;color:#fff}
+
+/* LANGS */
+.langs{background:var(--off);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.lc{background:var(--w);border:1px solid var(--b);border-radius:var(--r2);padding:16px 14px;cursor:pointer;transition:all .15s;text-align:center}
+.lc:hover,.lc.uk{border-color:var(--tb);background:var(--tl)}
+.lf{font-size:26px;display:block;margin-bottom:5px}
+.ln{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+.lct{font-size:11px;color:var(--ink3)}
+.lcr{font-size:10px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+
+/* PROMISE */
+.promise{background:var(--w)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pc{background:var(--off);border:1px solid var(--b);border-radius:var(--r3);padding:28px}
+.pn{font-family:var(--ff);font-size:48px;color:var(--b2);line-height:1;margin-bottom:12px}
+.pt{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.pd{font-size:14px;color:var(--ink2);line-height:1.65;font-weight:300}
+
+/* REVIEWS */
+.revs{background:var(--off);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.rc{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:24px}
+.rstar{color:#f59e0b;margin-bottom:12px;font-size:14px}
+.rtxt{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:16px;font-style:italic;font-weight:300}
+.rauth{display:flex;align-items:center;gap:10px}
+.rav{width:36px;height:36px;border-radius:50%;background:var(--surf2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--ink2)}
+.rn{font-size:13px;font-weight:600;color:var(--ink)}
+.rco{font-size:12px;color:var(--ink3)}
+
+/* ARTIST CTA */
+.acta{background:var(--ink)}
+.acti{max-width:var(--mw);margin:0 auto;padding:80px 1.75rem;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.acti h2{font-family:var(--ff);font-size:clamp(28px,3.5vw,46px);color:#fff;font-weight:400;line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}
+.acti p{color:rgba(255,255,255,.55);font-size:15px;margin-bottom:28px;font-weight:300;line-height:1.7}
+.aperks{display:flex;flex-direction:column;gap:16px}
+.ap{display:flex;gap:14px;align-items:flex-start}
+.api{width:38px;height:38px;border-radius:var(--r2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.apt strong{display:block;font-size:14px;color:#fff;margin-bottom:2px}
+.apt span{font-size:13px;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* FOOTER */
+footer{background:#0e0e10;color:#fff;padding:60px 1.75rem 0}
+.fti{max-width:var(--mw);margin:0 auto}
+.ftop{display:grid;grid-template-columns:2fr 1.1fr 1.1fr 1.1fr;gap:48px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.flogo{font-family:var(--ff);font-size:24px;color:#fff;margin-bottom:4px;letter-spacing:-.01em}
+.flogo span{color:var(--teal)}
+.flogo-sub{font-size:11px;color:rgba(255,255,255,.3);margin-bottom:14px;letter-spacing:.02em}
+.ftag{font-size:13.5px;color:rgba(255,255,255,.45);max-width:260px;line-height:1.7;margin-bottom:0;font-weight:300}
+.fcol h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.28);margin-bottom:16px}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:11px}
+.fcol ul li a{font-size:13.5px;color:rgba(255,255,255,.5);transition:color .15s;text-decoration:none}
+.fcol ul li a:hover{color:#fff}
+/* contact col */
+.fcontact-email{font-size:13.5px;color:rgba(255,255,255,.55);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.fcontact-email svg{width:14px;height:14px;opacity:.5;flex-shrink:0}
+.fcontact-chat{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.6);cursor:pointer;transition:all .2s;margin-top:4px;text-decoration:none}
+.fcontact-chat:hover{border-color:var(--teal);color:#fff;background:rgba(11,107,88,.15)}
+/* payment strip */
+.fpay{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.fpay-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.28);margin-bottom:10px}
+.fpay-icons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fpay-icon{height:26px;padding:4px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:rgba(255,255,255,.7);letter-spacing:.04em;white-space:nowrap}
+.fpay-icon.visa{color:#fff;background:#1a1f71;border-color:#1a1f71}
+.fpay-icon.mc{background:#252525;border-color:#333}
+.fpay-icon.amex{background:#016fcb;border-color:#016fcb;color:#fff}
+.fpay-icon.paypal{background:#003087;border-color:#003087;color:#fff}
+.fpay-icon.stripe{background:#635bff;border-color:#635bff;color:#fff}
+.fpay-icon.ico{background:#fff;color:#333;font-size:9px;font-weight:900}
+/* social */
+.fsocial{display:flex;gap:8px}
+.fsoc-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;text-decoration:none}
+.fsoc-btn:hover{border-color:var(--teal);background:rgba(11,107,88,.2)}
+.fsoc-btn svg{width:15px;height:15px;fill:rgba(255,255,255,.55)}
+.fsoc-btn:hover svg{fill:#fff}
+/* bottom bar */
+.fbot{padding:18px 0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fbot p{font-size:12px;color:rgba(255,255,255,.25);line-height:1.6}
+.fbot p b{color:rgba(255,255,255,.4);font-weight:500}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
+.flinks a{font-size:12px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .15s}
+.flinks a:hover{color:rgba(255,255,255,.65)}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.mo.open{display:flex}
+.mbox{background:var(--w);border-radius:var(--r4);padding:28px 32px 32px;max-width:460px;width:100%;position:relative;box-shadow:var(--s3);max-height:92vh;overflow-y:auto}
+.mclose{position:absolute;top:16px;right:16px;background:var(--surf2);border:1px solid var(--b2);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink3);line-height:1;z-index:5;transition:all .15s}.mclose:hover{background:var(--b);color:var(--ink)}
+.mtitle{font-family:var(--ff);font-size:26px;margin-bottom:5px}
+.msub{font-size:14px;color:var(--ink2);margin-bottom:22px;font-weight:300}
+.mtabs{display:flex;gap:4px;background:var(--surf);padding:4px;border-radius:var(--r2);margin-bottom:22px;border:1px solid var(--b);margin-top:8px}
+.mtab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink2);border-radius:var(--r1);transition:all .15s}
+.mtab.on{background:var(--w);color:var(--ink);box-shadow:var(--s1)}
+.alert{background:var(--tl);border:1px solid var(--tb);border-radius:var(--r2);padding:12px 14px;font-size:13px;color:var(--teal);margin-top:14px;line-height:1.55}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hgrid{grid-template-columns:1fr 1fr}
+  .hstep:nth-child(2n){border-right:none}
+  .hstep:nth-child(3n){border-right:1px solid var(--b)}
+  .hstep:nth-child(n+4){border-bottom:1px solid var(--b)}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .dbody{grid-template-columns:1fr 1fr}
+  .drow{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nl{display:none}
+  .nl.open{display:none}
+  
+  
+  .hbg{display:flex}
+  .ni{border-bottom:none}
+  .nr .bg{display:none}
+  .hero{padding:52px 1.25rem 56px}
+  .sbox{flex-wrap:wrap;border-radius:var(--r4);padding:12px;gap:10px}
+  .sdiv{display:none}
+  .ssel{min-width:calc(100% - 30px);order:1}
+  .gbtns{order:2;width:100%;justify-content:center}
+  .sbox .btn{order:3;width:100%;text-align:center}
+  .hero h1{font-size:34px}
+  section{padding:56px 1.25rem}
+  .hgrid{grid-template-columns:1fr}
+  .hstep{border-right:none !important;border-bottom:1px solid var(--b) !important}
+  .hstep:last-child{border-bottom:none !important}
+  .jflow{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .acti{grid-template-columns:1fr;gap:32px}
+  .ftop{grid-template-columns:1fr 1fr}
+  .hsep{display:none}
+  .frow{grid-template-columns:1fr}
+  .dbody{grid-template-columns:1fr}
+  #contact-us .ct-grid{grid-template-columns:1fr !important}
+  .mob-menu-btn{display:none}
+  .ni{padding:0 1rem}
+  .vg{grid-template-columns:1fr !important}
+  .ftop{grid-template-columns:1fr !important}
+  section{padding:48px 1rem}
+  .mbox{padding:20px 16px 24px !important;margin:16px}
+  .rate-cards{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:480px){
+  .hero h1{font-size:28px}
+  .rate-cards{grid-template-columns:1fr}
+  .vbook{flex-direction:column}
+  .vbook-btn,.vbook-post{width:100%}
+}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ── MOBILE DRAWER MENU ── */
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:98;cursor:pointer}
+.mob-overlay.open{display:block}
+.mob-drawer{position:fixed;top:0;right:-300px;width:280px;height:100vh;background:#fff;z-index:99;transition:right .28s ease;padding:0;overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.12)}
+.mob-drawer.open{right:0}
+.mob-drawer-close{position:absolute;top:14px;right:14px;background:#f1efea;border:1px solid #e0ddd4;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:#46453d;z-index:1}
+.mob-drawer-logo{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#13120e;padding:20px 20px 16px;border-bottom:1px solid #e0ddd4;margin-bottom:8px}
+.mob-drawer-logo span{color:#0b6b58}
+.mob-nav-links{padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.mob-nav-link{display:block;padding:11px 12px;font-size:15px;color:#46453d;border-radius:8px;transition:all .15s;text-decoration:none}
+.mob-nav-link:hover,.mob-nav-link:active{background:#f1efea;color:#13120e}
+.mob-nav-divider{height:1px;background:#e0ddd4;margin:10px 12px}
+.mob-nav-btns{padding:12px 12px 24px;display:flex;flex-direction:column;gap:8px}
+</style>
+
+<!-- ================================ -->
+<!-- SUPABASE — LinguaVoice Backend  -->
+<!-- ================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://uyzqijsyqwualyapdfbq.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_e2tQ8dISC_FLk0PJMsmFig_EmmVxEEd'
+const { createClient } = supabase
+const db = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+// ─────────────────────────────────────
+// CLIENT SIGN UP
+// ─────────────────────────────────────
+async function lvSignUpClient(firstName, lastName, email, company, phone, password) {
+  const { data, error } = await db.auth.signUp({
+    email, password,
+    options: {
+      data: { full_name: firstName+' '+lastName, role:'client', company, phone }
+    }
+  })
+  if (error) throw error
+  // If session exists (email confirmation off) insert profile now
+  // If no session (email confirmation on) profile is created by DB trigger or after confirmation
+  if (data.user) {
+    const { error: pe } = await db.from('profiles').upsert({
+      id: data.user.id, role:'client',
+      full_name: firstName+' '+lastName,
+      email, company, phone
+    }, { onConflict: 'id' })
+    // Ignore RLS errors — may happen if email not confirmed yet, trigger will handle it
+  }
+  return data
+}
+
+// ─────────────────────────────────────
+// ARTIST SIGN UP (application)
+// ─────────────────────────────────────
+async function lvSignUpArtist(fullName, email, phone, password, language, equipment, experience) {
+  const { data, error } = await db.auth.signUp({
+    email, password,
+    options: { data: { full_name: fullName, role:'artist', phone } }
+  })
+  if (error) throw error
+  if (data.user) {
+    await db.from('profiles').upsert({
+      id: data.user.id, role:'artist', full_name: fullName, email, phone
+    }, { onConflict: 'id' })
+    await db.from('artists').upsert({
+      id: data.user.id,
+      display_name: fullName,
+      primary_language: language,
+      studio_description: equipment,
+      experience_years: experience,
+      application_status: 'pending',
+      is_available: false
+    }, { onConflict: 'id' })
+    await db.from('artist_languages').upsert({
+      artist_id: data.user.id, language,
+      is_primary: true, is_verified: false
+    }, { onConflict: 'artist_id,language' })
+  }
+  return data
+}
+
+// ─────────────────────────────────────
+// LOG IN
+// ─────────────────────────────────────
+
+// ── FORGOT PASSWORD ──
+async function doForgotPassword() { showForgotForm(); }
+function showForgotForm() {
+  // Replace login form content with reset form
+  document.getElementById('loginFormInner').innerHTML = `
+    <h2 class="mtitle">Reset your password</h2>
+    <p class="msub" style="margin-bottom:20px">Enter your email address and we'll send you a link to reset your password.</p>
+    <div class="fg">
+      <label class="fl">Email address</label>
+      <input type="email" id="resetEmail" class="fi" placeholder="you@email.com" autofocus/>
+    </div>
+    <div id="resetMsg" style="display:none;padding:10px 12px;border-radius:var(--r2);font-size:13px;margin-bottom:10px"></div>
+    <button class="btn bd" id="resetBtn" style="width:100%;padding:13px;margin-top:4px" onclick="submitForgotPassword()">Send reset link →</button>
+    <p style="text-align:center;margin-top:12px;font-size:12px;color:var(--ink3)">
+      <a href="#" style="color:var(--teal)" onclick="openM('login');return false">← Back to login</a>
+    </p>`
+}
+
+async function submitForgotPassword() {
+  const email = document.getElementById('resetEmail')?.value?.trim()
+  const btn = document.getElementById('resetBtn')
+  const msg = document.getElementById('resetMsg')
+
+  if (!email || !email.includes('@')) {
+    const el = document.getElementById('resetEmail')
+    if (el) { el.style.borderColor = 'var(--red)'; el.focus() }
+    return
+  }
+
+  btn.textContent = 'Sending…'
+  btn.disabled = true
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/index.html'
+  })
+
+  if (error) {
+    msg.style.display = 'block'
+    msg.style.background = '#fef2f2'
+    msg.style.color = '#b91c1c'
+    msg.style.border = '1px solid #fecaca'
+    msg.innerHTML = '❌ ' + error.message
+    btn.textContent = 'Send reset link →'
+    btn.disabled = false
+    return
+  }
+
+  // Success
+  msg.style.display = 'block'
+  msg.style.background = 'var(--tl)'
+  msg.style.color = 'var(--teal)'
+  msg.style.border = '1px solid var(--tb)'
+  msg.innerHTML = '✅ Reset link sent to <strong>' + email + '</strong> — check your inbox and spam folder.'
+  btn.textContent = 'Email sent ✓'
+  btn.disabled = true
+}
+async function lvLogIn(email, password) {
+  const { data, error } = await db.auth.signInWithPassword({ email, password })
+  if (error) throw error
+  return data
+}
+
+// ─────────────────────────────────────
+// LOG OUT
+// ─────────────────────────────────────
+async function lvLogOut() {
+  await db.auth.signOut()
+  window.location.reload()
+}
+
+// ─────────────────────────────────────
+// GET CURRENT USER
+// ─────────────────────────────────────
+async function lvGetUser() {
+  const { data: { user } } = await db.auth.getUser()
+  return user
+}
+
+// ─────────────────────────────────────
+// SAVE CONTACT FORM TO DATABASE
+// ─────────────────────────────────────
+async function lvSaveContact(name, email, type, subject, message) {
+  const { error } = await db.from('contact_submissions').insert({
+    full_name: name, email, enquiry_type: type, subject, message
+  })
+  if (error) throw error
+}
+
+// ─────────────────────────────────────
+// UPDATE NAV WHEN LOGGED IN
+// ─────────────────────────────────────
+function lvUpdateNav(name, role) {
+  const nr = document.querySelector('.nr')
+  if (!nr) return
+  const dash = role === 'artist'
+    ? 'linguavoice-artist-dashboard.html'
+    : 'linguavoice-client-dashboard.html'
+  nr.innerHTML = `
+    <span style="font-size:13px;color:var(--ink2);font-weight:500;margin-right:4px">
+      Hi, ${name.split(' ')[0]} 👋
+    </span>
+    <a href="${dash}" class="btn bt">My Dashboard</a>
+    <button onclick="lvLogOut()" class="btn bg">Log out</button>
+  `
+}
+
+// ─────────────────────────────────────
+// CHECK LOGIN STATUS ON PAGE LOAD
+// ─────────────────────────────────────
+window.addEventListener('load', async () => {
+  // Show logout message if redirected from logout
+  if (sessionStorage.getItem('lv_logout')) {
+    sessionStorage.removeItem('lv_logout')
+    setTimeout(() => showT('You have been logged out successfully', 'success'), 500)
+  }
+  const ADMIN_EMAILS = ['admin@linguavoice.co.uk']
+  try {
+    const user = await lvGetUser()
+    if (user) {
+      const role = user.user_metadata?.role || 'client'
+      const name = user.user_metadata?.full_name || user.email
+      lvUpdateNav(name, role)
+      if (ADMIN_EMAILS.includes(user.email?.toLowerCase())) {
+        window.location.href = 'linguavoice-admin.html'
+      } else if (role === 'artist') {
+        window.location.href = 'linguavoice-artist-dashboard.html'
+      }
+    }
+  } catch(e) { /* not logged in */ }
+})
+</script>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="ni">
+    <a href="#" class="logo">Lingua<b>Voice</b></a>
+    <ul class="nl" id="nl">
+      <li><a href="#voices">Browse Voices</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#post-job">Post a Job</a></li>
+      <li><a href="#artists">For Artists</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Contact</a></li>
+    </ul>
+    <div class="nr">
+      <a href="#" class="btn bg" onclick="openM('login');return false">Log in</a>
+      <a href="#" class="btn bd" onclick="openM('signup');return false">Get started</a>
+    </div>
+    <button class="hbg" id="hbg" onclick="openMobMenu()" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hkick">🇬🇧 UK's Premier Multilingual Voiceover Marketplace</div>
+  <h1>The right voice,<br/>in any <em>language</em></h1>
+  <p class="hero-sub">Hand-picked British talent and multilingual specialists. Every artist is verified, home-studio equipped, and application-only.</p>
+  <p class="hq">
+    <span>✓ Home studio verified</span><span class="hqd"></span>
+    <span>✓ Application-only artists</span><span class="hqd"></span>
+    <span>✓ All sessions kept on-platform</span>
+  </p>
+
+  <div class="sbox">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2" style="flex-shrink:0;margin-left:4px;opacity:.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <select class="ssel" id="langSel" onchange="onSearch()">
+      <option value="">Choose a language…</option>
+      <optgroup label="🇬🇧 British English — Our Speciality">
+        <option value="british-rp">British English — RP / Received Pronunciation</option>
+        <option value="british-london">British English — London / Estuary</option>
+        <option value="british-northern">British English — Northern (Manchester, Leeds)</option>
+        <option value="british-scottish">British English — Scottish</option>
+        <option value="british-welsh">British English — Welsh</option>
+        <option value="british-midlands">British English — Midlands (Birmingham)</option>
+      </optgroup>
+      <optgroup label="🌍 South Asian">
+        <option value="urdu">Urdu</option><option value="punjabi">Punjabi</option>
+        <option value="hindi">Hindi</option><option value="bengali">Bengali</option>
+        <option value="gujarati">Gujarati</option><option value="tamil">Tamil</option>
+      </optgroup>
+      <optgroup label="🌍 Middle Eastern">
+        <option value="arabic">Arabic (MSA)</option><option value="arabic-gulf">Arabic — Gulf dialect</option>
+        <option value="arabic-levantine">Arabic — Levantine</option><option value="farsi">Farsi / Persian</option>
+        <option value="turkish">Turkish</option>
+      </optgroup>
+      <optgroup label="🌍 African">
+        <option value="yoruba">Yoruba</option><option value="igbo">Igbo</option>
+        <option value="hausa">Hausa</option><option value="swahili">Swahili</option><option value="twi">Twi / Akan</option>
+      </optgroup>
+      <optgroup label="🌍 European">
+        <option value="french">French</option><option value="spanish">Spanish</option>
+        <option value="german">German</option><option value="italian">Italian</option>
+        <option value="polish">Polish</option><option value="portuguese">Portuguese</option>
+      </optgroup>
+      <optgroup label="🌍 East Asian">
+        <option value="mandarin">Mandarin Chinese</option><option value="cantonese">Cantonese</option>
+        <option value="japanese">Japanese</option><option value="korean">Korean</option>
+      </optgroup>
+    </select>
+    <div class="sdiv"></div>
+    <div class="gbtns">
+      <button class="gb on" onclick="setG('any',this)">Any</button>
+      <button class="gb" onclick="setG('female',this)">Female</button>
+      <button class="gb" onclick="setG('male',this)">Male</button>
+    </div>
+    <a href="#voices" class="btn bt" onclick="doSearch();return false" style="flex-shrink:0">Find Voices</a>
+  </div>
+  <p class="shint" id="shint">Select a language and gender — matching verified artists appear instantly.</p>
+
+  <div class="hstats">
+    <div class="hs"><strong>340+</strong><span>Vetted artists</span></div>
+    <div class="hsep"></div>
+    <div class="hs"><strong>52</strong><span>Languages</span></div>
+    <div class="hsep"></div>
+    <div class="hs"><strong>100%</strong><span>Home studio verified</span></div>
+    <div class="hsep"></div>
+    <div class="hs"><strong>4.98★</strong><span>Avg client rating</span></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<!-- CLIENT LOGOS - TRUST SECTION -->
+<div style="background:var(--w);border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:18px 1.75rem;overflow:hidden">
+  <div style="max-width:var(--mw);margin:0 auto">
+    <div style="text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink4);margin-bottom:16px">Trusted by leading organisations</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:0 8px">
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#e8341c;border-radius:6px;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">Remitly</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#e61a27;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:11px">●●</div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">Coca‑Cola UK</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#003078;border-radius:4px;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="14" viewBox="0 0 50 35" fill="none"><rect width="50" height="35" fill="#003078"/><rect y="11.67" width="50" height="11.67" fill="#fff"/><rect y="23.33" width="50" height="11.67" fill="#ce1124"/></svg>
+        </div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">UK Government</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#0033cc;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:10px">NHS</div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">NHS England</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#cc0000;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:10px">BBC</div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">BBC</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;opacity:.55;filter:grayscale(1);transition:all .2s" onmouseover="this.style.opacity='.9';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='.55';this.style.filter='grayscale(1)'">
+        <div style="width:32px;height:32px;background:#ff6900;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:9px">WPP</div>
+        <span style="font-size:13px;font-weight:700;color:var(--ink)">Ogilvy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="trust-i">
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Application-only — every voice vetted</span></div>
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Secure escrow via Stripe</span></div>
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>24-hour fast delivery available</span></div>
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>All contact stays on-platform</span></div>
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>UK-based support team</span></div>
+  </div>
+</div>
+
+<!-- BROWSE VOICES -->
+<section class="vs" id="voices">
+  <div class="si">
+    <div class="sh sp">
+      <div>
+        <span class="slbl">Browse Artists</span>
+        <h2 class="stitle" id="vtitle" style="margin-bottom:4px">Featured voices</h2>
+        <p style="font-size:14px;color:var(--ink3)" id="vsub">Use the search above to filter by language &amp; gender</p>
+      </div>
+      <a href="#" class="btn bg" onclick="openM('signup');return false">View all 340+ artists →</a>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px" id="fbar">
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('all',this)">All types</button>
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('commercial',this)">Commercial</button>
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('elearning',this)">E-learning</button>
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('corporate',this)">Corporate</button>
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('documentary',this)">Documentary</button>
+      <button class="btn bg" style="font-size:13px;padding:6px 14px" onclick="fType('youtube',this)">YouTube</button>
+    </div>
+    <div class="vg" id="vgrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="si">
+    <div class="sh">
+      <span class="slbl">How It Works</span>
+      <h2 class="stitle">From brief to broadcast in days</h2>
+    </div>
+    <div class="htabs">
+      <button class="htab on" onclick="sHow('client',this)">For Clients</button>
+      <button class="htab" onclick="sHow('artist',this)">For Artists</button>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+  </div>
+</section>
+
+<!-- POST A JOB -->
+<section class="job" id="post-job">
+  <div class="si">
+    <div class="sh c">
+      <span class="slbl">Post a Job</span>
+      <h2 class="stitle">Get auditions from exactly the right artists</h2>
+      <p class="ssub">Choose language, gender and use case — notifications go only to matching verified artists. Your script is your audition filter.</p>
+    </div>
+    <div class="jflow">
+      <div class="jform">
+        <h3 class="jft">Post a job brief</h3>
+        <p class="jfs">Free to post. Receive auditions on your actual script within 24–48 hours.</p>
+        <div class="frow">
+          <div class="fg" style="margin-bottom:0">
+            <label class="fl">Language needed</label>
+            <select class="fsel" id="jlang" onchange="updNP()">
+              <option>British English — RP</option>
+              <option>British English — London</option>
+              <option>British English — Northern</option>
+              <option>British English — Scottish</option>
+              <option>British English — Welsh</option>
+              <option>Urdu</option><option>Arabic (MSA)</option>
+              <option>Arabic — Gulf dialect</option>
+              <option>Punjabi</option><option>Hindi</option><option>Bengali</option>
+              <option>French</option><option>Spanish</option>
+              <option>Yoruba</option><option>Swahili</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg" style="margin-bottom:0">
+            <label class="fl">Voice gender</label>
+            <div class="grow">
+              <div class="gopt on" onclick="sJG('Any',this)">Any</div>
+              <div class="gopt" onclick="sJG('Female',this)">Female</div>
+              <div class="gopt" onclick="sJG('Male',this)">Male</div>
+            </div>
+          </div>
+        </div>
+        <div class="frow" style="margin-top:14px">
+          <div class="fg" style="margin-bottom:0">
+            <label class="fl">Use case</label>
+            <select class="fsel" onchange="updNP()">
+              <option>Commercial / Ad</option><option>E-learning / Training</option>
+              <option>Corporate video</option><option>Documentary</option>
+              <option>YouTube / Social</option><option>Audiobook</option>
+              <option>IVR / Telephone</option><option>Animation / Character</option>
+              <option>NHS / Healthcare training</option><option>Podcast</option>
+            </select>
+          </div>
+          <div class="fg" style="margin-bottom:0">
+            <label class="fl">Budget</label>
+            <select class="fsel">
+              <option>Under £50</option><option>£50–£150</option><option>£150–£300</option>
+              <option>£300–£600</option><option>£600+</option><option>Discuss with artist</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg" style="margin-top:14px">
+          <label class="fl">Script / Brief</label>
+          <textarea class="fta" placeholder="Paste your script here. Artists will record an audition on this exact text — so you hear your actual words before committing." rows="4"></textarea>
+        </div>
+        <div class="fg">
+          <label class="fl">Deadline</label>
+          <input type="date" class="fi"/>
+        </div>
+        <div class="npreview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="nptext">Notifications will go to all verified British English RP artists. Artists cannot contact you outside LinguaVoice.</span>
+        </div>
+        <button class="btn bt" style="width:100%;margin-top:4px;padding:13px" onclick="openM('signup');return false">Post this job — it's free →</button>
+        <p style="text-align:center;font-size:12px;color:var(--ink3);margin-top:8px">Auditions typically arrive within 24–48 hours</p>
+      </div>
+      <div class="jbens">
+        <div class="jbc">
+          <div class="jbi">🎯</div>
+          <div class="jbt">Smart matching — zero noise</div>
+          <div class="jbd">Select "British English — RP, Female" and only verified RP female artists get notified. No irrelevant demos, no wasted time.</div>
+        </div>
+        <div class="jbc">
+          <div class="jbi">🎙️</div>
+          <div class="jbt">Auditions on your actual words</div>
+          <div class="jbd">Artists record your real script — not a generic sample reel. You hear exactly how your project will sound before hiring anyone.</div>
+        </div>
+        <div class="jbc">
+          <div class="jbi">🔒</div>
+          <div class="jbt">Everything on-platform — always</div>
+          <div class="jbd">No phone numbers, no personal emails. Every message, file, and payment stays inside LinguaVoice. Any artist found going off-platform is permanently removed.</div>
+        </div>
+        <div class="jbc">
+          <div class="jbi">💳</div>
+          <div class="jbt">Pay only when you hire</div>
+          <div class="jbd">Auditions are free. You pay only when you choose an artist. Funds held in secure Stripe escrow — released only when you approve the final audio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise">
+  <div class="si">
+    <div class="sh c">
+      <span class="slbl">Our Standard</span>
+      <h2 class="stitle">We reject 80% of applications</h2>
+      <p class="ssub">Quality over quantity. Every artist on LinguaVoice has passed a strict three-part review before their profile goes live.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pc reveal"><div class="pn">01</div><div class="pt">Home studio verified</div><div class="pd">We assess every artist's actual room acoustics, microphone quality, and signal chain. No amateur setups, no noisy rooms — every voice is broadcast-ready from day one.</div></div>
+      <div class="pc reveal"><div class="pn">02</div><div class="pt">Language tested in every tongue</div><div class="pd">Artists are tested in each language they list — including secondary languages. We verify native or near-native proficiency. Self-reported fluency isn't enough.</div></div>
+      <div class="pc reveal"><div class="pn">03</div><div class="pt">On-platform enforced strictly</div><div class="pd">We monitor for off-platform contact. Any artist attempting to move a client outside LinguaVoice is permanently removed. No exceptions. This is how we protect your relationship and theirs.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIST DASHBOARD -->
+<section class="dash" id="artists">
+  <div class="si">
+    <div class="sh c">
+      <span class="slbl">Artist Dashboard</span>
+      <h2 class="stitle">Your studio. Your pricing. Your business.</h2>
+      <p class="ssub">Set per-word rates, hourly rates, rights packages and availability. Manage orders, earnings and auditions from one clean dashboard.</p>
+    </div>
+    <div class="dprev reveal">
+      <div class="dnav">
+        <div class="dlogo">Lingua<span>Voice</span></div>
+        <div class="dtabs">
+          <button class="dnt on">Dashboard</button>
+          <button class="dnt">My Profile</button>
+          <button class="dnt">Orders</button>
+          <button class="dnt">Pricing</button>
+          <button class="dnt">Earnings</button>
+          <button class="dnt">Messages</button>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45)">LinguaVoice Artist ▾</div>
+      </div>
+      <div class="dbody">
+        <div class="dm"><div class="dml">This month</div><div class="dmv">£2,840</div><div class="dms">This month</div></div>
+        <div class="dm"><div class="dml">Active orders</div><div class="dmv">7</div><div class="dms">3 due today</div></div>
+        <div class="dm"><div class="dml">Response rate</div><div class="dmv">98%</div><div class="dms">Top artist status ✓</div></div>
+      </div>
+      <div class="drow">
+        <div class="dc">
+          <div class="dct">Recent orders</div>
+          <div class="or"><div><div class="oc">NHS Greater Manchester</div><div class="ol">Urdu · E-learning · 400 words</div></div><span class="os new">New</span></div>
+          </div><span class="os prog">In progress</span></div>
+          </div><span class="os done">Delivered</span></div>
+          <div class="or"><div><div class="oc">Zara Media Group</div><div class="ol">Punjabi · YouTube · 250 words</div></div><span class="os done">Delivered</span></div>
+        </div>
+        <div class="dc">
+          <div class="dct">My pricing (artist-set)</div>
+          <div class="pr"><div class="prl">Up to 150 words</div><div class="prv">£0.28/word</div></div>
+          <div class="pr"><div class="prl">151–500 words</div><div class="prv">£0.22/word</div></div>
+          <div class="pr"><div class="prl">500+ words</div><div class="prv">£0.18/word</div></div>
+          <div class="pr"><div class="prl">+ Commercial rights</div><div class="prv">+£50</div></div>
+          <div class="pr"><div class="prl">+ Broadcast / TV rights</div><div class="prv">+£120</div></div>
+          <div class="pr"><div class="prl">+ 24hr fast delivery</div><div class="prv">+£40</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="langs" id="languages">
+  <div class="si">
+    <div class="sh c">
+      <span class="slbl">Languages</span>
+      <h2 class="stitle">Every language, one trusted source</h2>
+      <p class="ssub">We started with British English and built outward. South Asian and Middle Eastern languages are our specialist area — often impossible to source reliably elsewhere.</p>
+    </div>
+    <div class="lgrid" id="lgrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="revs">
+  <div class="si">
+    <div class="sh c">
+      <span class="slbl">Client Reviews</span>
+      <h2 class="stitle">Trusted by UK businesses &amp; creators</h2>
+      <p class="ssub">From NHS trusts to global ad agencies — our clients return because the quality is consistently broadcast-level.</p>
+    </div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<!-- ARTIST CTA -->
+<div class="acta" id="apply">
+  <div class="acti">
+    <div>
+      <h2>Premium voice artist with a home studio? Apply.</h2>
+      <p>We're selective — and that's exactly what makes LinguaVoice worth being on. We accept quality, not volume. If your studio and voice meet our standard, apply and join the UK's best roster.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#" class="btn bt bl" onclick="openM('artist');return false">Apply as an artist</a>
+        <a href="#" class="btn bl" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.12)">Artist pricing guide →</a>
+      </div>
+    </div>
+    <ul class="aperks">
+      <li class="ap"><div class="api">💰</div><div class="apt"><strong>Keep 85% of every booking</strong><span>15% platform fee. One of the lowest commission rates in the industry.</span></div></li>
+      <li class="ap"><div class="api">🎯</div><div class="apt"><strong>You set every price</strong><span>Per word, per hour, per project — with add-ons for rights, fast delivery, and extra languages.</span></div></li>
+      <li class="ap"><div class="api">🌍</div><div class="apt"><strong>Multilingual advantage</strong><span>Urdu, Arabic, Punjabi and Bengali voices are in exceptional demand. High bookings, strong rates.</span></div></li>
+      <li class="ap"><div class="api">⚡</div><div class="apt"><strong>Paid within 24 hours of approval</strong><span>Funds released instantly to your UK bank account via Stripe once the client approves.</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONTACT US SECTION -->
+<section id="contact-us" style="background:var(--bg2);padding:80px 1.75rem;border-top:1px solid var(--b)">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start" class="ct-grid">
+      <!-- Left col -->
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:10px">Get in touch</div>
+        <h2 style="font-family:var(--ff);font-size:32px;font-weight:400;color:var(--ink);line-height:1.25;margin-bottom:16px">How can we <em>help you?</em></h2>
+        <p style="font-size:15px;color:var(--ink3);line-height:1.7;margin-bottom:28px;font-weight:300">Whether you're a client looking for a voice, an artist wanting to join, or just have a question — send us a message and we'll get back to you within a few hours.</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:1px">Email us</div>
+              <div style="font-size:14px;color:var(--teal)">hello@linguavoice.co.uk</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:1px">Response time</div>
+              <div style="font-size:14px;color:var(--ink2)">Usually within a few hours</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:justify;flex-shrink:0;align-items:center;justify-content:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:1px">Based in</div>
+              <div style="font-size:14px;color:var(--ink2)">United Kingdom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right col — form -->
+      <div style="background:var(--w);border:1px solid var(--b);border-radius:16px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,.06)">
+        <div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:20px">Send us a message</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px">Your name</label>
+            <input type="text" id="ctName" placeholder="e.g. Sarah Ahmed" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-family:var(--fs);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"/>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px">Email address</label>
+            <input type="email" id="ctEmail" placeholder="you@example.com" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-family:var(--fs);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"/>
+          </div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px">I am a…</label>
+          <select id="ctType" style="width:100%;padding:9px 32px 9px 12px;border:1px solid var(--b2);border-radius:8px;font-family:var(--fs);font-size:14px;color:var(--ink);outline:none;background:var(--w);appearance:none;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23878068' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 12px center;transition:border-color .15s" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'">
+            <option value="">Select one…</option>
+            <option>Client looking to book a voice</option>
+            <option>Voice artist wanting to join</option>
+            <option>Enterprise / agency enquiry</option>
+            <option>Press / media enquiry</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px">
+          <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px">Subject</label>
+          <input type="text" id="ctSubject" placeholder="e.g. Looking for an Arabic voiceover for our NHS e-learning project" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-family:var(--fs);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"/>
+        </div>
+        <div style="margin-bottom:20px">
+          <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px">Your message</label>
+          <textarea id="ctMsg" rows="4" placeholder="Tell us about your project, budget, language needed, deadline — as much detail as you like…" style="width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:8px;font-family:var(--fs);font-size:14px;color:var(--ink);outline:none;resize:vertical;min-height:100px;line-height:1.6;transition:border-color .15s" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--b2)'"></textarea>
+          <div style="display:flex;justify-content:flex-end;font-size:11px;color:var(--ink4);margin-top:3px" id="ctCharCount">0 / 1000</div>
+        </div>
+        <button onclick="submitContactForm()" style="width:100%;padding:13px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-family:var(--fs);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px" onmouseover="this.style.background='var(--td)'" onmouseout="this.style.background='var(--teal)'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send message
+        </button>
+        <p style="text-align:center;font-size:11px;color:var(--ink4);margin-top:10px">We'll reply to your email within a few hours. No spam, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fti">
+    <!-- TOP GRID -->
+    <div class="ftop">
+      <!-- Brand col -->
+      <div>
+        <div class="flogo">Lingua<span>Voice</span></div>
+        <div class="flogo-sub">from Sarz Recording Studio</div>
+        <div class="ftag">LinguaVoice is the UK's premier application-only multilingual voiceover marketplace, connecting clients with verified, studio-grade voice professionals. Our platform streamlines every step — from brief to delivery — so you find the perfect voice, every time.</div>
+      </div>
+      <!-- Contact col -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">💬 Chat with Support</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">📧 Send an Enquiry</a></li>
+        </ul>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)">
+          <div class="fcontact-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hello@linguavoice.co.uk
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,.25);margin-top:8px;line-height:1.55">We respond within a few hours.<br/>No phone support — all help via chat &amp; email.</div>
+        </div>
+      </div>
+      <!-- Services col -->
+      <div class="fcol">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Voiceover booking</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Translation add-on</a></li>
+          <li><a href="#post-job" onclick="document.getElementById('post-job').scrollIntoView({behavior:'smooth'});return false">Quick auditions</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Enterprise packages</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Audio mastering</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Subtitling</a></li>
+        </ul>
+      </div>
+      <!-- Information col -->
+      <div class="fcol">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Blog &amp; guides</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">FAQs</a></li>
+          <li><a href="#how" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Privacy Policy</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Terms &amp; Conditions</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Refund Policy</a></li>
+          <li><a href="#contact-us" onclick="scrollToEnquiry();return false">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAYMENT & SOCIAL STRIP -->
+    <div class="fpay">
+      <div>
+        <div class="fpay-label">Payment &amp; Security</div>
+        <div class="fpay-icons">
+          <div class="fpay-icon paypal">PayPal</div>
+          <div class="fpay-icon visa">VISA</div>
+          <div class="fpay-icon mc">
+            <svg width="28" height="18" viewBox="0 0 38 24"><circle cx="15" cy="12" r="11" fill="#eb001b"/><circle cx="23" cy="12" r="11" fill="#f79e1b"/><path d="M19 4.8a11 11 0 0 1 0 14.4A11 11 0 0 1 19 4.8z" fill="#ff5f00"/></svg>
+          </div>
+          <div class="fpay-icon amex">AMEX</div>
+          <div class="fpay-icon stripe">Stripe</div>
+          <div class="fpay-icon ico">ICO<br/>Registered</div>
+          <div class="fpay-icon" style="color:rgba(255,255,255,.5)">🔒 SSL</div>
+        </div>
+      </div>
+      <div>
+        <div class="fpay-label" style="text-align:right">Follow us on</div>
+        <div class="fsocial">
+          <!-- Instagram -->
+          <a href="#" class="fsoc-btn" onclick="showToast('Instagram coming soon','success');return false">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" class="fsoc-btn" onclick="showToast('TikTok coming soon','success');return false">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.16 8.16 0 0 0 4.77 1.52V6.76a4.85 4.85 0 0 1-1-.07z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="fsoc-btn" onclick="showToast('YouTube coming soon','success');return false">
+            <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="fsoc-btn" onclick="showToast('LinkedIn coming soon','success');return false">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="fbot">
+      <p>© 2026 <b>LinguaVoice</b> by Sarz Recording Studio. Registered in England and Wales as Sarz Limited. All rights reserved.</p>
+      <div class="flinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="cMO(event)">
+  <div class="mbox">
+    <button class="mclose" onclick="cM()">×</button>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<script>
+// DATA
+const voices=[] // loaded from Supabase
+
+async function loadArtistsFromDB() {
+  const g = document.getElementById('vgrid')
+  if (g) g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink3)"><div style="font-size:32px;margin-bottom:12px">🎙️</div><div style="font-size:15px;color:var(--ink2)">Loading artists…</div></div>'
+  try {
+    const { data: artists } = await db.from('artists')
+      .select('*, profiles(full_name,email,phone)')
+      .eq('application_status', 'approved')
+      .eq('is_available', true)
+      .order('is_featured', {ascending:false})
+    if (!artists || artists.length === 0) {
+      if (g) g.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink3)"><div style="font-size:48px;margin-bottom:16px">🎙️</div><div style="font-size:20px;font-weight:600;color:var(--ink);margin-bottom:8px">Artists joining soon</div><div style="font-size:14px;color:var(--ink2);margin-bottom:24px">We are onboarding verified voice artists. Post a job and we will match you personally.</div><button class="btn bt" onclick="goPostJob()">Post a job — it's free →</button></div>`
+      document.getElementById('vsub').textContent = '0 verified artists'
+      return
+    }
+    const artistIds = artists.map(a => a.id)
+    const [demosRes, pricingRes, langsRes] = await Promise.all([
+      db.from('demos').select('*').in('artist_id', artistIds).order('sort_order'),
+      db.from('pricing').select('*').in('artist_id', artistIds),
+      db.from('artist_languages').select('*').in('artist_id', artistIds)
+    ])
+    const demos = demosRes.data || []
+    const pricing = pricingRes.data || []
+    const langs = langsRes.data || []
+
+    voices.length = 0
+    artists.forEach(a => {
+      const aLangs = langs.filter(l => l.artist_id === a.id).map(l => l.language)
+      const aPricing = pricing.filter(p => p.artist_id === a.id)
+      const aDemos = demos.filter(d => d.artist_id === a.id)
+      const starterRate = aPricing.find(p => p.tier === 'starter')?.rate_per_word || 0.30
+      const standardRate = aPricing.find(p => p.tier === 'standard')?.rate_per_word || starterRate * 0.85
+      const extendedRate = aPricing.find(p => p.tier === 'extended')?.rate_per_word || starterRate * 0.70
+      const name = a.display_name || a.profiles?.full_name || 'Artist'
+      const initials = name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase()
+      const otherLangs = aLangs.filter(l => l !== a.primary_language)
+      voices.push({
+        id: a.id, userId: a.id,
+        name, av: initials,
+        lang: a.primary_language || 'English',
+        sec: otherLangs.length ? 'also: '+otherLangs.join(', ') : '',
+        gender: a.gender || 'any',
+        bio: a.bio || '',
+        studio: a.studio_description || 'Professional home studio',
+        types: ['commercial','corporate','elearning','documentary'],
+        priceNum: starterRate,
+        price: '£'+starterRate.toFixed(2), note: '/word',
+        rating: a.rating ? a.rating.toFixed(2) : '—',
+        rev: a.review_count || 0,
+        online: a.is_available,
+        featured: a.is_featured || false,
+        tags: [a.primary_language, 'Verified'].filter(Boolean),
+        rates: { starter: starterRate, standard: standardRate, extended: extendedRate },
+        addons: { commercial:50, broadcast:120, fast:40, mastering:25, secondlang:35, extrarevision:15 },
+        demos: aDemos
+      })
+    })
+    renderVoices()
+    document.getElementById('vsub').textContent = voices.length + ' verified artist' + (voices.length!==1?'s':'') + ' available'
+  } catch(e) {
+    console.error('Error loading artists:', e)
+    if (g) g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink3)">Could not load artists. Please refresh.</div>'
+  }
+}
+
+
+function renderVoices(lg='',gn='any',tp='all'){
+  const g=document.getElementById('vgrid');
+  const f=voices.filter(v=>{
+    const gm=gn==='any'||v.gender===gn||v.gender==='any';
+    const langStr=(v.lang+' '+(v.sec||'')).toLowerCase();
+    const lm=!lg||langStr.includes(lg.replace(/-/g,' ').toLowerCase());
+    const tm=tp==='all'||v.types.includes(tp);
+    return gm&&lm&&tm;
+  });
+  if(!f.length){
+    g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink3)"><div style="font-size:36px;margin-bottom:12px">🎙️</div><div style="font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:6px">No exact matches right now</div><div style="font-size:14px">Post a job and we'll reach our full verified network.</div><button class="btn bt" style="margin-top:16px" onclick="openM('signup')">Post a job — it's free</button></div>`;
+    return;
+  }
+  // Featured artists first, then alphabetical
+  f.sort((a,b)=>{
+    if(a.featured&&!b.featured)return -1;
+    if(!a.featured&&b.featured)return 1;
+    return a.name.localeCompare(b.name);
+  });
+  g.innerHTML=f.map((v,i)=>`
+    <div class="vc${v.featured?' vc-featured':''}">
+      ${v.featured?'<div class="vpb">⭐ Featured</div>':'<div class="vpb" style="background:var(--tl);border-color:var(--tb);color:var(--teal)">✓ Premium</div>'}
+      <div class="vct">
+        <div class="vav">${v.av}${v.online?'<div class="vao"></div>':''}</div>
+        <div style="flex:1;min-width:0">
+          <div class="vn">${v.name}</div>
+          <div class="vl">${v.lang} · ${v.sec}</div>
+          <div class="vtags">
+            <span class="tag tagt">✓ Verified</span>
+            <span class="tag">${v.gender==='female'?'Female':'Male'}</span>
+            ${v.tags.slice(0,2).map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="vp">
+        <div class="wv" onclick="tWv(this)">
+          <div class="wvplay"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="wvb">${wvb()}</div>
+          <span class="wvd">0:30</span>
+        </div>
+      </div>
+      <div class="vstudio">🎙️ ${v.studio}</div>
+      <div class="vf">
+        <div class="vpr">From ${v.price}<small>${v.note}</small></div>
+        <div class="vrt"><span class="stars">★</span>${v.rating} <span style="color:var(--ink3);font-size:12px">(${v.rev})</span></div>
+      </div>
+      <div class="vbook">
+        <button class="vbook-btn" onclick="openBooking(${i})">Book Now</button>
+        <button class="vbook-post" onclick="goPostJob()">Post a job instead</button>
+      </div>
+    </div>`).join('');
+}
+
+const howC=[
+  {ico:'🔍',t:'Search or post a job',d:'Browse voices by language and gender, or post your brief and receive targeted auditions from matching artists only.'},
+  {ico:'🎧',t:'Listen to demos',d:'Stream audio samples or receive auditions recorded on your actual script — so you hear your real words before committing.'},
+  {ico:'✅',t:'Choose your artist',d:'Select the voice you love. Message them directly inside LinguaVoice. No off-platform contact — ever.'},
+  {ico:'📤',t:'Upload your script',d:'Send the complete script with tone notes or reference audio. The artist confirms and begins recording in their home studio.'},
+  {ico:'💳',t:'Pay into secure escrow',d:'Funds held safely by Stripe. You\'re never charged before the work is delivered and you\'re satisfied.'},
+  {ico:'⬇️',t:'Approve and download',d:'Review, request any included revisions, then approve. Your broadcast-quality audio downloads instantly.'},
+];
+const howA=[
+  {ico:'📝',t:'Apply and get verified',d:'Submit your demo reel and a home studio sample. We review within 48 hours. Only premium artists with professional setups are accepted.'},
+  {ico:'🎙️',t:'Build your profile',d:'Upload demo reels by language and category. Add your primary language plus any others you speak fluently — all independently tested.'},
+  {ico:'💷',t:'Set your own pricing',d:'Define per-word rates, hourly rates, and add-ons for broadcast rights, commercial licensing, fast delivery, and extra languages.'},
+  {ico:'🔔',t:'Receive targeted job alerts',d:'When a client posts a job matching your language and gender, you\'re notified instantly. Submit a short audition on their script to apply.'},
+  {ico:'🎵',t:'Deliver through the platform',d:'Upload finished WAV or MP3 directly from your artist dashboard. All transfers are secure and timestamped inside LinguaVoice.'},
+  {ico:'💰',t:'Get paid — keep 85%',d:'Client approves, you\'re paid. 85% goes directly to your UK bank account within 24 hours. No waiting, no chasing invoices.'},
+];
+
+function renderHow(t){
+  const s=t==='client'?howC:howA;
+  document.getElementById('hgrid').innerHTML=s.map((x,i)=>`
+    <div class="hstep">
+      <div class="snum">0${i+1}</div>
+      <div class="sico">${x.ico}</div>
+      <div class="stit">${x.t}</div>
+      <div class="sdesc">${x.d}</div>
+    </div>`).join('');
+}
+
+function renderLangs(){
+  document.getElementById('lgrid').innerHTML=langs.map(l=>`
+    <div class="lc ${l.uk?'uk':''}">
+      <span class="lf">${l.f}</span>
+      <span class="ln">${l.n}</span>
+      <span class="lct">${l.c}</span>
+      ${l.uk?'<span class="lcr">🇬🇧 Primary</span>':''}
+    </div>`).join('');
+}
+
+function renderRevs(){
+  document.getElementById('rgrid').innerHTML=revs.map(r=>`
+    <div class="rc">
+      <div class="rstar">${r.s}</div>
+      <div class="rtxt">"${r.t}"</div>
+      <div class="rauth"><div class="rav">${r.av}</div><div><div class="rn">${r.n}</div><div class="rco">${r.c}</div></div></div>
+    </div>`).join('');
+}
+
+// INTERACTIONS
+function tWv(el){
+  const was=el.classList.contains('playing');
+  document.querySelectorAll('.wv').forEach(w=>w.classList.remove('playing'));
+  if(!was)el.classList.add('playing');
+}
+
+function setG(g,el){
+  aGender=g;
+  document.querySelectorAll('.gb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  onSearch();
+}
+
+function onSearch(){
+  aLang=document.getElementById('langSel').value;
+  const lname=document.getElementById('langSel').selectedOptions[0].text;
+  const glab=aGender==='any'?'':aGender+' ';
+  if(aLang){
+    document.getElementById('shint').textContent=`Showing ${glab}${lname} artists`;
+    document.getElementById('vtitle').textContent=`${(glab||'All ')}${lname} voices`;
+    document.getElementById('vsub').textContent=`${voices.filter(v=>{const gm=aGender==='any'||v.gender===aGender;const lm=v.lang.toLowerCase().includes(aLang.replace('-',' '))||v.sec.toLowerCase().includes(aLang);return gm&&lm;}).length} matching verified artists`;
+  } else {
+    document.getElementById('shint').textContent='Select a language and gender — matching verified artists appear instantly.';
+    document.getElementById('vtitle').textContent='Featured voices';
+    document.getElementById('vsub').textContent='Use the search above to filter by language & gender';
+  }
+  renderVoices(aLang,aGender,aType);
+}
+
+function doSearch(){onSearch();document.getElementById('voices').scrollIntoView({behavior:'smooth'})}
+
+function fType(t,el){
+  aType=t;
+  document.querySelectorAll('#fbar button').forEach(b=>{b.classList.remove('bd');b.classList.add('bg')});
+  el.classList.add('bd');el.classList.remove('bg');
+  renderVoices(aLang,aGender,aType);
+}
+
+function sHow(t,el){
+  document.querySelectorAll('.htab').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');renderHow(t);
+}
+
+// Job form
+let jGender='Any';
+function sJG(g,el){
+  jGender=g;
+  document.querySelectorAll('.gopt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');updNP();
+}
+function updNP(){
+  const lang=document.getElementById('jlang').value;
+  const g=jGender==='Any'?'all verified':'all verified '+jGender.toLowerCase();
+  document.getElementById('nptext').textContent=`Notifications go only to ${g} ${lang} artists on LinguaVoice. Artists cannot contact you outside the platform — ever.`;
+}
+
+// MODALS
+const mods={
+  login:`
+    <div id="loginFormInner">
+    <h2 class="mtitle">Welcome back</h2>
+    <p class="msub" style="margin-bottom:22px">Log in to your LinguaVoice account. Artists and clients both log in here.</p>
+    <div class="fg"><label class="fl">Email address</label><input type="email" id="liEmail" class="fi" placeholder="you@email.com"/></div>
+    <div class="fg"><label class="fl">Password</label><input type="password" id="liPass" class="fi" placeholder="••••••••"/></div>
+    <div id="liErr" style="color:#b83232;font-size:12px;margin-bottom:8px;display:none"></div>
+    <button class="btn bd" id="liBtn" style="width:100%;padding:13px;margin-top:8px" onclick="doLogin()">Log in →</button>
+    <p style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink3)"><a href="#" style="color:var(--teal)" onclick="showForgotForm();return false">Forgot your password?</a></p>
+    <div style="border-top:1px solid var(--b);margin:18px 0 14px"></div>
+    <p style="text-align:center;font-size:13px;color:var(--ink3)">Don't have an account? <a href="#" style="color:var(--teal);font-weight:500" onclick="openM('signup')">Sign up free →</a></p>
+    </div>`,
+
+  signup:`
+    <div class="mtabs">
+      <button class="mtab on" onclick="swT(this)">I need a voice 🎙️</button>
+      <button class="mtab" onclick="openM('artist')">I'm an artist 🎤</button>
+    </div>
+    <h2 class="mtitle">Create your account</h2>
+    <p class="msub">Browse voices, post jobs and receive auditions from verified artists.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg"><label class="fl">First name</label><input type="text" id="suFirst" class="fi" placeholder="Jane"/></div>
+      <div class="fg"><label class="fl">Last name</label><input type="text" id="suLast" class="fi" placeholder="Smith"/></div>
+    </div>
+    <div class="fg"><label class="fl">Work email</label><input type="email" id="suEmail" class="fi" placeholder="jane@company.com"/></div>
+    <div class="fg"><label class="fl">Company / Organisation</label><input type="text" id="suCompany" class="fi" placeholder="BBC, NHS, ACME Ltd…"/></div>
+    <div class="fg"><label class="fl">Phone number</label>
+      <div style="display:flex;gap:8px">
+        <select id="suCC" class="fi fsel" style="width:90px;flex-shrink:0;font-size:13px;padding:8px 6px">
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+1">🇨🇦 +1</option>
+          <option value="+92">🇵🇰 +92</option>
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+971">🇦🇪 +971</option>
+          <option value="+966">🇸🇦 +966</option>
+          <option value="+880">🇧🇩 +880</option>
+          <option value="+234">🇳🇬 +234</option>
+          <option value="+20">🇪🇬 +20</option>
+          <option value="+254">🇰🇪 +254</option>
+          <option value="+27">🇿🇦 +27</option>
+          <option value="+233">🇬🇭 +233</option>
+          <option value="+256">🇺🇬 +256</option>
+          <option value="+255">🇹🇿 +255</option>
+          <option value="+251">🇪🇹 +251</option>
+          <option value="+212">🇲🇦 +212</option>
+          <option value="+213">🇩🇿 +213</option>
+          <option value="+216">🇹🇳 +216</option>
+          <option value="+218">🇱🇾 +218</option>
+          <option value="+249">🇸🇩 +249</option>
+          <option value="+961">🇱🇧 +961</option>
+          <option value="+962">🇯🇴 +962</option>
+          <option value="+964">🇮🇶 +964</option>
+          <option value="+965">🇰🇼 +965</option>
+          <option value="+968">🇴🇲 +968</option>
+          <option value="+974">🇶🇦 +974</option>
+          <option value="+973">🇧🇭 +973</option>
+          <option value="+967">🇾🇪 +967</option>
+          <option value="+972">🇮🇱 +972</option>
+          <option value="+90">🇹🇷 +90</option>
+          <option value="+98">🇮🇷 +98</option>
+          <option value="+93">🇦🇫 +93</option>
+          <option value="+94">🇱🇰 +94</option>
+          <option value="+977">🇳🇵 +977</option>
+          <option value="+95">🇲🇲 +95</option>
+          <option value="+66">🇹🇭 +66</option>
+          <option value="+60">🇲🇾 +60</option>
+          <option value="+65">🇸🇬 +65</option>
+          <option value="+63">🇵🇭 +63</option>
+          <option value="+62">🇮🇩 +62</option>
+          <option value="+84">🇻🇳 +84</option>
+          <option value="+855">🇰🇭 +855</option>
+          <option value="+856">🇱🇦 +856</option>
+          <option value="+86">🇨🇳 +86</option>
+          <option value="+81">🇯🇵 +81</option>
+          <option value="+82">🇰🇷 +82</option>
+          <option value="+852">🇭🇰 +852</option>
+          <option value="+853">🇲🇴 +853</option>
+          <option value="+886">🇹🇼 +886</option>
+          <option value="+976">🇲🇳 +976</option>
+          <option value="+7">🇷🇺 +7</option>
+          <option value="+380">🇺🇦 +380</option>
+          <option value="+375">🇧🇾 +375</option>
+          <option value="+370">🇱🇹 +370</option>
+          <option value="+371">🇱🇻 +371</option>
+          <option value="+372">🇪🇪 +372</option>
+          <option value="+48">🇵🇱 +48</option>
+          <option value="+420">🇨🇿 +420</option>
+          <option value="+421">🇸🇰 +421</option>
+          <option value="+36">🇭🇺 +36</option>
+          <option value="+40">🇷🇴 +40</option>
+          <option value="+359">🇧🇬 +359</option>
+          <option value="+381">🇷🇸 +381</option>
+          <option value="+385">🇭🇷 +385</option>
+          <option value="+386">🇸🇮 +386</option>
+          <option value="+387">🇧🇦 +387</option>
+          <option value="+389">🇲🇰 +389</option>
+          <option value="+355">🇦🇱 +355</option>
+          <option value="+382">🇲🇪 +382</option>
+          <option value="+383">🇽🇰 +383</option>
+          <option value="+30">🇬🇷 +30</option>
+          <option value="+357">🇨🇾 +357</option>
+          <option value="+90">🇹🇷 +90</option>
+          <option value="+33">🇫🇷 +33</option>
+          <option value="+49">🇩🇪 +49</option>
+          <option value="+34">🇪🇸 +34</option>
+          <option value="+39">🇮🇹 +39</option>
+          <option value="+351">🇵🇹 +351</option>
+          <option value="+31">🇳🇱 +31</option>
+          <option value="+32">🇧🇪 +32</option>
+          <option value="+352">🇱🇺 +352</option>
+          <option value="+41">🇨🇭 +41</option>
+          <option value="+43">🇦🇹 +43</option>
+          <option value="+353">🇮🇪 +353</option>
+          <option value="+354">🇮🇸 +354</option>
+          <option value="+47">🇳🇴 +47</option>
+          <option value="+46">🇸🇪 +46</option>
+          <option value="+45">🇩🇰 +45</option>
+          <option value="+358">🇫🇮 +358</option>
+          <option value="+299">🇬🇱 +299</option>
+          <option value="+298">🇫🇴 +298</option>
+          <option value="+7">🇰🇿 +7</option>
+          <option value="+996">🇰🇬 +996</option>
+          <option value="+992">🇹🇯 +992</option>
+          <option value="+993">🇹🇲 +993</option>
+          <option value="+998">🇺🇿 +998</option>
+          <option value="+994">🇦🇿 +994</option>
+          <option value="+374">🇦🇲 +374</option>
+          <option value="+995">🇬🇪 +995</option>
+          <option value="+55">🇧🇷 +55</option>
+          <option value="+52">🇲🇽 +52</option>
+          <option value="+54">🇦🇷 +54</option>
+          <option value="+56">🇨🇱 +56</option>
+          <option value="+57">🇨🇴 +57</option>
+          <option value="+58">🇻🇪 +58</option>
+          <option value="+51">🇵🇪 +51</option>
+          <option value="+593">🇪🇨 +593</option>
+          <option value="+591">🇧🇴 +591</option>
+          <option value="+595">🇵🇾 +595</option>
+          <option value="+598">🇺🇾 +598</option>
+          <option value="+592">🇬🇾 +592</option>
+          <option value="+597">🇸🇷 +597</option>
+          <option value="+502">🇬🇹 +502</option>
+          <option value="+503">🇸🇻 +503</option>
+          <option value="+504">🇭🇳 +504</option>
+          <option value="+505">🇳🇮 +505</option>
+          <option value="+506">🇨🇷 +506</option>
+          <option value="+507">🇵🇦 +507</option>
+          <option value="+53">🇨🇺 +53</option>
+          <option value="+1809">🇩🇴 +1809</option>
+          <option value="+509">🇭🇹 +509</option>
+          <option value="+1876">🇯🇲 +1876</option>
+          <option value="+1868">🇹🇹 +1868</option>
+          <option value="+1246">🇧🇧 +1246</option>
+          <option value="+1473">🇬🇩 +1473</option>
+          <option value="+61">🇦🇺 +61</option>
+          <option value="+64">🇳🇿 +64</option>
+          <option value="+679">🇫🇯 +679</option>
+          <option value="+675">🇵🇬 +675</option>
+          <option value="+677">🇸🇧 +677</option>
+          <option value="+678">🇻🇺 +678</option>
+          <option value="+685">🇼🇸 +685</option>
+          <option value="+676">🇹🇴 +676</option>
+          <option value="+686">🇰🇮 Kiribati +686</option>
+          <option value="+688">🇹🇻 Tuvalu +688</option>
+          <option value="+674">🇳🇷 Nauru +674</option>
+          <option value="+691">🇫🇲 Micronesia +691</option>
+          <option value="+680">🇵🇼 Palau +680</option>
+          <option value="+692">🇲🇭 Marshall Islands +692</option>
+          <option value="+221">🇸🇳 +221</option>
+          <option value="+225">🇨🇮 +225</option>
+          <option value="+223">🇲🇱 +223</option>
+          <option value="+226">🇧🇫 +226</option>
+          <option value="+227">🇳🇪 +227</option>
+          <option value="+228">🇹🇬 +228</option>
+          <option value="+229">🇧🇯 +229</option>
+          <option value="+224">🇬🇳 +224</option>
+          <option value="+245">🇬🇼 +245</option>
+          <option value="+220">🇬🇲 +220</option>
+          <option value="+232">🇸🇱 +232</option>
+          <option value="+231">🇱🇷 +231</option>
+          <option value="+238">🇨🇻 +238</option>
+          <option value="+240">🇬🇶 +240</option>
+          <option value="+237">🇨🇲 +237</option>
+          <option value="+241">🇬🇦 +241</option>
+          <option value="+242">🇨🇬 +242</option>
+          <option value="+243">🇨🇩 +243</option>
+          <option value="+236">🇨🇫 +236</option>
+          <option value="+235">🇹🇩 +235</option>
+          <option value="+239">🇸🇹 +239</option>
+          <option value="+244">🇦🇴 +244</option>
+          <option value="+260">🇿🇲 +260</option>
+          <option value="+263">🇿🇼 +263</option>
+          <option value="+265">🇲🇼 +265</option>
+          <option value="+258">🇲🇿 +258</option>
+          <option value="+261">🇲🇬 +261</option>
+          <option value="+262">🇷🇪 +262</option>
+          <option value="+230">🇲🇺 +230</option>
+          <option value="+248">🇸🇨 +248</option>
+          <option value="+269">🇰🇲 +269</option>
+          <option value="+266">🇱🇸 +266</option>
+          <option value="+268">🇸🇿 +268</option>
+          <option value="+264">🇳🇦 +264</option>
+          <option value="+267">🇧🇼 +267</option>
+          <option value="+250">🇷🇼 +250</option>
+          <option value="+257">🇧🇮 +257</option>
+          <option value="+253">🇩🇯 +253</option>
+          <option value="+252">🇸🇴 +252</option>
+          <option value="+291">🇪🇷 +291</option>
+          <option value="+211">🇸🇸 +211</option>
+          <option value="+222">🇲🇷 +222</option>
+        </select>
+        <input type="tel" id="suPhone" class="fi" placeholder="7712 345678" style="flex:1"/>
+      </div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:3px">Used for urgent order updates only. Never shared publicly.</div>
+    </div>
+    <div class="fg"><label class="fl">Password</label><input type="password" id="suPass" class="fi" placeholder="Min 8 characters"/></div>
+    <div id="suErr" style="color:#b83232;font-size:12px;margin-bottom:8px;display:none"></div>
+    <button class="btn bd" id="suBtn" style="width:100%;padding:13px;margin-top:4px" onclick="doSignup()">Create account →</button>
+    <div class="alert">🔒 All sessions stay on-platform. We never share your contact details with artists.</div>
+    <p style="text-align:center;margin-top:12px;font-size:13px;color:var(--ink3)">Already have an account? <a href="#" style="color:var(--teal)" onclick="openM('login')">Log in</a></p>`,
+
+  artist:`
+    <div class="mtabs">
+      <button class="mtab" onclick="swT(this);openM('signup')">I need a voice 🎙️</button>
+      <button class="mtab on" onclick="swT(this)">I'm an artist 🎤</button>
+    </div>
+    <h2 class="mtitle">Apply as an artist</h2>
+    <p class="msub">We review every application within 48 hours. Professional home studio and verified language proficiency required.</p>
+    <div class="fg"><label class="fl">Full name</label><input type="text" id="arName" class="fi" placeholder="Your full name"/></div>
+    <div class="fg"><label class="fl">Email address</label><input type="email" id="arEmail" class="fi" placeholder="you@email.com"/></div>
+    <div class="fg"><label class="fl">Phone number</label>
+      <div style="display:flex;gap:8px">
+        <select id="arCC" class="fi fsel" style="width:90px;flex-shrink:0;font-size:13px;padding:8px 6px">
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+1">🇨🇦 +1</option>
+          <option value="+92">🇵🇰 +92</option>
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+971">🇦🇪 +971</option>
+          <option value="+966">🇸🇦 +966</option>
+          <option value="+880">🇧🇩 +880</option>
+          <option value="+234">🇳🇬 +234</option>
+          <option value="+20">🇪🇬 +20</option>
+          <option value="+254">🇰🇪 +254</option>
+          <option value="+27">🇿🇦 +27</option>
+          <option value="+233">🇬🇭 +233</option>
+          <option value="+256">🇺🇬 +256</option>
+          <option value="+255">🇹🇿 +255</option>
+          <option value="+251">🇪🇹 +251</option>
+          <option value="+212">🇲🇦 +212</option>
+          <option value="+213">🇩🇿 +213</option>
+          <option value="+216">🇹🇳 +216</option>
+          <option value="+218">🇱🇾 +218</option>
+          <option value="+249">🇸🇩 +249</option>
+          <option value="+961">🇱🇧 +961</option>
+          <option value="+962">🇯🇴 +962</option>
+          <option value="+964">🇮🇶 +964</option>
+          <option value="+965">🇰🇼 +965</option>
+          <option value="+968">🇴🇲 +968</option>
+          <option value="+974">🇶🇦 +974</option>
+          <option value="+973">🇧🇭 +973</option>
+          <option value="+967">🇾🇪 +967</option>
+          <option value="+972">🇮🇱 +972</option>
+          <option value="+90">🇹🇷 +90</option>
+          <option value="+98">🇮🇷 +98</option>
+          <option value="+93">🇦🇫 +93</option>
+          <option value="+94">🇱🇰 +94</option>
+          <option value="+977">🇳🇵 +977</option>
+          <option value="+95">🇲🇲 +95</option>
+          <option value="+66">🇹🇭 +66</option>
+          <option value="+60">🇲🇾 +60</option>
+          <option value="+65">🇸🇬 +65</option>
+          <option value="+63">🇵🇭 +63</option>
+          <option value="+62">🇮🇩 +62</option>
+          <option value="+84">🇻🇳 +84</option>
+          <option value="+855">🇰🇭 +855</option>
+          <option value="+856">🇱🇦 +856</option>
+          <option value="+86">🇨🇳 +86</option>
+          <option value="+81">🇯🇵 +81</option>
+          <option value="+82">🇰🇷 +82</option>
+          <option value="+852">🇭🇰 +852</option>
+          <option value="+853">🇲🇴 +853</option>
+          <option value="+886">🇹🇼 +886</option>
+          <option value="+976">🇲🇳 +976</option>
+          <option value="+7">🇷🇺 +7</option>
+          <option value="+380">🇺🇦 +380</option>
+          <option value="+375">🇧🇾 +375</option>
+          <option value="+370">🇱🇹 +370</option>
+          <option value="+371">🇱🇻 +371</option>
+          <option value="+372">🇪🇪 +372</option>
+          <option value="+48">🇵🇱 +48</option>
+          <option value="+420">🇨🇿 +420</option>
+          <option value="+421">🇸🇰 +421</option>
+          <option value="+36">🇭🇺 +36</option>
+          <option value="+40">🇷🇴 +40</option>
+          <option value="+359">🇧🇬 +359</option>
+          <option value="+381">🇷🇸 +381</option>
+          <option value="+385">🇭🇷 +385</option>
+          <option value="+386">🇸🇮 +386</option>
+          <option value="+387">🇧🇦 +387</option>
+          <option value="+389">🇲🇰 +389</option>
+          <option value="+355">🇦🇱 +355</option>
+          <option value="+382">🇲🇪 +382</option>
+          <option value="+383">🇽🇰 +383</option>
+          <option value="+30">🇬🇷 +30</option>
+          <option value="+357">🇨🇾 +357</option>
+          <option value="+90">🇹🇷 +90</option>
+          <option value="+33">🇫🇷 +33</option>
+          <option value="+49">🇩🇪 +49</option>
+          <option value="+34">🇪🇸 +34</option>
+          <option value="+39">🇮🇹 +39</option>
+          <option value="+351">🇵🇹 +351</option>
+          <option value="+31">🇳🇱 +31</option>
+          <option value="+32">🇧🇪 +32</option>
+          <option value="+352">🇱🇺 +352</option>
+          <option value="+41">🇨🇭 +41</option>
+          <option value="+43">🇦🇹 +43</option>
+          <option value="+353">🇮🇪 +353</option>
+          <option value="+354">🇮🇸 +354</option>
+          <option value="+47">🇳🇴 +47</option>
+          <option value="+46">🇸🇪 +46</option>
+          <option value="+45">🇩🇰 +45</option>
+          <option value="+358">🇫🇮 +358</option>
+          <option value="+299">🇬🇱 +299</option>
+          <option value="+298">🇫🇴 +298</option>
+          <option value="+7">🇰🇿 +7</option>
+          <option value="+996">🇰🇬 +996</option>
+          <option value="+992">🇹🇯 +992</option>
+          <option value="+993">🇹🇲 +993</option>
+          <option value="+998">🇺🇿 +998</option>
+          <option value="+994">🇦🇿 +994</option>
+          <option value="+374">🇦🇲 +374</option>
+          <option value="+995">🇬🇪 +995</option>
+          <option value="+55">🇧🇷 +55</option>
+          <option value="+52">🇲🇽 +52</option>
+          <option value="+54">🇦🇷 +54</option>
+          <option value="+56">🇨🇱 +56</option>
+          <option value="+57">🇨🇴 +57</option>
+          <option value="+58">🇻🇪 +58</option>
+          <option value="+51">🇵🇪 +51</option>
+          <option value="+593">🇪🇨 +593</option>
+          <option value="+591">🇧🇴 +591</option>
+          <option value="+595">🇵🇾 +595</option>
+          <option value="+598">🇺🇾 +598</option>
+          <option value="+592">🇬🇾 +592</option>
+          <option value="+597">🇸🇷 +597</option>
+          <option value="+502">🇬🇹 +502</option>
+          <option value="+503">🇸🇻 +503</option>
+          <option value="+504">🇭🇳 +504</option>
+          <option value="+505">🇳🇮 +505</option>
+          <option value="+506">🇨🇷 +506</option>
+          <option value="+507">🇵🇦 +507</option>
+          <option value="+53">🇨🇺 +53</option>
+          <option value="+1809">🇩🇴 +1809</option>
+          <option value="+509">🇭🇹 +509</option>
+          <option value="+1876">🇯🇲 +1876</option>
+          <option value="+1868">🇹🇹 +1868</option>
+          <option value="+1246">🇧🇧 +1246</option>
+          <option value="+1473">🇬🇩 +1473</option>
+          <option value="+61">🇦🇺 +61</option>
+          <option value="+64">🇳🇿 +64</option>
+          <option value="+679">🇫🇯 +679</option>
+          <option value="+675">🇵🇬 +675</option>
+          <option value="+677">🇸🇧 +677</option>
+          <option value="+678">🇻🇺 +678</option>
+          <option value="+685">🇼🇸 +685</option>
+          <option value="+676">🇹🇴 +676</option>
+          <option value="+686">🇰🇮 Kiribati +686</option>
+          <option value="+688">🇹🇻 Tuvalu +688</option>
+          <option value="+674">🇳🇷 Nauru +674</option>
+          <option value="+691">🇫🇲 Micronesia +691</option>
+          <option value="+680">🇵🇼 Palau +680</option>
+          <option value="+692">🇲🇭 Marshall Islands +692</option>
+          <option value="+221">🇸🇳 +221</option>
+          <option value="+225">🇨🇮 +225</option>
+          <option value="+223">🇲🇱 +223</option>
+          <option value="+226">🇧🇫 +226</option>
+          <option value="+227">🇳🇪 +227</option>
+          <option value="+228">🇹🇬 +228</option>
+          <option value="+229">🇧🇯 +229</option>
+          <option value="+224">🇬🇳 +224</option>
+          <option value="+245">🇬🇼 +245</option>
+          <option value="+220">🇬🇲 +220</option>
+          <option value="+232">🇸🇱 +232</option>
+          <option value="+231">🇱🇷 +231</option>
+          <option value="+238">🇨🇻 +238</option>
+          <option value="+240">🇬🇶 +240</option>
+          <option value="+237">🇨🇲 +237</option>
+          <option value="+241">🇬🇦 +241</option>
+          <option value="+242">🇨🇬 +242</option>
+          <option value="+243">🇨🇩 +243</option>
+          <option value="+236">🇨🇫 +236</option>
+          <option value="+235">🇹🇩 +235</option>
+          <option value="+239">🇸🇹 +239</option>
+          <option value="+244">🇦🇴 +244</option>
+          <option value="+260">🇿🇲 +260</option>
+          <option value="+263">🇿🇼 +263</option>
+          <option value="+265">🇲🇼 +265</option>
+          <option value="+258">🇲🇿 +258</option>
+          <option value="+261">🇲🇬 +261</option>
+          <option value="+262">🇷🇪 +262</option>
+          <option value="+230">🇲🇺 +230</option>
+          <option value="+248">🇸🇨 +248</option>
+          <option value="+269">🇰🇲 +269</option>
+          <option value="+266">🇱🇸 +266</option>
+          <option value="+268">🇸🇿 +268</option>
+          <option value="+264">🇳🇦 +264</option>
+          <option value="+267">🇧🇼 +267</option>
+          <option value="+250">🇷🇼 +250</option>
+          <option value="+257">🇧🇮 +257</option>
+          <option value="+253">🇩🇯 +253</option>
+          <option value="+252">🇸🇴 +252</option>
+          <option value="+291">🇪🇷 +291</option>
+          <option value="+211">🇸🇸 +211</option>
+          <option value="+222">🇲🇷 +222</option>
+        </select>
+        <input type="tel" id="arPhone" class="fi" placeholder="7712 345678" style="flex:1"/>
+      </div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:3px">Used for urgent order updates only. Never shared publicly.</div>
+    </div>
+    <div class="fg"><label class="fl">Password</label><input type="password" id="arPass" class="fi" placeholder="Min 8 characters"/></div>
+    <div class="fg"><label class="fl">Primary language</label>
+      <select id="arLang" class="fi fsel">
+        <option>British English — RP</option><option>British English — London</option>
+        <option>British English — Northern</option><option>British English — Scottish</option>
+        <option>British English — Welsh</option><option>Urdu</option><option>Arabic (MSA)</option>
+        <option>Punjabi</option><option>Hindi</option><option>Bengali</option>
+        <option>French</option><option>Spanish</option><option>Yoruba</option><option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Home studio equipment</label><input type="text" id="arEquip" class="fi" placeholder="e.g. Neumann U87 · Treated room · iZotope RX"/></div>
+    <div class="fg"><label class="fl">Years of professional experience</label>
+      <select id="arExp" class="fi fsel"><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select>
+    </div>
+    <div id="arErr" style="color:#b83232;font-size:12px;margin-bottom:8px;display:none"></div>
+    <button class="btn bt" id="arBtn" style="width:100%;padding:13px" onclick="doArtistApply()">Submit application →</button>
+    <div class="alert" style="margin-top:12px">📋 We'll review and email you within 48 hours with our decision and next steps.</div>`,
+};
+
+function openM(t){
+  document.getElementById('mc').innerHTML=mods[t]||mods.signup;
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';return false;
+}
+function cM(){document.getElementById('mo').classList.remove('open');document.body.style.overflow=''}
+function cMO(e){}
+function swT(el){document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));el.classList.add('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cM()});
+
+// ── LOGIN HANDLER ──
+async function doLogin() {
+  const email = document.getElementById('liEmail')?.value.trim()
+  const pass  = document.getElementById('liPass')?.value
+  const err   = document.getElementById('liErr')
+  const btn   = document.getElementById('liBtn')
+  if (!email || !pass) { err.textContent='Please fill in email and password.'; err.style.display='block'; return }
+  btn.textContent = 'Logging in…'; btn.disabled = true
+
+  // Admin emails — add any admin emails here
+  const ADMIN_EMAILS = ['admin@linguavoice.co.uk']
+
+  try {
+    const data = await lvLogIn(email, pass)
+    const name = data.user.user_metadata?.full_name || email
+    cM()
+    showT('Welcome back! 👋', 'success')
+    setTimeout(() => {
+      if (ADMIN_EMAILS.includes(email.toLowerCase())) {
+        window.location.href = 'linguavoice-admin.html'
+      } else if (data.user.user_metadata?.role === 'artist') {
+        window.location.href = 'linguavoice-artist-dashboard.html'
+      } else {
+        showT('You are logged in! Browse artists and book below.', 'success')
+      }
+    }, 1200)
+  } catch(e) {
+    err.textContent = e.message === 'Invalid login credentials'
+      ? 'Email or password incorrect. Please try again.'
+      : e.message
+    err.style.display = 'block'
+    btn.textContent = 'Log in →'; btn.disabled = false
+  }
+}
+
+// ── CLIENT SIGNUP HANDLER ──
+async function doSignup() {
+  const first   = document.getElementById('suFirst')?.value.trim()
+  const last    = document.getElementById('suLast')?.value.trim()
+  const email   = document.getElementById('suEmail')?.value.trim()
+  const company = document.getElementById('suCompany')?.value.trim()
+  const cc      = document.getElementById('suCC')?.value || '+44'
+  const ph      = document.getElementById('suPhone')?.value.trim().replace(/\s/g,'')
+  const phone   = ph ? cc + ph : null
+  const pass    = document.getElementById('suPass')?.value
+  const err     = document.getElementById('suErr')
+  const btn     = document.getElementById('suBtn')
+  if (!first||!last||!email||!pass) { err.textContent='Please fill in all fields.'; err.style.display='block'; return }
+  if (pass.length < 8) { err.textContent='Password must be at least 8 characters.'; err.style.display='block'; return }
+  btn.textContent = 'Creating account…'; btn.disabled = true
+  try {
+    const data = await lvSignUpClient(first, last, email, company, phone, pass)
+    cM()
+    // If session exists (email confirmation disabled) → go straight to dashboard
+    if (data.session) {
+      showT('Welcome to LinguaVoice, ' + first + '! Taking you to your dashboard…', 'success')
+      setTimeout(() => { window.location.href = 'linguavoice-client-dashboard.html'; }, 1500)
+    } else {
+      // Email confirmation required
+      showT('Account created! Please check ' + email + ' and click the confirmation link before logging in.', 'success')
+    }
+  } catch(e) {
+    err.textContent = e.message.includes('already registered')
+      ? 'This email already has an account. Try logging in.'
+      : e.message
+    err.style.display = 'block'
+    btn.textContent = 'Create account →'; btn.disabled = false
+  }
+}
+
+// ── ARTIST APPLICATION HANDLER ──
+async function doArtistApply() {
+  const name   = document.getElementById('arName')?.value.trim()
+  const email  = document.getElementById('arEmail')?.value.trim()
+  const cc     = document.getElementById('arCC')?.value || '+44'
+  const ph     = document.getElementById('arPhone')?.value.trim().replace(/\s/g,'')
+  const phone  = ph ? cc + ph : null
+  const pass   = document.getElementById('arPass')?.value
+  const lang   = document.getElementById('arLang')?.value
+  const equip  = document.getElementById('arEquip')?.value.trim()
+  const exp    = document.getElementById('arExp')?.value
+  const err    = document.getElementById('arErr')
+  const btn    = document.getElementById('arBtn')
+  if (!name||!email||!pass||!equip) { err.textContent='Please fill in all fields.'; err.style.display='block'; return }
+  if (pass.length < 8) { err.textContent='Password must be at least 8 characters.'; err.style.display='block'; return }
+  btn.textContent = 'Submitting…'; btn.disabled = true
+  try {
+    const data = await lvSignUpArtist(name, email, phone, pass, lang, equip, exp)
+    cM()
+    if (data.session) {
+      showT('Application submitted! Your account is pending admin review. Taking you to your dashboard…', 'success')
+      setTimeout(() => { window.location.href = 'linguavoice-artist-dashboard.html'; }, 1800)
+    } else {
+      showT('Application submitted! Please check ' + email + ' and confirm your email first, then log in. We\'ll review your application within 48 hours.', 'success')
+    }
+  } catch(e) {
+    err.textContent = e.message.includes('already registered')
+      ? 'This email already has an account. Try logging in.'
+      : e.message
+    err.style.display = 'block'
+    btn.textContent = 'Submit application →'; btn.disabled = false
+  }
+}
+
+// NAV MOBILE
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('nl').classList.toggle('open'));
+
+// SCROLL REVEAL
+// Scroll to contact form and highlight it
+function scrollToEnquiry(){
+  const el=document.getElementById('contact-us');
+  if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{
+    const f=document.getElementById('ctName');
+    if(f){f.focus();f.style.borderColor='var(--teal)'}
+  },650);
+}
+
+// Contact form character counter
+const ctMsg=document.getElementById('ctMsg');
+const ctCC=document.getElementById('ctCharCount');
+if(ctMsg&&ctCC){
+  ctMsg.addEventListener('input',()=>{
+    const len=ctMsg.value.length;
+    ctCC.textContent=len+' / 1000';
+    ctCC.style.color=len>900?'var(--red)':'var(--ink4)';
+  });
+}
+
+// Contact form submit — saves to Supabase
+async function submitContactForm(){
+  const name    = document.getElementById('ctName').value.trim()
+  const email   = document.getElementById('ctEmail').value.trim()
+  const type    = document.getElementById('ctType').value
+  const subject = document.getElementById('ctSubject').value.trim()
+  const msg     = document.getElementById('ctMsg').value.trim()
+  if (!name||!email||!msg) { showT('Please fill in your name, email and message','error'); return }
+  if (!email.includes('@')) { showT('Please enter a valid email address','error'); return }
+  try {
+    await lvSaveContact(name, email, type, subject, msg)
+    showT('Message sent! We\'ll reply to '+email+' shortly.','success')
+    document.getElementById('ctName').value=''
+    document.getElementById('ctEmail').value=''
+    document.getElementById('ctType').value=''
+    document.getElementById('ctSubject').value=''
+    document.getElementById('ctMsg').value=''
+    if(ctCC)ctCC.textContent='0 / 1000'
+  } catch(e) {
+    showT('Something went wrong. Please email hello@linguavoice.co.uk directly.','error')
+  }
+}
+
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
+
+// INIT
+loadArtistsFromDB();
+renderHow('client');
+renderLangs();
+renderRevs();
+updNP();
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>obs.observe(el)),100);
+</script>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;overflow-y:auto;padding:24px 16px;backdrop-filter:blur(4px)">
+  <div style="max-width:520px;margin:0 auto;background:var(--w);border-radius:var(--r4);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.15)">
+    <div id="bookingContent"></div>
+  </div>
+</div>
+
+<script>
+// ── BOOKING FLOW ──
+let currentArtist = null;
+let bookingStep = 1;
+let bookingData = {};
+
+function openBooking(idx) {
+  currentArtist = voices[idx];
+  bookingData = { addons: {} };
+  renderBookingForm();
+  const m = document.getElementById('bookingModal');
+  m.style.display = 'block';
+  m.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBooking() {
+  document.getElementById('bookingModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ── SINGLE PAGE BOOKING FORM ──
+function renderBookingForm() {
+  const v = currentArtist;
+  if (!v) return;
+
+  const addons = [
+    {key:'commercial', label:'🎬 Commercial rights', desc:'Ads, promos, social media, online use', price: v.addons.commercial},
+    {key:'broadcast', label:'📡 Broadcast rights', desc:'TV, radio, cinema broadcast', price: v.addons.broadcast},
+    {key:'fast', label:'⚡ 24hr fast delivery', desc:'Priority recording — delivered next day', price: v.addons.fast},
+    {key:'mastering', label:'🎵 Full audio mastering', desc:'EQ, compression, noise removal', price: v.addons.mastering},
+  ];
+
+  // Determine rate based on word count
+  const wc = bookingData.wordCount || 0;
+  bookingData.tier = wc <= 150 ? 'starter' : wc <= 500 ? 'standard' : 'extended';
+  const rate = v.rates[bookingData.tier];
+  const wordsCost = (wc * rate).toFixed(2);
+  const total = bmCalcTotal();
+
+  document.getElementById('bookingContent').innerHTML = `
+    <!-- HEADER -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid var(--b);position:sticky;top:0;background:var(--w);z-index:2">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:16px;color:#fff;flex-shrink:0">${v.av}</div>
+        <div>
+          <div style="font-family:var(--ff);font-size:17px;color:var(--ink)">Book ${v.name}</div>
+          <div style="font-size:12px;color:var(--ink3)">${v.lang} · ★${v.rating} · ${v.online?'🟢 Available now':'⚪ Currently busy'}</div>
+        </div>
+      </div>
+      <button onclick="closeBooking()" style="background:var(--bg2);border:1px solid var(--b);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--ink2);flex-shrink:0;line-height:1">×</button>
+    </div>
+
+    <!-- FORM BODY -->
+    <div style="padding:20px 22px 28px">
+
+      <!-- SCRIPT SECTION -->
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:8px">
+          Your script <span style="color:var(--red)">*</span>
+        </label>
+
+        <!-- Toggle: attach or paste -->
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <button id="bmTabPaste" onclick="bmScriptTab('paste')"
+            style="padding:6px 14px;border-radius:var(--r1);font-family:var(--fs);font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--teal);background:var(--teal);color:#fff;transition:all .15s">
+            ✏️ Paste script
+          </button>
+          <button id="bmTabFile" onclick="bmScriptTab('file')"
+            style="padding:6px 14px;border-radius:var(--r1);font-family:var(--fs);font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--b2);background:var(--w);color:var(--ink2);transition:all .15s">
+            📎 Attach file
+          </button>
+        </div>
+
+        <!-- Paste area -->
+        <div id="bmPasteArea" style="display:block">
+          <textarea id="bmScript"
+            placeholder="Paste your script here…&#10;&#10;e.g. Welcome to LinguaVoice. The UK's premier multilingual voiceover marketplace, connecting clients with verified studio-quality voice artists."
+            style="width:100%;min-height:120px;padding:11px 13px;border:1.5px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:13px;line-height:1.65;resize:vertical;outline:none;color:var(--ink);transition:border-color .15s;box-sizing:border-box"
+            oninput="bmPasteCount(this)"
+            onfocus="this.style.borderColor='var(--teal)'"
+            onblur="this.style.borderColor='var(--b2)'">${bookingData.script||''}</textarea>
+          <div style="display:flex;justify-content:space-between;margin-top:4px">
+            <span style="font-size:11px;color:var(--ink3)">${v.name} records this exact text.</span>
+            <span id="bmPasteWC" style="font-size:11px;font-weight:700;color:var(--teal)">${bookingData.pasteWC||0} words detected</span>
+          </div>
+        </div>
+
+        <!-- Attach file area -->
+        <div id="bmFileArea" style="display:none">
+          <div onclick="document.getElementById('bmFileInput').click()"
+            style="border:1.5px dashed var(--b2);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s"
+            onmouseover="this.style.borderColor='var(--teal)';this.style.background='var(--tl)'"
+            onmouseout="this.style.borderColor='var(--b2)';this.style.background='var(--bg)'">
+            <div style="font-size:28px;margin-bottom:8px">📎</div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">Click to attach your script</div>
+            <div style="font-size:12px;color:var(--ink3)">Word (.docx), PDF, or plain text (.txt)</div>
+            <div id="bmFileName" style="font-size:12px;color:var(--teal);margin-top:8px;font-weight:500">${bookingData.fileName||''}</div>
+          </div>
+          <input type="file" id="bmFileInput" accept=".doc,.docx,.pdf,.txt" style="display:none" onchange="bmFileSelected(this)"/>
+        </div>
+      </div>
+
+      <!-- WORD COUNT -->
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:6px">
+          Total word count <span style="color:var(--red)">*</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:12px">
+          <input type="number" id="bmWords" min="1" max="50000" value="${wc||''}"
+            placeholder="e.g. 300"
+            style="width:130px;padding:10px 13px;border:1.5px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:16px;font-weight:700;text-align:center;outline:none;color:var(--ink);transition:border-color .15s"
+            oninput="bmWordInput(this)"
+            onfocus="this.style.borderColor='var(--teal)'"
+            onblur="this.style.borderColor='var(--b2)'"/>
+          <div>
+            <div style="font-size:13px;color:var(--ink2)">words in your script</div>
+            <div style="font-size:11px;color:var(--ink3);margin-top:2px">
+              ${wc<=150?'Starter rate applies (up to 150 words)':wc<=500?'Standard rate applies (151–500 words)':wc>500?'Extended rate applies (500+ words)':'Enter word count to see pricing'}
+            </div>
+          </div>
+        </div>
+        <div id="bmWordHint" style="font-size:11px;color:var(--ink3);margin-top:6px;padding:8px 10px;background:var(--bg);border-radius:var(--r1);border:1px solid var(--b)">
+          💡 Not sure? Paste your script in the box above — the word count will auto-fill for you.
+        </div>
+      </div>
+
+      <!-- DIRECTION NOTES -->
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:6px">
+          Direction &amp; tone notes
+          <span style="font-weight:400;text-transform:none;color:var(--ink3);font-size:10px"> — optional but recommended</span>
+        </label>
+        <textarea id="bmDirection"
+          placeholder="e.g. Warm and conversational, like talking to a friend. Slightly slower on paragraph 2. Emphasise the word 'free'. Reference: BBC Radio 4 presenting style."
+          style="width:100%;min-height:80px;padding:11px 13px;border:1.5px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:13px;line-height:1.65;resize:vertical;outline:none;color:var(--ink);transition:border-color .15s;box-sizing:border-box"
+          onfocus="this.style.borderColor='var(--teal)'"
+          onblur="this.style.borderColor='var(--b2)'">${bookingData.direction||''}</textarea>
+        <div style="font-size:11px;color:var(--ink3);margin-top:4px">Tone, pace, emphasis, references — helps ${v.name} get it perfect first time.</div>
+      </div>
+
+      <!-- DEADLINE -->
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:6px">
+          Deadline <span style="font-weight:400;text-transform:none;color:var(--ink3);font-size:10px"> — optional</span>
+        </label>
+        <input type="date" id="bmDeadline" value="${bookingData.deadline||''}"
+          style="padding:9px 12px;border:1.5px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:13px;outline:none;color:var(--ink);transition:border-color .15s"
+          onfocus="this.style.borderColor='var(--teal)'"
+          onblur="this.style.borderColor='var(--b2)'"/>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div style="margin-bottom:18px">
+        <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:8px">
+          Add-ons <span style="font-weight:400;text-transform:none;color:var(--ink3);font-size:10px"> — optional</span>
+        </label>
+        ${addons.map(a=>`
+          <div onclick="bmToggleAddon('${a.key}',${a.price})"
+            style="display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border:1.5px solid ${bookingData.addons[a.key]?'var(--teal)':'var(--b2)'};border-radius:var(--r2);cursor:pointer;margin-bottom:7px;background:${bookingData.addons[a.key]?'var(--tl)':'var(--w)'};transition:all .15s">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">${a.label}</div>
+              <div style="font-size:11px;color:var(--ink3)">${a.desc}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+              <span style="font-size:13px;font-weight:600;color:var(--teal)">+£${a.price}</span>
+              <div style="width:20px;height:20px;border-radius:50%;border:2px solid ${bookingData.addons[a.key]?'var(--teal)':'var(--b2)'};background:${bookingData.addons[a.key]?'var(--teal)':'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;flex-shrink:0">${bookingData.addons[a.key]?'✓':''}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+
+      <!-- PRICE SUMMARY -->
+      <div style="background:var(--ink);color:#fff;border-radius:var(--r2);padding:14px 16px;margin-bottom:14px">
+        <div style="font-size:11px;opacity:.6;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">Price breakdown</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-bottom:5px" id="bmBreakdownWords">
+          <span>${wc} words × £${rate}/word (${bookingData.tier||'standard'} rate)</span>
+          <span>£${wordsCost}</span>
+        </div>
+        ${Object.entries(bookingData.addons).map(([k,p])=>`
+          <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-bottom:5px">
+            <span>${addons.find(a=>a.key===k)?.label.replace(/^\S+ /,'')||k}</span><span>£${p}</span>
+          </div>`).join('')}
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;border-top:1px solid rgba(255,255,255,.15);padding-top:10px;margin-top:6px">
+          <span>Total into escrow</span>
+          <span style="color:#7ec48a" id="bmTotal">£${total}</span>
+        </div>
+        <div style="font-size:11px;opacity:.45;margin-top:4px">85% goes to ${v.name} · 15% LinguaVoice fee · Released on your approval</div>
+      </div>
+
+      <!-- ESCROW NOTE -->
+      <div style="display:flex;align-items:flex-start;gap:8px;background:var(--tl);border:1px solid var(--tb);border-radius:var(--r2);padding:10px 12px;margin-bottom:16px;font-size:12px;color:var(--td)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;margin-top:1px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Payment held securely by Stripe — released to ${v.name} <strong>only when you approve</strong> the final audio. Full refund if not delivered.</span>
+      </div>
+
+      <!-- CONFIRM BUTTON -->
+      <button id="bmSubmitBtn" onclick="bmConfirm()"
+        style="width:100%;padding:14px;background:var(--teal);color:#fff;border:none;border-radius:var(--r2);font-family:var(--fs);font-size:15px;font-weight:600;cursor:pointer;transition:background .15s;margin-bottom:10px"
+        onmouseover="this.style.background='var(--td)'"
+        onmouseout="this.style.background='var(--teal)'">
+        Confirm booking — pay £${total} into escrow →
+      </button>
+      <p style="text-align:center;font-size:12px;color:var(--ink3);padding-bottom:4px">
+        Prefer competitive auditions? <a href="#post-job" style="color:var(--teal)" onclick="closeBooking();goPostJob()">Post a job instead</a>
+      </p>
+    </div>
+  `;
+
+  // Restore tab state
+  if (bookingData.scriptTab === 'file') bmScriptTab('file', true);
+}
+
+// ── SCRIPT TAB TOGGLE ──
+function bmScriptTab(tab, silent) {
+  bookingData.scriptTab = tab;
+  const paste = document.getElementById('bmPasteArea');
+  const file = document.getElementById('bmFileArea');
+  const tabP = document.getElementById('bmTabPaste');
+  const tabF = document.getElementById('bmTabFile');
+  if (!paste || !file) return;
+  if (tab === 'paste') {
+    paste.style.display = 'block'; file.style.display = 'none';
+    if(tabP){tabP.style.background='var(--teal)';tabP.style.color='#fff';tabP.style.borderColor='var(--teal)'}
+    if(tabF){tabF.style.background='var(--w)';tabF.style.color='var(--ink2)';tabF.style.borderColor='var(--b2)'}
+  } else {
+    paste.style.display = 'none'; file.style.display = 'block';
+    if(tabF){tabF.style.background='var(--teal)';tabF.style.color='#fff';tabF.style.borderColor='var(--teal)'}
+    if(tabP){tabP.style.background='var(--w)';tabP.style.color='var(--ink2)';tabP.style.borderColor='var(--b2)'}
+  }
+}
+
+// ── FILE SELECTED ──
+function bmFileSelected(input) {
+  const file = input.files[0];
+  if (!file) return;
+  bookingData.fileName = file.name;
+  bookingData.fileObj = file;
+  const el = document.getElementById('bmFileName');
+  if (el) el.textContent = '✓ ' + file.name + ' attached';
+}
+
+// ── PASTE WORD COUNT ──
+function bmPasteCount(el) {
+  bookingData.script = el.value;
+  const text = el.value.trim();
+  const wc = text ? text.split(/\s+/).length : 0;
+  bookingData.pasteWC = wc;
+  // Auto-fill word count field
+  const wcInput = document.getElementById('bmWords');
+  if (wcInput) { wcInput.value = wc; bmWordInput(wcInput); }
+  const wcEl = document.getElementById('bmPasteWC');
+  if (wcEl) wcEl.textContent = wc + ' words detected';
+}
+
+// ── WORD COUNT INPUT ──
+function bmWordInput(el) {
+  const wc = parseInt(el.value) || 0;
+  bookingData.wordCount = wc;
+  bookingData.tier = wc <= 150 ? 'starter' : wc <= 500 ? 'standard' : 'extended';
+  const v = currentArtist;
+  const rate = v.rates[bookingData.tier];
+  const wordsCost = (wc * rate).toFixed(2);
+  const total = bmCalcTotal();
+  const bwEl = document.getElementById('bmBreakdownWords');
+  if (bwEl) bwEl.innerHTML = '<span>' + wc + ' words × £' + rate + '/word (' + bookingData.tier + ' rate)</span><span>£' + wordsCost + '</span>';
+  const totEl = document.getElementById('bmTotal');
+  if (totEl) totEl.textContent = '£' + total;
+  const btnEl = document.getElementById('bmSubmitBtn');
+  if (btnEl) btnEl.textContent = 'Confirm booking — pay £' + total + ' into escrow →';
+  // Update hint
+  const hint = document.getElementById('bmWordHint');
+  if (hint && wc > 0) {
+    const msg = wc <= 150 ? 'Starter rate applies — up to 150 words' : wc <= 500 ? 'Standard rate applies — 151 to 500 words' : 'Extended rate applies — over 500 words';
+    hint.textContent = '✓ ' + msg + ' · £' + rate + '/word';
+    hint.style.color = 'var(--teal)';
+    hint.style.borderColor = 'var(--tb)';
+    hint.style.background = 'var(--tl)';
+  }
+}
+
+// ── LIVE WORD COUNT (compat) ──
+function bmLiveCount(el) { bmPasteCount(el); }
+
+function bmToggleAddon(key, price) {
+  if (bookingData.addons[key]) delete bookingData.addons[key];
+  else bookingData.addons[key] = price;
+  renderBookingForm();
+}
+
+function bmCalcTotal() {
+  if (!currentArtist) return '0.00';
+  const wc = bookingData.wordCount || 0;
+  const tier = bookingData.tier || 'standard';
+  const rate = currentArtist.rates[tier];
+  const wordsTotal = wc * rate;
+  const addonsTotal = Object.values(bookingData.addons).reduce((a,b) => a+b, 0);
+  return (wordsTotal + addonsTotal).toFixed(2);
+}
+
+async function bmConfirm() {
+  // Save fields before submit
+  bookingData.direction = document.getElementById('bmDirection')?.value || '';
+  bookingData.deadline = document.getElementById('bmDeadline')?.value?.trim() || null;
+
+  // Validate - script or file required
+  const script = document.getElementById('bmScript')?.value?.trim() || '';
+  const hasFile = bookingData.fileName ? true : false;
+  if (!script && !hasFile) {
+    const el = document.getElementById('bmScript');
+    if (el) { el.style.borderColor = 'var(--red)'; el.focus(); }
+    showT('Please paste your script or attach a file', 'error');
+    return;
+  }
+  if (script) bookingData.script = script;
+
+  // Validate word count
+  if (!bookingData.wordCount || bookingData.wordCount < 1) {
+    const el = document.getElementById('bmWords');
+    if (el) { el.style.borderColor = 'var(--red)'; el.focus(); }
+    showT('Please enter your word count', 'error');
+    return;
+  }
+
+  // Check if logged in — keep modal open and show inline message if not
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) {
+    // Not logged in — close booking, open login modal
+    closeBooking()
+    openM('login')
+    showT('Please log in to complete your booking', 'success')
+    return;
+  }
+
+  // Logged in — proceed with booking
+  const btn = document.getElementById('bmSubmitBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Processing…'; }
+
+  const total = parseFloat(bmCalcTotal());
+
+  // Upload file if attached
+  let scriptFileUrl = null;
+  if (bookingData.fileObj) {
+    const fileName = 'scripts/' + user.id + '/' + Date.now() + '_' + bookingData.fileName;
+    const { data: uploadData, error: uploadError } = await db.storage
+      .from('scripts').upload(fileName, bookingData.fileObj, { upsert: true });
+    if (!uploadError) {
+      const { data: urlData } = db.storage.from('scripts').getPublicUrl(fileName);
+      scriptFileUrl = urlData?.publicUrl || null;
+    }
+  }
+
+  const { data, error } = await db.from('orders').insert({
+    client_id: user.id,
+    artist_id: currentArtist.userId || currentArtist.id || null,
+    value_pence: Math.round(total * 100),
+    platform_fee_pence: Math.round(total * 0.15 * 100),
+    artist_pence: Math.round(total * 0.85 * 100),
+    status: 'escrow_held',
+    booking_type: 'direct',
+    artist_name: currentArtist.name,
+    rate_tier: bookingData.tier || 'standard',
+    script_text: bookingData.script?.trim() || null,
+    script_filename: bookingData.fileName || null,
+    script_file_url: scriptFileUrl,
+    word_count: bookingData.wordCount || 0,
+    direction_notes: bookingData.direction?.trim() || null,
+    deadline: bookingData.deadline || null,
+    addons_selected: Object.keys(bookingData.addons).length ? bookingData.addons : null,
+    currency: 'gbp'
+  }).select();
+
+  if (error) {
+    console.error('Booking error:', error);
+    if (btn) { btn.disabled = false; btn.textContent = 'Confirm booking — pay £' + total.toFixed(2) + ' into escrow →'; }
+    showT('Booking error: ' + (error.message || 'Please try again'), 'error');
+    return;
+  }
+
+  // Success
+  closeBooking();
+  showT('Booking confirmed! ' + currentArtist.name + ' has been notified.', 'success');
+  setTimeout(() => { window.location.href = 'linguavoice-client-dashboard.html'; }, 2000);
+}
+
+// Compat aliases
+function confirmBooking() { bmConfirm(); }
+function calcTotal() { return bmCalcTotal(); }
+function selectTier(t) { bookingData.tier=t; renderBookingForm(); }
+function toggleAddon(k,p) { bmToggleAddon(k,p); }
+function renderBookingModal() { renderBookingForm(); }
+function renderBookingStep() { renderBookingForm(); }
+function bmNext1() {}
+function updateBookingTotal() {}
+
+
+// Close on escape or click outside
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeBooking(); });
+// Booking modal: only closes via X button — clicking outside does nothing
+
+// ── POST JOB — checks if logged in ──
+async function goPostJob() {
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    if (user) {
+      // Already logged in — go straight to client dashboard job post page
+      window.location.href = 'linguavoice-client-dashboard.html';
+    } else {
+      // Not logged in — open signup
+      closeBooking();
+      openM('signup');
+    }
+  } catch(e) {
+    closeBooking();
+    openM('signup');
+  }
+}
+
+
+
+// Close booking modal on escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeBooking();
+});
+</script>
+
+<!-- MOBILE MENU -->
+<div class="mob-overlay" id="mobOverlay" onclick="closeMobMenu()"></div>
+<div class="mob-drawer" id="mobDrawer">
+  <button class="mob-drawer-close" onclick="closeMobMenu()">×</button>
+  <div class="mob-drawer-logo">Lingua<span>Voice</span></div>
+  <nav class="mob-nav-links">
+    <a href="#voices" class="mob-nav-link" onclick="closeMobMenu()">Browse Voices</a>
+    <a href="#how" class="mob-nav-link" onclick="closeMobMenu()">How It Works</a>
+    <a href="#post-job" class="mob-nav-link" onclick="closeMobMenu()">Post a Job</a>
+    <a href="#artists" class="mob-nav-link" onclick="closeMobMenu()">For Artists</a>
+    <a href="#languages" class="mob-nav-link" onclick="closeMobMenu()">Languages</a>
+    <a href="#contact-us" class="mob-nav-link" onclick="closeMobMenu();scrollToEnquiry()">Contact</a>
+  </nav>
+  <div class="mob-nav-divider"></div>
+  <div class="mob-nav-btns" id="mobNavBtns">
+    <a href="#" onclick="closeMobMenu();openM('login');return false" class="btn bg" style="width:100%;justify-content:center">Log in</a>
+    <a href="#" onclick="closeMobMenu();openM('signup');return false" class="btn bd" style="width:100%;justify-content:center">Get started free</a>
+  </div>
+</div>
+
+<script>
+function openMobMenu() {
+  const drawer = document.getElementById('mobDrawer');
+  const overlay = document.getElementById('mobOverlay');
+  if(drawer) drawer.classList.add('open');
+  if(overlay) overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobMenu() {
+  const drawer = document.getElementById('mobDrawer');
+  const overlay = document.getElementById('mobOverlay');
+  if(drawer) drawer.classList.remove('open');
+  if(overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+
+// ── TOAST NOTIFICATION ──
+let _toastTimer;
+function showT(msg, type) {
+  const t = document.getElementById('lv-toast');
+  const dot = document.getElementById('lv-toast-dot');
+  const msgEl = document.getElementById('lv-toast-msg');
+  if (!t || !msgEl) { console.log('Toast:', msg); return; }
+  msgEl.textContent = msg;
+  dot.style.background = type === 'error' ? '#f87171' : type === 'warn' ? '#fbbf24' : '#4ade80';
+  t.style.transform = 'translateY(0)';
+  t.style.opacity = '1';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => {
+    t.style.transform = 'translateY(80px)';
+    t.style.opacity = '0';
+  }, 3500);
+}
+function showToast(msg, type) { showT(msg, type); }
+</script>
+
+<!-- TOAST NOTIFICATION -->
+<div id="lv-toast" style="position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:8px;max-width:340px;box-shadow:0 8px 30px rgba(0,0,0,.2);pointer-events:none">
+  <div id="lv-toast-dot" style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#4ade80"></div>
+  <span id="lv-toast-msg"></span>
+</div>
+</body>
+</html>

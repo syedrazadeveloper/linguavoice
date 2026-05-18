@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LinguaVoice — Client Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#13120e;--ink2:#46453d;--ink3:#878068;--ink4:#b8b09a;
+  --bg:#f8f7f3;--bg2:#f1efea;--bg3:#e8e5de;
+  --w:#ffffff;--b:#e0ddd4;--b2:#ccc9be;
+  --teal:#0b6b58;--tl:#e4f2ee;--tb:#9fd0c5;--td:#084e40;
+  --gold:#8c6d1f;--gl:#fdf5e0;--gb:#e8d08a;
+  --red:#b83232;--rl:#fdeaea;--rb:#f0a0a0;
+  --amber:#9a6500;--al:#fef3dc;--ab:#f5c842;
+  --green:#2d7a3a;--grl:#e8f5eb;--grb:#7ec48a;
+  --purple:#5b3fa0;--pl:#f0ebff;--pb:#c4b0f5;
+  --sidebar:248px;
+  --r1:5px;--r2:8px;--r3:12px;--r4:18px;
+  --sh1:0 1px 3px rgba(0,0,0,.05);--sh2:0 3px 12px rgba(0,0,0,.07);--sh3:0 8px 30px rgba(0,0,0,.10);
+  --ff:'Playfair Display',Georgia,serif;--fs:'DM Sans',system-ui,sans-serif;
+}
+html,body{height:100%;font-family:var(--fs);color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--fs);cursor:pointer}
+input,select,textarea{font-family:var(--fs)}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar);background:var(--ink);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-logo-text{font-family:var(--ff);font-size:18px;color:#fff}
+.sb-logo-text b{color:var(--tb);font-weight:400}
+.sb-logo-sub{font-size:11px;color:rgba(255,255,255,.3);margin-top:2px}
+.sb-client{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.sb-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1a4a8a,#2d7dd2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;flex-shrink:0}
+.sb-client-name{font-size:13px;font-weight:500;color:rgba(255,255,255,.9)}
+.sb-client-co{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-nav{padding:14px 0;flex:1}
+.sb-section{padding:6px 20px 4px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;position:relative;border:none;background:none;width:100%;text-align:left}
+.sb-item:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04)}
+.sb-item.active{color:#fff;background:rgba(255,255,255,.08)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--teal);border-radius:0 2px 2px 0}
+.sb-item svg{width:15px;height:15px;flex-shrink:0;opacity:.7}
+.sb-item.active svg,.sb-item:hover svg{opacity:1}
+.sb-badge-n{margin-left:auto;background:var(--teal);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center}
+.sb-badge-new{background:#e05252}
+.sb-bottom{padding:14px 20px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-link{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .15s;margin-bottom:8px}
+.sb-link:hover{color:rgba(255,255,255,.7)}
+.sb-link svg{width:13px;height:13px}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.topbar{height:58px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 28px;gap:14px;flex-shrink:0;position:sticky;top:0;z-index:5}
+.topbar-title{font-family:var(--ff);font-size:20px;font-weight:400;color:var(--ink);flex:1}
+.topbar-title span{color:var(--teal);font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid transparent;white-space:nowrap;line-height:1}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--b2)}.btn-ghost:hover{background:var(--bg2)}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn-teal:hover{background:var(--td)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#2a2820}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#236030}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-lg{padding:12px 24px;font-size:15px;border-radius:var(--r3)}
+.content{padding:28px;flex:1}
+.page{display:none}.page.active{display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.metric{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:18px 20px;position:relative;overflow:hidden}
+.metric::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.m1::after{background:linear-gradient(90deg,var(--teal),var(--tb))}
+.m2::after{background:linear-gradient(90deg,var(--purple),var(--pb))}
+.m3::after{background:linear-gradient(90deg,var(--amber),var(--ab))}
+.m4::after{background:linear-gradient(90deg,var(--green),var(--grb))}
+.metric-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:8px}
+.metric-value{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.metric-sub{font-size:12px;color:var(--ink3);margin-top:5px}
+.card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:20px}
+.card-header{padding:15px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:500;color:var(--ink)}
+.card-body{padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:var(--r2);margin-bottom:16px;font-size:13px;line-height:1.55}
+.alert svg{width:15px;height:15px;flex-shrink:0;margin-top:1px}
+.a-teal{background:var(--tl);border:1px solid var(--tb);color:var(--td)}
+.a-amber{background:var(--al);border:1px solid var(--ab);color:var(--amber)}
+.a-green{background:var(--grl);border:1px solid var(--grb);color:var(--green)}
+.a-purple{background:var(--pl);border:1px solid var(--pb);color:var(--purple)}
+.sp{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.sp::before{content:'';width:6px;height:6px;border-radius:50%}
+.s-open{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}.s-open::before{background:var(--teal)}
+.s-auditions{background:var(--pl);color:var(--purple);border:1px solid var(--pb)}.s-auditions::before{background:var(--purple)}
+.s-hired{background:var(--al);color:var(--amber);border:1px solid var(--ab)}.s-hired::before{background:var(--amber)}
+.s-recording{background:var(--al);color:var(--amber);border:1px solid var(--ab)}.s-recording::before{background:var(--amber)}
+.s-review{background:var(--gl);color:var(--gold);border:1px solid var(--gb)}.s-review::before{background:var(--gold)}
+.s-done{background:var(--grl);color:var(--green);border:1px solid var(--grb)}.s-done::before{background:var(--green)}
+.fg{margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.inp,.sel,.ta{width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:14px;color:var(--ink);background:var(--w);outline:none;transition:border-color .15s}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--teal)}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23878068' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+.ta{resize:vertical;min-height:80px;line-height:1.55}
+.hint{font-size:12px;color:var(--ink3);margin-top:4px}
+.gender-row{display:flex;gap:8px}
+.gopt{flex:1;padding:9px 10px;border:1.5px solid var(--b2);border-radius:var(--r2);text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);transition:all .15s;background:var(--w)}
+.gopt.on{border-color:var(--teal);background:var(--tl);color:var(--teal)}
+.wizard-steps{display:flex;align-items:center;margin-bottom:32px}
+.ws{display:flex;align-items:center;gap:8px;flex:1}
+.ws-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--b2);background:var(--w);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink3);flex-shrink:0;transition:all .2s}
+.ws-dot.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.ws-dot.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.ws-label{font-size:12px;color:var(--ink3)}
+.ws.active .ws-label{color:var(--ink);font-weight:500}
+.ws.done .ws-label{color:var(--teal)}
+.ws-line{flex:1;height:1px;background:var(--b2);margin:0 4px}
+.ws-line.done{background:var(--teal)}
+.wizard-panel{display:none}.wizard-panel.active{display:block}
+.notif-preview{background:var(--tl);border:1px solid var(--tb);border-radius:var(--r2);padding:14px 16px;font-size:13px;color:var(--td);display:flex;align-items:flex-start;gap:10px;margin:16px 0}
+.notif-preview svg{width:15px;height:15px;flex-shrink:0;margin-top:1px}
+.notif-count{font-size:22px;font-weight:700;color:var(--teal)}
+.audition-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:14px;overflow:hidden;transition:all .2s}
+.audition-card:hover{border-color:var(--b2);box-shadow:var(--sh1)}
+.ac-top{padding:16px 18px;display:flex;align-items:flex-start;gap:14px}
+.ac-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:18px;color:#fff;flex-shrink:0}
+.ac-name{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ac-lang{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.ac-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg2);color:var(--ink2);border:1px solid var(--b)}
+.tag-t{background:var(--tl);color:var(--teal);border-color:var(--tb)}
+.ac-price{font-size:16px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+.ac-price small{font-size:11px;font-weight:400;color:var(--ink3);display:block}
+.ac-player{padding:0 18px 14px;display:flex;align-items:center;gap:10px}
+.wv-play{width:32px;height:32px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:none;transition:background .15s}
+.wv-play:hover{background:var(--teal)}
+.wv-play svg{width:9px;height:9px;fill:white;margin-left:2px}
+.wv-bars{flex:1;height:32px;display:flex;align-items:center;gap:2px}
+.wv-bars span{display:block;flex:1;background:var(--b2);border-radius:2px}
+.wv-label{font-size:11px;color:var(--ink3);white-space:nowrap}
+.ac-note{margin:0 18px 14px;padding:10px 12px;background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);font-size:12px;color:var(--ink2);line-height:1.55}
+.ac-footer{padding:12px 18px;border-top:1px solid var(--b);background:var(--bg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ac-studio{font-size:12px;color:var(--ink3);flex:1}
+.ot-step{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;position:relative}
+.ot-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--b2);background:var(--w);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:500}
+.ot-dot.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.ot-dot.active{background:var(--amber);border-color:var(--amber);color:#fff;animation:pdot 2s infinite}
+.ot-dot.pend{background:var(--bg2);border-color:var(--b);color:var(--ink3)}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(154,101,0,.4)}50%{box-shadow:0 0 0 6px rgba(154,101,0,0)}}
+.ot-content{flex:1;padding-top:4px}
+.ot-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.ot-title.done{color:var(--teal)}.ot-title.active{color:var(--amber)}
+.ot-sub{font-size:12px;color:var(--ink3)}
+.ot-time{font-size:11px;color:var(--ink4);margin-top:2px}
+.aab-player{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:12px 16px;margin-bottom:14px;cursor:pointer}
+.aab-wv{flex:1;height:36px;display:flex;align-items:center;gap:2px}
+.aab-wv span{display:block;flex:1;background:var(--b2);border-radius:2px}
+.dl-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--b2);border-radius:var(--r2);font-size:12px;font-weight:500;color:var(--ink2);background:var(--w);cursor:pointer;transition:all .15s}
+.dl-btn:hover{border-color:var(--teal);color:var(--teal)}
+.rev-form{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--b)}
+.rev-form.open{display:block}
+.msg-layout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 220px);border:1px solid var(--b);border-radius:var(--r3);overflow:hidden;min-height:500px}
+.msg-list{border-right:1px solid var(--b);overflow-y:auto;background:var(--w)}
+.msg-li{padding:13px 16px;border-bottom:1px solid var(--bg2);cursor:pointer;transition:background .15s;display:flex;align-items:flex-start;gap:10px}
+.msg-li:hover{background:var(--bg)}.msg-li.active{background:var(--tl)}
+.msg-av2{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:14px;color:#fff;flex-shrink:0}
+.msg-li-name{font-size:13px;font-weight:500;color:var(--ink)}
+.msg-li-prev{font-size:12px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:155px}
+.msg-li-time{font-size:11px;color:var(--ink4);margin-left:auto;flex-shrink:0}
+.msg-unread{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:4px;flex-shrink:0}
+.msg-thread-wrap{display:flex;flex-direction:column;background:var(--bg)}
+.msg-th{padding:13px 18px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:10px}
+.msg-th-name{font-size:14px;font-weight:500;color:var(--ink)}
+.msg-th-sub{font-size:12px;color:var(--ink3)}
+.msg-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:72%;padding:10px 14px;border-radius:var(--r3);font-size:13px;line-height:1.55}
+.bubble.them{background:var(--w);border:1px solid var(--b);color:var(--ink);border-radius:4px var(--r3) var(--r3) var(--r3)}
+.bubble.me{background:var(--teal);color:#fff;margin-left:auto;border-radius:var(--r3) 4px var(--r3) var(--r3)}
+.btime{font-size:11px;color:var(--ink4);margin-top:3px}
+.btime.me{text-align:right}
+.msg-main{display:flex;flex-direction:column;flex:1;overflow:hidden}
+.msg-thread{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:0;background:var(--bg)}
+.msg-compose{padding:12px 16px;background:var(--w);border-top:1px solid var(--b);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
+.s-new{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}.s-new::before{background:var(--teal)}
+.msg-input{flex:1;border:1px solid var(--b2);border-radius:var(--r2);padding:9px 12px;font-family:var(--fs);font-size:13px;resize:none;outline:none;min-height:40px;transition:border-color .15s}
+.msg-input:focus{border-color:var(--teal)}
+.msg-notice{background:var(--al);border:1px solid var(--ab);border-radius:var(--r2);padding:8px 14px;font-size:12px;color:var(--amber);text-align:center;margin-bottom:12px}
+.inv-table{width:100%;border-collapse:collapse}
+.inv-table th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);padding:8px 14px;text-align:left;border-bottom:1px solid var(--b)}
+.inv-table td{padding:12px 14px;border-bottom:1px solid var(--bg2);font-size:13px}
+.inv-table tr:last-child td{border-bottom:none}
+.inv-table tr:hover td{background:var(--bg)}
+.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.saved-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:18px;display:flex;flex-direction:column;gap:10px;transition:all .2s}
+.saved-card:hover{box-shadow:var(--sh2);border-color:var(--b2)}
+.sc-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:18px;color:#fff;flex-shrink:0}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r3);font-size:13px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:8px;max-width:340px;box-shadow:var(--sh3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%}
+.toast.success .toast-dot{background:#4ade80}
+.toast.error .toast-dot{background:#f87171}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--w);border-radius:var(--r4);padding:32px;max-width:480px;width:100%;position:relative;box-shadow:var(--sh3);max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--bg2);border:1px solid var(--b);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--ink2)}
+.modal-title{font-family:var(--ff);font-size:22px;margin-bottom:5px}
+.modal-sub{font-size:14px;color:var(--ink2);margin-bottom:20px;font-weight:300}
+.mob-tog{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--ink)}
+.mob-tog svg{width:22px;height:22px}
+@media(max-width:900px){.metrics{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.msg-layout{grid-template-columns:1fr;height:auto;min-height:500px}.msg-list{display:none}}
+@media(max-width:700px){.sidebar{position:fixed;left:calc(-1 * var(--sidebar));top:0;bottom:0;z-index:100;transition:left .25s}.sidebar.open{left:0;box-shadow:var(--sh3)}.mob-tog{display:flex}.metrics{grid-template-columns:1fr 1fr}.content{padding:16px}.topbar{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-text">Lingua<b>Voice</b></div>
+    <div class="sb-logo-sub">Client dashboard</div>
+  </div>
+  <div class="sb-client">
+    <div class="sb-av" id="sbAvatar">?</div>
+    <div><div class="sb-client-name" id="sbClientName">Loading…</div><div class="sb-client-co" id="sbClientCo"></div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Overview</div>
+    <button class="sb-item active" onclick="nav('home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Dashboard
+    </button>
+    <div class="sb-section" style="margin-top:6px">My Jobs</div>
+    <button class="sb-item" onclick="nav('post',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Post a New Job
+    </button>
+    <button class="sb-item" onclick="nav('myjobs',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>My Job Posts
+      <span class="sb-badge-n" id="badgeJobs" style="display:none">0</span>
+    </button>
+    <button class="sb-item" onclick="nav('auditions',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Audition Inbox
+      <span class="sb-badge-n sb-badge-new" id="badgeAuditions" style="display:none">0</span>
+    </button>
+    <div class="sb-section" style="margin-top:6px">Active Work</div>
+    <button class="sb-item" onclick="nav('orders',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>Active Orders
+      <span class="sb-badge-n" id="badgeOrders" style="display:none">0</span>
+    </button>
+    <button class="sb-item" onclick="nav('approve',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Approve Audio
+      <span class="sb-badge-n sb-badge-new" id="badgeApprove" style="display:none">0</span>
+    </button>
+    <div class="sb-section" style="margin-top:6px">Communication</div>
+    <button class="sb-item" onclick="nav('messages',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages
+      <span class="sb-badge-n" id="badgeMessages" style="display:none">0</span>
+    </button>
+    <div class="sb-section" style="margin-top:6px">Account</div>
+    <button class="sb-item" onclick="nav('saved',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Saved Artists
+    </button>
+    <button class="sb-item" onclick="nav('invoices',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Invoices
+    </button>
+  </nav>
+  <div class="sb-bottom">
+    <a href="index.html#voices" class="sb-link" style="color:inherit;text-decoration:none;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Browse voice marketplace</a>
+    <div class="sb-link" onclick="lvLogOut()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log out</div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <div class="topbar-title" id="tbTitle">Client <span>dashboard</span></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="nav('myjobs',document.querySelector('[onclick*=myjobs]'))">My jobs</button>
+      <button class="btn btn-teal btn-sm" onclick="nav('post',document.querySelector('[onclick*=post]'))">+ Post a job</button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="metrics">
+        <div class="metric m1"><div class="metric-label">Jobs posted</div><div class="metric-value" id="clMetJobs">—</div><div class="metric-sub">All time</div></div>
+        <div class="metric m2"><div class="metric-label">Active orders</div><div class="metric-value" id="clMetOrders">—</div><div class="metric-sub">In progress</div></div>
+        <div class="metric m3"><div class="metric-label">Awaiting approval</div><div class="metric-value" id="clMetApprove">—</div><div class="metric-sub">Ready to review</div></div>
+        <div class="metric m4"><div class="metric-label">Completed projects</div><div class="metric-value" id="clMetCompleted">—</div><div class="metric-sub">All time</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent orders</span><button class="btn btn-ghost btn-sm" onclick="nav('orders',document.querySelector('[onclick*=orders]'))">View all →</button></div>
+          <div class="card-body" style="padding:0">
+            <table class="inv-table">
+              <thead><tr><th>Artist</th><th>Value</th><th>Status</th></tr></thead>
+              <tbody id="homeOrdersBody"><tr><td colspan="3" style="text-align:center;padding:24px;color:var(--ink3)">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Awaiting your approval</span><button class="btn btn-ghost btn-sm" onclick="nav('approve',document.querySelector('[onclick*=approve]'))">View all →</button></div>
+          <div class="card-body" style="padding:12px" id="homeApproveBody">
+            <div style="text-align:center;padding:24px;color:var(--ink3)">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent job posts</span><button class="btn btn-ghost btn-sm" onclick="nav('myjobs',document.querySelector('[onclick*=myjobs]'))">View all →</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="inv-table">
+            <thead><tr><th>Language · Category</th><th>Budget</th><th>Status</th><th>Posted</th></tr></thead>
+            <tbody id="homeJobsBody"><tr><td colspan="4" style="text-align:center;padding:24px;color:var(--ink3)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST JOB WIZARD -->
+    <div class="page" id="page-post">
+      <div class="wizard-steps" id="wizSteps"></div>
+      <div class="card">
+        <div class="wizard-panel active" id="wp1">
+          <div class="card-header"><span class="card-title">Step 1 — Language &amp; voice</span></div>
+          <div class="card-body">
+            <div class="alert a-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Only artists matching your exact language and gender will be notified. You won't receive irrelevant auditions.</span></div>
+            <div class="fg"><label class="lbl">Language needed</label>
+              <select class="sel" id="jLang" onchange="updateNotif()">
+                <option value="">Choose a language…</option>
+                <option value="british-rp">British English — RP / Received Pronunciation</option>
+                <option value="british-london">British English — London / Estuary</option>
+                <option value="british-northern">British English — Northern (Manchester, Leeds)</option>
+                <option value="british-scottish">British English — Scottish</option>
+                <option value="british-welsh">British English — Welsh</option>
+                <option value="british-midlands">British English — Midlands (Birmingham)</option>
+                <option value="british-irish">British English — Irish</option>
+                <option value="urdu">Urdu</option>
+                <option value="punjabi">Punjabi</option>
+                <option value="hindi">Hindi</option>
+                <option value="bengali">Bengali</option>
+                <option value="gujarati">Gujarati</option>
+                <option value="tamil">Tamil</option>
+                <option value="nepali">Nepali</option>
+                <option value="sinhala">Sinhala</option>
+                <option value="arabic">Arabic (MSA)</option>
+                <option value="arabic-gulf">Arabic — Gulf dialect</option>
+                <option value="arabic-levantine">Arabic — Levantine</option>
+                <option value="arabic-egyptian">Arabic — Egyptian</option>
+                <option value="farsi">Farsi / Persian</option>
+                <option value="turkish">Turkish</option>
+                <option value="hebrew">Hebrew</option>
+                <option value="mandarin">Mandarin Chinese</option>
+                <option value="cantonese">Cantonese</option>
+                <option value="japanese">Japanese</option>
+                <option value="korean">Korean</option>
+                <option value="french">French</option>
+                <option value="spanish">Spanish</option>
+                <option value="german">German</option>
+                <option value="italian">Italian</option>
+                <option value="portuguese">Portuguese</option>
+                <option value="polish">Polish</option>
+                <option value="romanian">Romanian</option>
+                <option value="dutch">Dutch</option>
+                <option value="swedish">Swedish</option>
+                <option value="greek">Greek</option>
+                <option value="yoruba">Yoruba</option>
+                <option value="hausa">Hausa</option>
+                <option value="igbo">Igbo</option>
+                <option value="twi">Twi / Akan</option>
+                <option value="swahili">Swahili</option>
+                <option value="amharic">Amharic</option>
+                <option value="somali">Somali</option>
+                <option value="tigrinya">Tigrinya</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="fg"><label class="lbl">Voice gender</label>
+              <div class="gender-row">
+                <div class="gopt" onclick="setG('Any',this)">Any gender</div>
+                <div class="gopt on" onclick="setG('Female',this)">Female voice</div>
+                <div class="gopt" onclick="setG('Male',this)">Male voice</div>
+              </div>
+            </div>
+            <div class="fg"><label class="lbl">Category</label>
+              <select class="sel" id="jUseCase" onchange="updateNotif()">
+                <option>Commercial / Advertisement</option><option>E-learning / Training</option>
+                <option>Corporate video</option><option>Documentary</option><option>YouTube / Social media</option>
+                <option>Audiobook</option><option>IVR / Telephone</option><option>NHS / Healthcare training</option>
+              </select>
+            </div>
+            <div class="notif-preview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <div><div id="notifText" style="margin-bottom:4px">Select a language to see how many artists will be notified.</div><div style="display:flex;align-items:center;gap:8px"><span class="notif-count" id="notifCount">0</span><span style="font-size:13px;color:var(--ink2)">matching verified artists will be notified</span></div></div>
+            </div>
+            <button class="btn btn-teal btn-lg" onclick="wNext(2)">Continue — add your script →</button>
+          </div>
+        </div>
+        <div class="wizard-panel" id="wp2">
+          <div class="card-header"><span class="card-title">Step 2 — Your script &amp; brief</span></div>
+          <div class="card-body">
+            <div class="alert a-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg><span>Artists record an audition on this exact script — you hear your real words before committing to anyone.</span></div>
+            <div class="fg"><label class="lbl">Script / Brief</label><textarea class="ta" rows="6" placeholder="Paste your script here. Artists will audition on this exact text." id="scriptInput" oninput="updateWC()"></textarea><div style="display:flex;justify-content:space-between;margin-top:4px"><span class="hint">Artists audition on this text.</span><span class="hint" id="wordCount">0 words</span></div></div>
+            <div class="fgrid">
+              <div class="fg" style="margin-bottom:0"><label class="lbl">Tone / Direction</label><input type="text" class="inp" placeholder="e.g. Warm, authoritative, like a trusted friend"/></div>
+              <div class="fg" style="margin-bottom:0"><label class="lbl">Reference style</label><input type="text" class="inp" placeholder="e.g. BBC Radio 4 presenting style"/></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-ghost" onclick="wNext(1)">← Back</button><button class="btn btn-teal btn-lg" onclick="wNext(3)">Continue — set budget →</button></div>
+          </div>
+        </div>
+        <div class="wizard-panel" id="wp3">
+          <div class="card-header"><span class="card-title">Step 3 — Budget &amp; deadline</span></div>
+          <div class="card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="lbl">Budget range</label><select class="sel" id="jBudgetSel">
+                <option value="0-50">Under £50</option>
+                <option value="50-150">£50–£150</option>
+                <option value="150-300">£150–£300</option>
+                <option value="300-600">£300–£600</option>
+                <option value="600-9999">£600+</option>
+              </select></div>
+              <div class="fg"><label class="lbl">Deadline</label><input type="date" id="jDeadline" class="inp"/></div>
+              <div class="fg"><label class="lbl">Rights needed</label><select class="sel" id="jRights"><option>Online use only</option><option>Commercial / ads</option><option>Broadcast / TV / Radio</option><option>Internal corporate only</option></select></div>
+            </div>
+            <div class="alert a-teal" style="margin-top:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span><strong>Payment is held in secure escrow.</strong> You only pay when you hire. Funds release only when you approve the audio. Free to post and receive auditions.</span></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-ghost" onclick="wNext(2)">← Back</button><button class="btn btn-teal btn-lg" onclick="wNext(4)">Review &amp; post →</button></div>
+          </div>
+        </div>
+        <div class="wizard-panel" id="wp4">
+          <div class="card-header"><span class="card-title">Step 4 — Review &amp; post</span></div>
+          <div class="card-body">
+            <div style="background:var(--bg);border:1px solid var(--b);border-radius:var(--r3);padding:20px;margin-bottom:20px">
+              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px">Your job summary</div>
+              <div style="display:grid;gap:10px">
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Language</span><span id="rv-lang" style="font-size:13px;font-weight:500">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Gender</span><span id="rv-gender" style="font-size:13px">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Category</span><span id="rv-usecase" style="font-size:13px">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Budget</span><span id="rv-budget" style="font-size:13px">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Rights</span><span id="rv-rights" style="font-size:13px">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Deadline</span><span id="rv-deadline" style="font-size:13px">—</span></div>
+                <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Artists notified</span><span id="rv-artists" style="font-size:13px;color:var(--teal);font-weight:600">—</span></div>
+              </div>
+            </div>
+            <div class="alert a-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Once posted, matching artists are notified immediately. Expect auditions within <strong>24–48 hours</strong>. Completely free to post.</span></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-ghost" onclick="wNext(3)">← Edit</button><button class="btn btn-teal btn-lg" onclick="postJob()">Post this job — it's free →</button></div>
+          </div>
+        </div>
+        <div class="wizard-panel" id="wp5">
+          <div class="card-body" style="text-align:center;padding:52px 40px">
+            <div style="font-size:52px;margin-bottom:16px">🎉</div>
+            <div style="font-family:var(--ff);font-size:26px;color:var(--ink);margin-bottom:8px">Job posted successfully</div>
+            <div style="font-size:15px;color:var(--ink2);max-width:400px;margin:0 auto 28px;font-weight:300;line-height:1.7">Your brief has been sent to <strong style="color:var(--teal)"><span id="rv-success-lang">matching verified artists</span></strong>. Expect auditions within 24–48 hours.</div>
+            <div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-ghost" onclick="resetJobForm()">Post another job</button><button class="btn btn-teal" onclick="nav('auditions',document.querySelector('[onclick*=auditions]'))">Go to audition inbox →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY JOBS -->
+    <div class="page" id="page-myjobs">
+      <div class="card">
+        <div class="card-header"><span class="card-title" id="myJobsTitle">My job posts</span><button class="btn btn-teal btn-sm" onclick="nav('post',document.querySelector('[onclick*=post]'))">+ Post new job</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="inv-table">
+            <thead><tr><th>Language · Category</th><th>Gender</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Posted</th><th></th></tr></thead>
+            <tbody id="clJobsBody">
+              <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">Loading your jobs…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDITION INBOX -->
+    <div class="page" id="page-auditions">
+      <div id="auditionsAlert" style="margin-bottom:20px"></div>
+      <div id="auditionList">
+        <div style="text-align:center;padding:48px 20px;color:var(--ink3)">
+          <div style="font-size:40px;margin-bottom:14px">🎙️</div>
+          <div style="font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px">No auditions yet</div>
+          <p style="font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto 20px;line-height:1.6">Once you post a job, matching artists will record a short audition on your actual script. You'll hear your real words before committing to anyone.</p>
+          <button class="btn btn-teal btn-sm" onclick="nav('post',document.querySelector('[onclick*=post]'))">Post a job — it's free →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="card">
+        <div class="card-header"><span class="card-title" id="ordersTitle">Active orders</span></div>
+        <div class="card-body" style="padding:0">
+          <table class="inv-table">
+            <thead><tr><th>Artist</th><th>Type</th><th>Words</th><th>Value</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+            <tbody id="clOrdersBody">
+              <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">Loading your orders…</td></tr>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPROVE AUDIO -->
+    <div class="page" id="page-approve">
+      <div id="approveAlert" style="margin-bottom:16px"></div>
+      <div id="clApproveList">
+        <div style="text-align:center;padding:48px 20px;color:var(--ink3)">
+          <div style="font-size:40px;margin-bottom:14px">🎧</div>
+          <div style="font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px">No audio waiting for approval</div>
+          <p style="font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto;line-height:1.6">When an artist delivers your audio it will appear here. You can listen, request a revision, or approve to release payment — all on one screen.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="page" id="page-messages">
+      <div class="msg-notice">🔒 All communication must stay on LinguaVoice. Artists cannot share personal contact details.</div>
+      <div class="msg-layout">
+        <div class="msg-list" id="msgList">
+          <div style="text-align:center;padding:40px 16px;color:var(--ink3)"><div style="font-size:32px;margin-bottom:12px">💬</div><div style="font-size:13px;font-weight:500;color:var(--ink2)">No conversations yet</div><p style="font-size:12px;margin-top:6px">Messages appear here once you book an artist.</p></div>
+        </div>
+        <div class="msg-main">
+          <div class="msg-thread" id="msgThread">
+            <div style="text-align:center;padding:60px 20px;color:var(--ink3)">
+              <div style="font-size:32px;margin-bottom:12px">💬</div>
+              <div style="font-size:14px">Select a conversation</div>
+            </div>
+          </div>
+          <div class="msg-compose">
+            <input type="text" id="msgInput" class="msg-input" placeholder="Message artist… (stays on LinguaVoice)" onkeydown="if(event.key==='Enter')sendMessage()"/>
+            <button class="btn btn-teal btn-sm" onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED ARTISTS -->
+    <div class="page" id="page-saved">
+      <div id="savedArtistsList" class="saved-grid">
+        <div style="text-align:center;padding:40px;color:var(--ink3);grid-column:1/-1">
+          <div style="font-size:32px;margin-bottom:12px">❤️</div>
+          <div style="font-size:15px;font-weight:500;color:var(--ink2)">No saved artists yet</div>
+          <p style="font-size:13px;margin-top:6px">Browse voices and click the heart icon to save artists here.</p>
+          <a href="index.html#voices" class="btn btn-teal btn-sm" style="display:inline-flex;margin-top:16px">Browse voices →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICES -->
+    <div class="page" id="page-invoices">
+      <div class="card">
+        <div class="card-header"><span class="card-title">All invoices</span><button class="btn btn-ghost btn-sm" onclick="showToast('Downloading all invoices as PDF','success')">⬇ Download all (PDF)</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="inv-table">
+            <thead><tr><th>Invoice #</th><th>Project</th><th>Artist</th><th>Date</th><th>Amount</th><th>VAT</th><th>Status</th><th></th></tr></thead>
+            <tbody id="clInvoicesBody">
+              <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--ink3)">Loading invoices…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- HIRE MODAL -->
+<div class="modal-bg" id="hireModal">
+  <div class="modal"><button class="modal-close" onclick="document.getElementById('hireModal').classList.remove('open')">×</button><div id="hireMC"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toastMsg"></span></div>
+
+<script>
+// ── UI HELPERS ──
+const bh=[35,55,70,45,85,60,75,40,90,55,65,50,80,45,70,60,35,75,50,85];
+let selG='Female', playingWv=null, toastT;
+const wSteps=['Language & voice','Script & brief','Budget & deadline','Review & post'];
+
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.className='toast show '+type;
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function setEl(id,val){const el=document.getElementById(id);if(el)el.textContent=val}
+
+function updateBadge(id,count){
+  const el=document.getElementById(id);if(!el)return;
+  if(count>0){el.textContent=count;el.style.display='inline-block'}
+  else{el.style.display='none'}
+}
+
+function fmtBudget(min,max){
+  if(min===null&&max===null)return'—';
+  if(min===undefined&&max===undefined)return'—';
+  if(min===0&&max===50)return'Under £50';
+  if(max===9999||max===null||max===undefined)return'£'+(min||0)+'+';
+  if(min===null||min===undefined)return'Up to £'+max;
+  return'£'+min+'–£'+max;
+}
+
+// ── NAV ──
+function nav(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn)btn.classList.add('active');
+  const t={home:['Client','dashboard'],post:['Post','a new job'],myjobs:['My','job posts'],auditions:['Audition','inbox'],orders:['Active','orders'],approve:['Approve','audio'],messages:['Client','messages'],saved:['Saved','artists'],invoices:['Invoices','& receipts']};
+  const a=t[page]||['Client','dashboard'];
+  document.getElementById('tbTitle').innerHTML=a[0]+' <span>'+a[1]+'</span>';
+  document.getElementById('sidebar').classList.remove('open');
+  // Trigger page-specific loaders
+  if(page==='post')resetJobForm();
+  if(page==='auditions')loadAuditions();
+  if(page==='messages')loadMessages();
+  if(page==='saved')loadSavedArtists();
+  if(page==='approve')loadClientDashboard();
+}
+
+// ── WIZARD ──
+function buildWizSteps(){
+  const c=document.getElementById('wizSteps');if(!c)return;c.innerHTML='';
+  wSteps.forEach((s,i)=>{
+    if(i>0){const l=document.createElement('div');l.className='ws-line';l.id='wl'+(i-1);c.appendChild(l)}
+    const d=document.createElement('div');d.className='ws'+(i===0?' active':'');d.id='ws'+i;
+    d.innerHTML='<div class="ws-dot '+(i===0?'active':'')+'" id="wd'+i+'">'+(i+1)+'</div><div class="ws-label">'+s+'</div>';
+    c.appendChild(d);
+  });
+}
+
+async function wNext(step){
+  if(step===4){
+    const langSel=document.getElementById('jLang');
+    const langVal=langSel?.value||'';
+    const langLabel=(langSel&&langSel.selectedIndex>=0)?langSel.options[langSel.selectedIndex].text:langVal||'—';
+    const gender=selG||'Any';
+    const usecaseSel=document.getElementById('jUseCase');
+    const usecase=(usecaseSel&&usecaseSel.selectedIndex>=0)?usecaseSel.options[usecaseSel.selectedIndex].text:'—';
+    const budgetSel=document.getElementById('jBudgetSel');
+    const budget=(budgetSel&&budgetSel.selectedIndex>=0)?budgetSel.options[budgetSel.selectedIndex].text:'—';
+    const rightsSel=document.getElementById('jRights');
+    const rights=(rightsSel&&rightsSel.selectedIndex>=0)?rightsSel.options[rightsSel.selectedIndex].text:'—';
+    const deadline=document.getElementById('jDeadline')?.value;
+    const deadlineDisplay=deadline?new Date(deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Flexible';
+    // Use real DB count — same query as updateNotif()
+    let count=0;
+    if(langVal){
+      try{
+        const {data:primary}=await db.from('artists').select('id').eq('primary_language',langVal).eq('application_status','approved').eq('is_available',true);
+        const {data:additional}=await db.from('artist_languages').select('artist_id').eq('language',langVal);
+        const allIds=new Set([...(primary||[]).map(a=>a.id),...(additional||[]).map(l=>l.artist_id)]);
+        count=allIds.size;
+      }catch(e){count=0}
+    }
+    setEl('rv-lang',langLabel);setEl('rv-gender',gender);setEl('rv-usecase',usecase);
+    setEl('rv-budget',budget);setEl('rv-rights',rights);setEl('rv-deadline',deadlineDisplay);
+    setEl('rv-artists',count+' verified artist'+(count!==1?'s':''));
+    const sm=document.getElementById('rv-success-lang');
+    if(sm)sm.textContent=count>0?(count+' verified '+(gender!=='Any'?gender.toLowerCase()+' ':'')+langLabel+' artist'+(count!==1?'s':'')):'matching verified artists';
+  }
+  document.querySelectorAll('.wizard-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('wp'+step).classList.add('active');
+  wSteps.forEach((_,i)=>{
+    const dot=document.getElementById('wd'+i),ws=document.getElementById('ws'+i),line=document.getElementById('wl'+i);if(!dot)return;
+    const s=i+1;
+    if(s<step){dot.className='ws-dot done';dot.textContent='✓';ws.className='ws done';if(line)line.classList.add('done')}
+    else if(s===step){dot.className='ws-dot active';dot.textContent=s;ws.className='ws active';if(line)line.classList.remove('done')}
+    else{dot.className='ws-dot';dot.textContent=s;ws.className='ws';if(line)line.classList.remove('done')}
+  });
+}
+
+function setG(g,el){selG=g;document.querySelectorAll('.gopt').forEach(o=>o.classList.remove('on'));el.classList.add('on');updateNotif()}
+
+function updateWC(){
+  const t=document.getElementById('scriptInput')?.value||'';
+  const w=t.trim()?t.trim().split(/\s+/).length:0;
+  const el=document.getElementById('wordCount');if(el)el.textContent=w+' word'+(w!==1?'s':'');
+}
+
+function resetJobForm(){
+  const jLang=document.getElementById('jLang');if(jLang)jLang.selectedIndex=0;
+  const jUseCase=document.getElementById('jUseCase');if(jUseCase)jUseCase.selectedIndex=0;
+  const scriptInput=document.getElementById('scriptInput');if(scriptInput)scriptInput.value='';
+  const jBudgetSel=document.getElementById('jBudgetSel');if(jBudgetSel)jBudgetSel.selectedIndex=0;
+  const jDeadline=document.getElementById('jDeadline');if(jDeadline)jDeadline.value='';
+  const jRights=document.getElementById('jRights');if(jRights)jRights.selectedIndex=0;
+  selG='Any';
+  document.querySelectorAll('.gopt').forEach(o=>o.classList.remove('on'));
+  const anyBtn=document.querySelector('.gopt');if(anyBtn)anyBtn.classList.add('on');
+  const wcEl=document.getElementById('wordCount');if(wcEl)wcEl.textContent='0 words';
+  updateNotif();wNext(1);
+}
+
+// ── LANGUAGE NOTIF COUNT (live from DB — see updateNotif) ──
+
+async function updateNotif(){
+  const langSel=document.getElementById('jLang');
+  const langVal=langSel?.value||'';
+  const langLabel=langSel?.selectedIndex>=0?langSel.options[langSel.selectedIndex].text:'';
+  if(!langVal){
+    const nt=document.getElementById('notifText');if(nt)nt.innerHTML='Select a language to see how many artists will be notified.';
+    const cel=document.getElementById('notifCount');if(cel)cel.textContent='0';return;
+  }
+  try{
+    const {data:primary}=await db.from('artists').select('id').eq('primary_language',langVal).eq('application_status','approved').eq('is_available',true);
+    const {data:additional}=await db.from('artist_languages').select('artist_id').eq('language',langVal);
+    const allIds=new Set([...(primary||[]).map(a=>a.id),...(additional||[]).map(l=>l.artist_id)]);
+    const count=allIds.size;
+    const genderText=selG==='Any'?'':selG+' ';
+    const nt=document.getElementById('notifText');
+    if(nt)nt.innerHTML=count>0?'Notifications go to all verified <strong>'+genderText+langLabel+'</strong> artists.':'No verified <strong>'+langLabel+'</strong> artists on the platform yet.';
+    const cel=document.getElementById('notifCount');if(cel)cel.textContent=count;
+  }catch(e){const cel=document.getElementById('notifCount');if(cel)cel.textContent='0'}
+}
+
+// ── HIRE MODAL ──
+function openHire(name,lang,price){
+  document.getElementById('hireMC').innerHTML=`<h2 class="modal-title">Hire ${name}</h2><p class="modal-sub">${lang} · This project</p>
+    <div style="background:var(--bg);border:1px solid var(--b);border-radius:var(--r3);padding:16px;margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b2);font-size:13px"><span style="color:var(--ink2)">Voice recording fee</span><span style="font-weight:500">${price}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b2);font-size:13px"><span style="color:var(--ink2)">1 free revision included</span><span style="font-weight:500;color:var(--green)">✓</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:14px;font-weight:600"><span>Total held in escrow</span><span style="color:var(--teal)">${price}</span></div>
+    </div>
+    <div class="alert a-teal" style="margin-bottom:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>${price} held in <strong>secure Stripe escrow</strong>. Released to the artist only when you approve the final audio. Full refund if the artist fails to deliver.</span></div>
+    <button class="btn btn-teal" style="width:100%;padding:13px;font-size:15px" onclick="confirmHire('${name}','${price}')">Confirm hire — pay ${price} into escrow →</button>
+    <p style="text-align:center;font-size:12px;color:var(--ink3);margin-top:10px">Powered by Stripe · You approve before funds release</p>`;
+  document.getElementById('hireModal').classList.add('open');
+}
+function confirmHire(name,price){document.getElementById('hireModal').classList.remove('open');showToast(price+' in escrow · '+name+' notified to begin recording','success')}
+
+// Order details modal (replaces ugly alert())
+function showOrderModal(html){
+  document.getElementById('hireMC').innerHTML=html;
+  document.getElementById('hireModal').classList.add('open');
+}
+
+const styleEl=document.createElement('style');
+styleEl.textContent='@keyframes pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}';
+document.head.appendChild(styleEl);
+
+window.addEventListener('load',()=>{buildWizSteps()});
+</script>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://uyzqijsyqwualyapdfbq.supabase.co';
+const SUPABASE_KEY='sb_publishable_e2tQ8dISC_FLk0PJMsmFig_EmmVxEEd';
+const {createClient}=supabase;
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// ── AUTH / PROFILE ──
+async function loadClientProfile(){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user){window.location.href='index.html';return}
+  const {data:profile}=await db.from('profiles').select('*').eq('id',user.id).single();
+  if(!profile)return;
+  const sbAv=document.getElementById('sbAvatar');
+  if(sbAv&&profile.full_name){
+    const parts=profile.full_name.trim().split(' ');
+    sbAv.textContent=parts.length>1?(parts[0][0]+parts[parts.length-1][0]).toUpperCase():parts[0][0].toUpperCase();
+  }
+  const sbName=document.querySelector('.sb-client-name');
+  if(sbName)sbName.textContent=profile.full_name||'Client';
+  const sbCo=document.querySelector('.sb-client-co');
+  if(sbCo&&profile.company)sbCo.textContent=profile.company;
+}
+
+async function lvLogOut(){
+  await db.auth.signOut();
+  sessionStorage.setItem('lv_logout','1');
+  window.location.href='index.html';
+}
+
+// ── MAIN DASHBOARD LOADER ──
+async function loadClientDashboard(){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {data:orders}=await db.from('orders').select('*').eq('client_id',user.id).order('created_at',{ascending:false});
+  const {data:jobs}=await db.from('jobs').select('*').eq('client_id',user.id).order('created_at',{ascending:false});
+  const activeOrders=(orders||[]).filter(o=>['escrow_held','recording','audio_delivered','awaiting_approval'].includes(o.status));
+  const pendingApproval=(orders||[]).filter(o=>['audio_delivered','awaiting_approval'].includes(o.status));
+  const completed=(orders||[]).filter(o=>o.status==='completed');
+  // Metrics
+  setEl('clMetJobs',jobs?.length||0);
+  setEl('clMetOrders',activeOrders.length);
+  setEl('clMetApprove',pendingApproval.length);
+  setEl('clMetCompleted',completed.length);
+  // Sidebar badges
+  updateBadge('badgeJobs',jobs?.length||0);
+  updateBadge('badgeOrders',activeOrders.length);
+  updateBadge('badgeApprove',pendingApproval.length);
+  // Sections
+  if(orders){
+    loadClientOrders(orders);
+    loadApproveSection(pendingApproval);
+    loadHomeOrders(orders);
+    loadHomeApprove(pendingApproval);
+    loadInvoicesList(orders);
+  }
+  if(jobs){loadMyJobs(jobs);loadHomeJobs(jobs)}
+}
+
+// ── ORDERS TABLE ──
+function loadClientOrders(orders){
+  const tbody=document.getElementById('clOrdersBody');if(!tbody)return;
+  const active=orders.filter(o=>['escrow_held','recording','audio_delivered','awaiting_approval'].includes(o.status));
+  const title=document.getElementById('ordersTitle');if(title)title.textContent='Active orders ('+active.length+')';
+  if(active.length===0){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--ink3)">No active orders yet. Book an artist to get started.</td></tr>';return}
+  const sm={escrow_held:'<span class="sp s-new">Awaiting</span>',recording:'<span class="sp s-recording">Recording</span>',audio_delivered:'<span class="sp s-review">Approve audio</span>',awaiting_approval:'<span class="sp s-review">Approve audio</span>',completed:'<span class="sp s-done">Completed</span>'};
+  tbody.innerHTML=active.map(o=>{
+    const due=o.deadline?new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—';
+    const val=o.value_pence?'£'+(o.value_pence/100).toFixed(0):'—';
+    const type=o.booking_type==='direct'
+      ?'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--tl);color:var(--teal);border:1px solid var(--tb);font-weight:600">Direct</span>'
+      :'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:#f3f0ff;color:#6d28d9;border:1px solid #ddd6fe;font-weight:600">Audition</span>';
+    const action=(o.status==='audio_delivered'||o.status==='awaiting_approval')
+      ?`<button class="btn btn-green btn-sm" onclick="approveOrder('${o.id}',${o.artist_pence||0})">Approve →</button>`
+      :`<button class="btn btn-ghost btn-sm" onclick="viewOrderDetails('${o.id}')">View</button>`;
+    return`<tr><td style="font-weight:500">${o.artist_name||'Artist'}<br/><span style="font-size:11px;color:var(--ink3)">${o.direction_notes?o.direction_notes.substring(0,40)+'…':''}</span></td><td>${type}</td><td style="font-size:13px">${o.word_count||'—'}</td><td style="font-weight:500;color:var(--teal)">${val}</td><td style="font-size:12px;color:var(--ink3)">${due}</td><td>${sm[o.status]||o.status}</td><td>${action}</td></tr>`;
+  }).join('');
+}
+
+// ── APPROVE SECTION ──
+function loadApproveSection(pending){
+  const c=document.getElementById('clApproveList');if(!c)return;
+  const alertEl=document.getElementById('approveAlert');
+  if(pending.length===0){
+    if(alertEl)alertEl.innerHTML='';
+    c.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--ink3)"><div style="font-size:40px;margin-bottom:14px">🎧</div><div style="font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px">No audio waiting for approval</div><p style="font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto;line-height:1.6">When an artist delivers your audio it will appear here. You can listen, request a revision, or approve to release payment — all on one screen.</p></div>';
+    return;
+  }
+  if(alertEl)alertEl.innerHTML='<div class="alert a-green" style="margin-bottom:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Audio is ready for review. Approve to release payment instantly. One revision is included in every booking.</span></div>';
+  c.innerHTML=pending.map(o=>`<div style="background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:14px;margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0">${(o.artist_name||'A')[0]}</div><div style="flex:1"><div style="font-size:13px;font-weight:500">${o.artist_name||'Artist'}</div><div style="font-size:11px;color:var(--ink3)">${o.word_count||'—'} words · £${o.value_pence?(o.value_pence/100).toFixed(0):'—'}</div></div><span class="sp s-review">Ready</span></div><div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="viewOrderDetails('${o.id}')">View details</button><button class="btn btn-green btn-sm" onclick="approveOrder('${o.id}',${o.artist_pence||0})">Approve &amp; release £${o.artist_pence?(o.artist_pence/100).toFixed(0):'—'}</button></div></div>`).join('');
+}
+
+async function approveOrder(orderId,artistPence){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {error}=await db.from('orders').update({status:'completed',approved_at:new Date().toISOString()}).eq('id',orderId).eq('client_id',user.id);
+  if(error){showToast('Error: '+error.message,'error');return}
+  showToast('Approved! £'+(artistPence/100).toFixed(0)+' released to artist.','success');
+  loadClientDashboard();
+}
+
+async function viewOrderDetails(orderId){
+  const {data:o}=await db.from('orders').select('*').eq('id',orderId).single();if(!o)return;
+  const val=o.value_pence?(o.value_pence/100).toFixed(2):'—';
+  const due=o.deadline?new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Flexible';
+  showOrderModal(`
+    <h2 class="modal-title">Order details</h2>
+    <p class="modal-sub">${o.artist_name||'Artist'}</p>
+    <div style="display:grid;gap:10px;background:var(--bg);border:1px solid var(--b);border-radius:var(--r3);padding:16px;margin-bottom:16px">
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Artist</span><span style="font-size:13px;font-weight:500">${o.artist_name||'—'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Value</span><span style="font-size:13px;font-weight:600;color:var(--teal)">£${val}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Words</span><span style="font-size:13px">${o.word_count||'—'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Deadline</span><span style="font-size:13px">${due}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Status</span><span style="font-size:13px">${o.status}</span></div>
+      ${o.direction_notes?`<div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:110px;flex-shrink:0">Notes</span><span style="font-size:13px">${o.direction_notes}</span></div>`:''}
+      ${o.script_text?`<div style="display:flex;gap:8px;flex-direction:column"><span style="font-size:12px;color:var(--ink3)">Script preview</span><div style="font-size:12px;color:var(--ink2);background:var(--bg2);padding:10px;border-radius:var(--r2);line-height:1.6">${o.script_text.substring(0,300)}${o.script_text.length>300?'…':''}</div></div>`:''}
+    </div>
+    <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('hireModal').classList.remove('open')">Close</button>
+  `);
+}
+
+// ── HOME PAGE MINI TABLES ──
+function loadHomeOrders(orders){
+  const tbody=document.getElementById('homeOrdersBody');if(!tbody)return;
+  const recent=orders.slice(0,5);
+  if(recent.length===0){tbody.innerHTML='<tr><td colspan="3" style="text-align:center;padding:24px;color:var(--ink3)">No orders yet — book an artist to get started.</td></tr>';return}
+  const sm={escrow_held:'<span class="sp s-new">Awaiting</span>',recording:'<span class="sp s-recording">Recording</span>',audio_delivered:'<span class="sp s-review">Approve</span>',awaiting_approval:'<span class="sp s-review">Approve</span>',completed:'<span class="sp s-done">Done</span>'};
+  tbody.innerHTML=recent.map(o=>`<tr><td style="font-weight:500">${o.artist_name||'Artist'}</td><td style="color:var(--teal);font-weight:500">${o.value_pence?'£'+(o.value_pence/100).toFixed(0):'—'}</td><td>${sm[o.status]||o.status}</td></tr>`).join('');
+}
+
+function loadHomeApprove(pending){
+  const c=document.getElementById('homeApproveBody');if(!c)return;
+  if(pending.length===0){c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink3)"><div style="font-size:28px;margin-bottom:8px">✅</div><div style="font-size:13px">Nothing to approve right now</div></div>';return}
+  c.innerHTML=pending.map(o=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b)"><div><div style="font-size:13px;font-weight:500">${o.artist_name||'Artist'}</div><div style="font-size:11px;color:var(--ink3)">${o.word_count||'—'} words · £${o.value_pence?(o.value_pence/100).toFixed(0):'—'}</div></div><button class="btn btn-green btn-sm" onclick="approveOrder('${o.id}',${o.artist_pence||0})">Approve →</button></div>`).join('');
+}
+
+function loadHomeJobs(jobs){
+  const tbody=document.getElementById('homeJobsBody');if(!tbody)return;
+  const recent=jobs.slice(0,5);
+  if(recent.length===0){tbody.innerHTML='<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--ink3)">No jobs posted yet.</td></tr>';return}
+  tbody.innerHTML=recent.map(j=>{
+    const posted=new Date(j.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const lang=j.language?j.language.charAt(0).toUpperCase()+j.language.slice(1):'—';
+    return`<tr><td><div style="font-weight:500">${lang}</div><div style="font-size:11px;color:var(--ink3)">${j.use_case||'Voiceover'}</div></td><td style="font-size:13px">${fmtBudget(j.budget_min,j.budget_max)}</td><td><span class="sp s-${j.status==='open'?'open':'done'}">${j.status==='open'?'Open':'Closed'}</span></td><td style="font-size:12px;color:var(--ink3)">${posted}</td></tr>`;
+  }).join('');
+}
+
+// ── MY JOBS ──
+function loadMyJobs(jobs){
+  const tbody=document.getElementById('clJobsBody'),title=document.getElementById('myJobsTitle');
+  if(!tbody)return;if(title)title.textContent='My job posts ('+(jobs?.length||0)+')';
+  if(!jobs||jobs.length===0){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--ink3)"><div style="font-size:32px;margin-bottom:12px">📋</div><div style="font-weight:500;color:var(--ink2);margin-bottom:6px">No jobs posted yet</div><div style="font-size:13px">Post a job free — artists will audition within 24–48 hours.</div></td></tr>';return}
+  tbody.innerHTML=jobs.map(j=>{
+    const posted=new Date(j.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const deadline=j.deadline?new Date(j.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Flexible';
+    const gender=j.gender&&j.gender!=='any'?j.gender.charAt(0).toUpperCase()+j.gender.slice(1):'Any';
+    const lang=j.language?j.language.charAt(0).toUpperCase()+j.language.slice(1):'—';
+    return`<tr><td><div style="font-weight:500">${lang}</div><div style="font-size:11px;color:var(--ink3)">${j.use_case||'Voiceover'}</div></td><td style="font-size:13px">${gender}</td><td style="font-size:13px;font-weight:500">${fmtBudget(j.budget_min,j.budget_max)}</td><td style="font-size:12px;color:var(--ink3)">${deadline}</td><td><span class="sp s-${j.status==='open'?'open':'done'}">${j.status==='open'?'Open':'Closed'}</span></td><td style="font-size:12px;color:var(--ink3)">${posted}</td><td><button class="btn btn-ghost btn-sm" onclick="viewJobDetails('${j.id}')">View</button></td></tr>`;
+  }).join('');
+}
+
+async function viewJobDetails(jobId){
+  const {data:j}=await db.from('jobs').select('*').eq('id',jobId).single();if(!j)return;
+  const budget=fmtBudget(j.budget_min,j.budget_max);
+  showOrderModal(`
+    <h2 class="modal-title">Job details</h2>
+    <p class="modal-sub">${j.language||'—'} · ${j.use_case||'Voiceover'}</p>
+    <div style="display:grid;gap:10px;background:var(--bg);border:1px solid var(--b);border-radius:var(--r3);padding:16px;margin-bottom:16px">
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Language</span><span style="font-size:13px;font-weight:500">${j.language||'—'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Gender</span><span style="font-size:13px">${j.gender||'Any'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Category</span><span style="font-size:13px">${j.use_case||'—'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Budget</span><span style="font-size:13px;font-weight:600;color:var(--teal)">${budget}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Rights</span><span style="font-size:13px">${j.rights_needed||'—'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Deadline</span><span style="font-size:13px">${j.deadline||'Flexible'}</span></div>
+      <div style="display:flex;gap:8px"><span style="font-size:12px;color:var(--ink3);width:100px;flex-shrink:0">Status</span><span class="sp s-${j.status==='open'?'open':'done'}">${j.status==='open'?'Open':'Closed'}</span></div>
+      ${j.script?`<div style="display:flex;gap:8px;flex-direction:column"><span style="font-size:12px;color:var(--ink3)">Script preview</span><div style="font-size:12px;color:var(--ink2);background:var(--bg2);padding:10px;border-radius:var(--r2);line-height:1.6">${j.script.substring(0,300)}${j.script.length>300?'…':''}</div></div>`:''}
+    </div>
+    <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('hireModal').classList.remove('open')">Close</button>
+  `);
+}
+
+// ── INVOICES ──
+function loadInvoicesList(orders){
+  const tbody=document.getElementById('clInvoicesBody');if(!tbody)return;
+  const inv=orders.filter(o=>['completed','audio_delivered','awaiting_approval','escrow_held'].includes(o.status));
+  if(inv.length===0){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--ink3)">No invoices yet.</td></tr>';return}
+  tbody.innerHTML=inv.map((o,i)=>{
+    const val=o.value_pence?(o.value_pence/100).toFixed(2):'0';
+    const vat=(parseFloat(val)*0.20).toFixed(2);
+    const date=new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const isPaid=o.status==='completed';
+    return`<tr><td style="font-size:12px;color:var(--ink3)">#LV-${String(i+1).padStart(4,'0')}</td><td style="font-weight:500">${o.artist_name||'Voiceover'} · ${o.word_count||'—'} words</td><td style="font-size:13px">${o.artist_name||'—'}</td><td style="font-size:12px">${date}</td><td style="font-weight:500;color:${isPaid?'var(--green)':'var(--teal)'}">£${val}</td><td style="font-size:12px;color:var(--ink3)">£${vat}</td><td><span class="sp ${isPaid?'s-done':'s-review'}">${isPaid?'Paid':'Pending'}</span></td><td><button class="btn btn-ghost btn-sm" onclick="showToast('PDF download coming soon','success')">⬇ PDF</button></td></tr>`;
+  }).join('');
+}
+
+// ── POST JOB ──
+async function postJob(){
+  try{
+    const {data:{user}}=await db.auth.getUser();
+    if(!user){showToast('Please log in to post a job','error');return}
+    const lang=document.getElementById('jLang')?.value||'';
+    const useCase=document.getElementById('jUseCase')?.value||'';
+    const script=document.getElementById('scriptInput')?.value?.trim()||'';
+    const budgetVal=document.getElementById('jBudgetSel')?.value||'';
+    const budParts=budgetVal.split('-');
+    const budMin=budParts[0]?parseInt(budParts[0]):null;
+    const budMax=budParts[1]?parseInt(budParts[1]):null;
+    const rightsSel2=document.getElementById('jRights');
+    const rights=(rightsSel2&&rightsSel2.selectedIndex>=0)?rightsSel2.options[rightsSel2.selectedIndex].text:null;
+    const deadline=document.getElementById('jDeadline')?.value||null;
+    // Real DB count
+    let count=0;
+    if(lang){
+      try{
+        const {data:primary}=await db.from('artists').select('id').eq('primary_language',lang).eq('application_status','approved').eq('is_available',true);
+        const {data:additional}=await db.from('artist_languages').select('artist_id').eq('language',lang);
+        const allIds=new Set([...(primary||[]).map(a=>a.id),...(additional||[]).map(l=>l.artist_id)]);
+        count=allIds.size;
+      }catch(e){count=0}
+    }
+    const {error}=await db.from('jobs').insert({
+      client_id:user.id,language:lang,gender:(selG||'any').toLowerCase(),use_case:useCase,
+      script:script||null,budget_min:budMin,budget_max:budMax,rights_needed:rights,
+      artists_notified:count,deadline:deadline||null,status:'open'
+    });
+    if(error)throw error;
+    wNext(5);
+    showToast('Job posted! Matching artists have been notified.','success');
+    loadClientDashboard();
+  }catch(e){showToast('Error posting job: '+e.message,'error')}
+}
+
+// ── AUDITION AUDIO PLAYER ──
+function toggleAuditionAudio(id, btn) {
+  const audio = document.getElementById('aud_'+id);
+  if (!audio) return;
+  if (audio.paused) {
+    document.querySelectorAll('audio').forEach(a => { if(a!==audio) a.pause(); });
+    document.querySelectorAll('[onclick*="toggleAuditionAudio"]').forEach(b => { if(b!==btn) b.textContent='▶ Listen'; });
+    audio.play();
+    btn.textContent = '⏸ Pause';
+    audio.onended = () => { btn.textContent = '▶ Listen'; };
+  } else {
+    audio.pause();
+    btn.textContent = '▶ Listen';
+  }
+}
+
+// ── AUDITIONS ──
+async function loadAuditions(){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {data:jobs}=await db.from('jobs').select('id,language,use_case').eq('client_id',user.id);
+  const container=document.getElementById('auditionList');if(!container)return;
+  if(!jobs||jobs.length===0){
+    container.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--ink3)"><div style="font-size:40px;margin-bottom:14px">🎙️</div><div style="font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px">No auditions yet</div><p style="font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto 20px;line-height:1.6">Once you post a job, matching artists will record a short audition on your actual script. You hear your real words before committing to anyone.</p><button class="btn btn-teal btn-sm" onclick="nav(\'post\',document.querySelector(\'[onclick*=post]\'))">Post a job — it\'s free →</button></div>';
+    return;
+  }
+  const jobIds=jobs.map(j=>j.id);
+  const {data:auditions}=await db.from('auditions').select('*, profiles(full_name), artists(primary_language)').in('job_id',jobIds).order('created_at',{ascending:false});
+  const alertEl=document.getElementById('auditionsAlert');
+  if(!auditions||auditions.length===0){
+    if(alertEl)alertEl.innerHTML='';
+    container.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--ink3)"><div style="font-size:40px;margin-bottom:14px">⏳</div><div style="font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px">Waiting for auditions</div><p style="font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto;line-height:1.6">Your job has been sent to matching artists. Auditions usually arrive within 24–48 hours — we will notify you as soon as they come in.</p></div>';
+    return;
+  }
+  if(alertEl)alertEl.innerHTML=`<div class="alert a-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg><span><strong>${auditions.length} audition${auditions.length>1?'s':''}</strong> received. Listen and hire — payment goes into secure escrow.</span></div>`;
+  // Update badge
+  updateBadge('badgeAuditions',auditions.length);
+  container.innerHTML=auditions.map(a=>{
+    const artistName=a.profiles?.full_name||'Artist';
+    const lang=a.artists?.primary_language||'—';
+    const submitted=new Date(a.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const initials=artistName.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    const price = a.price ? '£'+parseFloat(a.price).toFixed(0) : 'TBD';
+    return`<div class="audition-card">
+      <div class="ac-top">
+        <div class="ac-av">${initials}</div>
+        <div style="flex:1">
+          <div class="ac-name">${artistName}</div>
+          <div class="ac-lang">${lang.charAt(0).toUpperCase()+lang.slice(1)} · Submitted ${submitted}</div>
+          <div class="ac-tags"><span class="tag tag-t">✓ Verified</span></div>
+          ${a.artist_note?`<div style="margin-top:8px;font-size:12px;color:var(--ink2);background:var(--bg);padding:8px 10px;border-radius:var(--r2);border:1px solid var(--b)"><strong>Artist note:</strong> ${a.artist_note}</div>`:''}
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:16px;font-weight:700;color:var(--ink)">${price}</div><div style="font-size:11px;color:var(--ink3)">quoted price</div></div>
+      </div>
+      <div style="padding:10px 14px;border-top:1px solid var(--b);display:flex;justify-content:flex-end;gap:8px">
+        ${a.audio_url?`<audio id="aud_${a.id}" src="${a.audio_url}" style="display:none"></audio><button class="btn btn-ghost btn-sm" onclick="toggleAuditionAudio('${a.id}',this)">▶ Listen</button>`:'<button class="btn btn-ghost btn-sm" disabled style="opacity:.5">No audio yet</button>'}
+        <button class="btn btn-teal btn-sm" onclick="showToast('Hire flow coming with Stripe integration','success')">Hire this artist →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── SAVED ARTISTS ──
+async function loadSavedArtists(){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {data:savedList}=await db.from('saved_artists').select('*').eq('client_id',user.id);
+  const c=document.getElementById('savedArtistsList');if(!c)return;
+  if(!savedList||savedList.length===0){
+    c.innerHTML='<div style="text-align:center;padding:40px;color:var(--ink3);grid-column:1/-1"><div style="font-size:32px;margin-bottom:12px">❤️</div><div style="font-size:15px;font-weight:500;color:var(--ink2)">No saved artists yet</div><p style="font-size:13px;margin-top:6px">Browse voices and click the heart icon to save artists here.</p><a href="index.html#voices" class="btn btn-teal btn-sm" style="display:inline-flex;margin-top:16px">Browse voices →</a></div>';
+    return;
+  }
+  c.innerHTML=savedList.map(s=>`<div class="saved-card"><div style="display:flex;align-items:center;gap:12px"><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;flex-shrink:0">${(s.artist_name||'A')[0]}</div><div><div style="font-size:14px;font-weight:600">${s.artist_name||'Artist'}</div><div style="font-size:12px;color:var(--ink3)">${s.language||'—'}</div></div></div><div style="display:flex;gap:8px;margin-top:8px"><a href="index.html#voices" class="btn btn-ghost btn-sm" style="flex:1">Browse</a><button class="btn btn-ghost btn-sm" style="flex:1;color:var(--red)" onclick="unsaveArtist('${s.id}')">Remove</button></div></div>`).join('');
+}
+
+async function unsaveArtist(id){
+  await db.from('saved_artists').delete().eq('id',id);
+  loadSavedArtists();showToast('Removed from saved artists','success');
+}
+
+// ── MESSAGES ──
+async function loadMessages(){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {data:orders}=await db.from('orders').select('id,artist_name,value_pence,status').eq('client_id',user.id).order('created_at',{ascending:false});
+  const list=document.getElementById('msgList');if(!list)return;
+  if(!orders||orders.length===0){
+    list.innerHTML='<div style="text-align:center;padding:24px 12px;color:var(--ink3);font-size:13px">No conversations yet.<br/>Book an artist to start.</div>';
+    return;
+  }
+  // Count unread (simple: count all messages sent by artists)
+  updateBadge('badgeMessages',orders.length);
+  list.innerHTML=orders.map((o,i)=>`<div class="msg-li ${i===0?'active':''}" onclick="loadThread('${o.id}','${o.artist_name||'Artist'}',this)" style="cursor:pointer"><div class="msg-av2">${(o.artist_name||'A')[0]}</div><div style="flex:1;min-width:0"><div class="msg-li-name">${o.artist_name||'Artist'}</div><div class="msg-li-prev">${o.value_pence?'£'+(o.value_pence/100).toFixed(0)+' · ':''} ${o.status}</div></div></div>`).join('');
+  if(orders[0])loadThread(orders[0].id,orders[0].artist_name||'Artist',list.firstChild);
+}
+
+async function loadThread(orderId,artistName,el){
+  document.querySelectorAll('.msg-li').forEach(l=>l.classList.remove('active'));if(el)el.classList.add('active');
+  const thread=document.getElementById('msgThread');if(!thread)return;
+  const {data:msgs}=await db.from('messages').select('*').eq('order_id',orderId).order('created_at');
+  const {data:{user}}=await db.auth.getUser();
+  thread.innerHTML=`<div style="padding:0 0 14px;border-bottom:1px solid var(--b);margin-bottom:14px;font-size:13px;font-weight:600">${artistName}</div>`;
+  if(!msgs||msgs.length===0){thread.innerHTML+='<div style="text-align:center;padding:32px;color:var(--ink3);font-size:13px">No messages yet — send the first one!</div>'}
+  else{thread.innerHTML+=msgs.map(m=>{const isMe=m.sender_id===user?.id;return`<div style="display:flex;justify-content:${isMe?'flex-end':'flex-start'};margin-bottom:10px"><div style="max-width:70%;padding:10px 13px;border-radius:${isMe?'12px 12px 2px 12px':'12px 12px 12px 2px'};background:${isMe?'var(--teal)':'var(--bg)'};color:${isMe?'#fff':'var(--ink)'};font-size:13px;line-height:1.5;border:${isMe?'none':'1px solid var(--b)'}">${m.body}</div></div>`}).join('')}
+  thread.scrollTop=thread.scrollHeight;
+  thread.dataset.orderId=orderId;thread.dataset.artistName=artistName;
+  const inp=document.getElementById('msgInput');if(inp)inp.placeholder='Message '+artistName+'…';
+}
+
+async function sendMessage(){
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const thread=document.getElementById('msgThread'),inp=document.getElementById('msgInput');
+  if(!thread||!inp||!inp.value.trim())return;
+  const orderId=thread.dataset.orderId,artistName=thread.dataset.artistName;
+  if(!orderId){showToast('Select a conversation first','error');return}
+  const {error}=await db.from('messages').insert({order_id:orderId,sender_id:user.id,body:inp.value.trim()});
+  if(error){showToast('Could not send: '+error.message,'error');return}
+  inp.value='';loadThread(orderId,artistName,null);
+}
+
+// ── INIT ──
+window.addEventListener('load', async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return; }
+  await loadClientProfile();
+  loadClientDashboard();
+  loadSavedArtists();
+  loadMessages();
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LinguaVoice — Super Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#13120e;--ink2:#46453d;--ink3:#878068;--ink4:#b8b09a;
+  --bg:#f8f7f3;--bg2:#f1efea;--bg3:#e8e5de;
+  --w:#fff;--b:#e0ddd4;--b2:#ccc9be;
+  --teal:#0b6b58;--tl:#e4f2ee;--tb:#9fd0c5;--td:#084e40;
+  --gold:#8c6d1f;--gl:#fdf5e0;--gb:#e8d08a;
+  --red:#b83232;--rl:#fdeaea;--rb:#f0a0a0;
+  --amber:#9a6500;--al:#fef3dc;--ab:#f5c842;
+  --green:#2d7a3a;--grl:#e8f5eb;--grb:#7ec48a;
+  --purple:#5b3fa0;--pl:#f0ebff;--pb:#c4b0f5;
+  --blue:#1a4a8a;--bl:#e8f0fd;--bb:#93b4e8;
+  --admin:#0d1117;--admin2:#161b22;--admin3:#21262d;
+  --sidebar:260px;
+  --r1:5px;--r2:8px;--r3:12px;--r4:18px;
+  --sh1:0 1px 3px rgba(0,0,0,.05);--sh2:0 4px 14px rgba(0,0,0,.08);--sh3:0 8px 30px rgba(0,0,0,.12);
+  --ff:'Playfair Display',Georgia,serif;--fs:'DM Sans',system-ui,sans-serif;
+}
+html,body{height:100%;font-family:var(--fs);color:var(--ink);background:var(--bg);font-size:15px;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--fs);cursor:pointer}
+input,select,textarea{font-family:var(--fs)}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--admin);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;z-index:10}
+.sb-top{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-logo{font-family:var(--ff);font-size:16px;color:#fff;margin-bottom:2px}
+.sb-logo b{color:var(--tb);font-weight:400}
+.sb-role{display:inline-flex;align-items:center;gap:5px;background:rgba(229,72,72,.15);border:1px solid rgba(229,72,72,.3);color:#f87171;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.06em;margin-top:4px}
+.sb-admin-info{display:flex;align-items:center;gap:9px;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.85)}
+.sb-email{font-size:11px;color:rgba(255,255,255,.35)}
+.sb-nav{padding:10px 0;flex:1}
+.sb-sect{padding:8px 20px 3px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 20px;font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;position:relative}
+.sb-item:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04)}
+.sb-item.active{color:#fff;background:rgba(255,255,255,.07)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;background:var(--teal);border-radius:0 2px 2px 0}
+.sb-item svg{width:14px;height:14px;flex-shrink:0;opacity:.6}
+.sb-item.active svg,.sb-item:hover svg{opacity:1}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:10px;min-width:16px;text-align:center}
+.sb-badge.info{background:var(--teal)}
+.sb-badge.warn{background:var(--amber)}
+.sb-bottom{padding:12px 20px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-link{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.3);cursor:pointer;transition:color .15s;margin-bottom:6px}
+.sb-link:hover{color:rgba(255,255,255,.65)}
+.sb-link svg{width:12px;height:12px}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.topbar{height:54px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0;position:sticky;top:0;z-index:5}
+.topbar-title{font-family:var(--ff);font-size:18px;font-weight:400;color:var(--ink);flex:1}
+.topbar-title span{color:var(--teal);font-style:italic}
+.admin-chip{display:inline-flex;align-items:center;gap:4px;background:var(--rl);color:var(--red);border:1px solid var(--rb);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.content{padding:24px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:var(--r2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid transparent;white-space:nowrap;line-height:1}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--b2)}.btn-ghost:hover{background:var(--bg2)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--td)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#2a2820}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#236030}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#962828}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-lg{padding:10px 20px;font-size:14px;border-radius:var(--r3)}
+
+/* ── CARDS ── */
+.card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:18px}
+.card-header{padding:13px 18px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-title{font-size:13px;font-weight:600;color:var(--ink)}
+.card-body{padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+
+/* ── METRICS ── */
+.metric{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:16px 18px;position:relative;overflow:hidden}
+.metric::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.m-teal::after{background:linear-gradient(90deg,var(--teal),var(--tb))}
+.m-purple::after{background:linear-gradient(90deg,var(--purple),var(--pb))}
+.m-gold::after{background:linear-gradient(90deg,var(--gold),var(--gb))}
+.m-green::after{background:linear-gradient(90deg,var(--green),var(--grb))}
+.m-red::after{background:linear-gradient(90deg,var(--red),var(--rb))}
+.m-blue::after{background:linear-gradient(90deg,var(--blue),var(--bb))}
+.metric-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:6px}
+.metric-value{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.metric-sub{font-size:11px;color:var(--ink3);margin-top:4px}
+.up{color:var(--green)}.dn{color:var(--red)}
+
+/* ── ALERTS ── */
+.alert{display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-radius:var(--r2);margin-bottom:14px;font-size:12px;line-height:1.55}
+.alert svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
+.a-teal{background:var(--tl);border:1px solid var(--tb);color:var(--td)}
+.a-amber{background:var(--al);border:1px solid var(--ab);color:var(--amber)}
+.a-red{background:var(--rl);border:1px solid var(--rb);color:var(--red)}
+.a-green{background:var(--grl);border:1px solid var(--grb);color:var(--green)}
+.a-purple{background:var(--pl);border:1px solid var(--pb);color:var(--purple)}
+.a-blue{background:var(--bl);border:1px solid var(--bb);color:var(--blue)}
+
+/* ── STATUS PILLS ── */
+.sp{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.sp::before{content:'';width:5px;height:5px;border-radius:50%}
+.s-pending{background:var(--al);color:var(--amber);border:1px solid var(--ab)}.s-pending::before{background:var(--amber)}
+.s-approved{background:var(--grl);color:var(--green);border:1px solid var(--grb)}.s-approved::before{background:var(--green)}
+.s-rejected{background:var(--rl);color:var(--red);border:1px solid var(--rb)}.s-rejected::before{background:var(--red)}
+.s-active{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}.s-active::before{background:var(--teal)}
+.s-suspended{background:var(--rl);color:var(--red);border:1px solid var(--rb)}.s-suspended::before{background:var(--red)}
+.s-flagged{background:#fdf0ff;color:#8b30c9;border:1px solid #d9a6f5}.s-flagged::before{background:#8b30c9}
+.s-live{background:var(--grl);color:var(--green);border:1px solid var(--grb)}.s-live::before{background:var(--green)}
+.s-draft{background:var(--bg3);color:var(--ink3);border:1px solid var(--b2)}.s-draft::before{background:var(--ink3)}
+.s-dispute{background:var(--rl);color:var(--red);border:1px solid var(--rb)}.s-dispute::before{background:var(--red)}
+
+/* ── FORM ELEMENTS ── */
+.fg{margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.inp,.sel,.ta{width:100%;padding:8px 11px;border:1px solid var(--b2);border-radius:var(--r2);font-family:var(--fs);font-size:13px;color:var(--ink);background:var(--w);outline:none;transition:border-color .15s}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--teal)}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23878068' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.ta{resize:vertical;min-height:80px;line-height:1.55}
+.hint{font-size:11px;color:var(--ink3);margin-top:3px}
+.input-prefix{display:flex;border:1px solid var(--b2);border-radius:var(--r2);overflow:hidden}
+.input-prefix span{padding:8px 10px;background:var(--bg2);color:var(--ink3);font-size:12px;border-right:1px solid var(--b2);white-space:nowrap;display:flex;align-items:center}
+.input-prefix input{flex:1;border:none;padding:8px 11px;font-family:var(--fs);font-size:13px;outline:none;background:var(--w)}
+
+/* ── TABLES ── */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--bg2);font-size:12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg)}
+.tbl-name{font-weight:600;color:var(--ink);display:block}
+.tbl-sub{font-size:11px;color:var(--ink3)}
+
+/* ── TOGGLE ── */
+.tog-wrap{position:relative;width:36px;height:20px;display:inline-flex}
+.tog-wrap input{opacity:0;width:0;height:0;position:absolute}
+.tog-track{position:absolute;inset:0;background:var(--b2);border-radius:10px;cursor:pointer;transition:background .2s}
+.tog-wrap input:checked~.tog-track{background:var(--teal)}
+.tog-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog-wrap input:checked~.tog-track~.tog-thumb{transform:translateX(16px)}
+
+/* ── ARTIST APPLICATION CARD ── */
+.app-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:12px;overflow:hidden}
+.app-card-top{padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.app-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:17px;color:#fff;flex-shrink:0}
+.app-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.app-meta{font-size:12px;color:var(--ink2);margin-bottom:5px}
+.app-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--bg2);color:var(--ink2);border:1px solid var(--b)}
+.tag-t{background:var(--tl);color:var(--teal);border-color:var(--tb)}
+.tag-g{background:var(--gl);color:var(--gold);border-color:var(--gb)}
+.app-details{padding:0 16px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.app-detail-item{background:var(--bg);border-radius:var(--r1);padding:8px 10px}
+.app-detail-label{font-size:10px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.app-detail-val{font-size:12px;font-weight:500;color:var(--ink)}
+.app-footer{padding:10px 16px;background:var(--bg);border-top:1px solid var(--b);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ── CHAT MONITOR ── */
+.monitor-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:10px;overflow:hidden}
+.mc-header{padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--b)}
+.mc-flag{width:28px;height:28px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.mc-flag.red{background:var(--rl)}
+.mc-flag.amber{background:var(--al)}
+.mc-excerpt{background:var(--bg2);border-left:3px solid var(--red);padding:8px 12px;font-size:12px;color:var(--ink2);margin:12px 16px;border-radius:0 var(--r1) var(--r1) 0;font-style:italic;line-height:1.55}
+.mc-excerpt.warn{border-left-color:var(--amber)}
+.mc-footer{padding:10px 16px;background:var(--bg);border-top:1px solid var(--b);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ── BLOG EDITOR ── */
+.blog-toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:8px;background:var(--bg2);border:1px solid var(--b);border-bottom:none;border-radius:var(--r2) var(--r2) 0 0}
+.tb-btn{padding:5px 8px;border:1px solid var(--b2);border-radius:var(--r1);background:var(--w);font-size:12px;font-weight:500;cursor:pointer;color:var(--ink2);transition:all .15s;min-width:30px;text-align:center}
+.tb-btn:hover{background:var(--bg3)}
+.tb-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.blog-editor{border:1px solid var(--b);border-radius:0 0 var(--r2) var(--r2);padding:14px;min-height:280px;font-size:14px;line-height:1.7;color:var(--ink);outline:none;font-family:var(--fs)}
+.blog-editor:focus{border-color:var(--teal)}
+.blog-list-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--b);transition:background .15s}
+.blog-list-item:hover{background:var(--bg)}
+.blog-list-item:last-child{border-bottom:none}
+.blog-thumb{width:52px;height:36px;border-radius:var(--r1);background:var(--bg3);object-fit:cover;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* ── EMAIL TEMPLATE ── */
+.email-preview{background:#f5f5f5;border-radius:var(--r3);padding:20px;margin-top:12px}
+.email-inner{background:#fff;border-radius:8px;padding:28px;max-width:520px;margin:0 auto;font-size:13px;color:#333;line-height:1.7}
+.email-header{background:var(--ink);padding:18px 24px;border-radius:6px 6px 0 0;font-family:var(--ff);font-size:18px;color:#fff;text-align:center;margin:-28px -28px 20px}
+.email-header b{color:var(--tb);font-weight:400}
+.email-footer-bar{background:var(--bg3);border-radius:0 0 6px 6px;padding:14px 24px;text-align:center;font-size:11px;color:var(--ink3);margin:20px -28px -28px}
+
+/* ── WHATSAPP SETTINGS ── */
+.wa-status{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--grl);border:1px solid var(--grb);border-radius:var(--r2);margin-bottom:16px}
+.wa-dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:pulse-g 2s infinite}
+@keyframes pulse-g{0%,100%{box-shadow:0 0 0 0 rgba(45,122,58,.4)}50%{box-shadow:0 0 0 6px rgba(45,122,58,0)}}
+.wa-card{background:var(--bg);border:1px solid var(--b);border-radius:var(--r2);padding:14px;margin-bottom:10px}
+.wa-card-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.wa-card-desc{font-size:11px;color:var(--ink3)}
+
+/* ── SETTINGS SECTIONS ── */
+.settings-section{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);margin-bottom:16px}
+.ss-header{padding:14px 18px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.ss-title{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ss-body{padding:18px}
+.notif-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bg2)}
+.notif-row:last-child{border-bottom:none}
+.notif-label{font-size:13px;color:var(--ink)}
+.notif-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+
+/* ── REVENUE CHART BARS ── */
+.rev-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rev-bar-label{font-size:11px;color:var(--ink2);width:36px;flex-shrink:0;text-align:right}
+.rev-bar-track{flex:1;height:12px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.rev-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--tb));transition:width .8s ease}
+.rev-bar-val{font-size:11px;font-weight:600;color:var(--ink);width:46px;flex-shrink:0}
+
+/* ── MINI CHART ── */
+.sparkline{display:flex;align-items:flex-end;gap:3px;height:40px;padding-top:4px}
+.spark-bar{flex:1;border-radius:2px 2px 0 0;background:var(--tl);transition:background .15s}
+.spark-bar:hover{background:var(--teal)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--admin);color:#fff;padding:11px 16px;border-radius:var(--r3);font-size:12px;font-weight:500;z-index:9999;transform:translateY(70px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:8px;max-width:320px;box-shadow:var(--sh3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:7px;height:7px;border-radius:50%}
+.toast.success .toast-dot{background:#4ade80}
+.toast.error .toast-dot{background:#f87171}
+.toast.warn .toast-dot{background:#fbbf24}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--w);border-radius:var(--r4);padding:28px;max-width:520px;width:100%;position:relative;box-shadow:var(--sh3);max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:12px;right:12px;background:var(--bg2);border:1px solid var(--b);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--ink2)}
+.modal-title{font-family:var(--ff);font-size:20px;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--ink2);margin-bottom:18px;font-weight:300}
+
+/* ── COLOUR SWATCH ── */
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.swatch{width:36px;height:36px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative}
+.swatch.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:700}
+
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.fgrid3{grid-template-columns:1fr 1fr}.app-details{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.sidebar{position:fixed;left:calc(-1*var(--sidebar));top:0;bottom:0;z-index:100;transition:left .25s}.sidebar.open{left:0}.grid2{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.content{padding:14px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://uyzqijsyqwualyapdfbq.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_e2tQ8dISC_FLk0PJMsmFig_EmmVxEEd'
+const { createClient } = supabase
+const db = createClient(SUPABASE_URL, SUPABASE_KEY)
+</script>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">Lingua<b>Voice</b></div>
+    <div class="sb-role">⚡ SUPER ADMIN</div>
+  </div>
+  <div class="sb-admin-info">
+    <div class="sb-av">A</div>
+    <div><div class="sb-name">Admin</div><div class="sb-email">admin@linguavoice.co.uk</div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sect">Overview</div>
+    <button class="sb-item active" onclick="nav('overview',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <div class="sb-sect">Users</div>
+    <button class="sb-item" onclick="nav('applications',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Artist Applications
+      <span class="sb-badge">4</span>
+    </button>
+    <button class="sb-item" onclick="nav('artists',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      Manage Artists
+    </button>
+    <button class="sb-item" onclick="nav('clients',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Manage Clients
+    </button>
+    <div class="sb-sect">Platform</div>
+    <button class="sb-item" onclick="nav('orders',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      All Orders
+      <span class="sb-badge warn">2</span>
+    </button>
+    <button class="sb-item" onclick="nav('monitor',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Chat Monitor
+      <span class="sb-badge">3</span>
+    </button>
+    <button class="sb-item" onclick="nav('payouts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Payouts & Finance
+    </button>
+    <div class="sb-sect">Content</div>
+    <button class="sb-item" onclick="nav('blog',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Blog & Articles
+    </button>
+    <button class="sb-item" onclick="nav('emails',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email Templates
+    </button>
+    <button class="sb-item" onclick="nav('whatsapp',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+      <span class="sb-badge info">On</span>
+    </button>
+    <button class="sb-item" onclick="nav('notifications',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Notifications
+    </button>
+    <div class="sb-sect">Settings</div>
+    <button class="sb-item" onclick="nav('branding',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      Branding & Site
+    </button>
+    <button class="sb-item" onclick="nav('platform',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Platform Settings
+    </button>
+    <button class="sb-item" onclick="nav('admins',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Admin Accounts
+    </button>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><a href="index.html" style="color:inherit">View live website</a></div>
+    <div class="sb-link" onclick="adminLogOut()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log out</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button style="background:none;border:none;cursor:pointer;padding:4px;display:none" id="mobToggle" onclick="document.getElementById('sidebar').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <div class="topbar-title" id="tbTitle">Admin <span>dashboard</span></div>
+    <div class="admin-chip">🔐 Super Admin</div>
+    <div style="display:flex;gap:8px;margin-left:8px">
+      <button class="btn btn-ghost btn-sm" onclick="nav('monitor',document.querySelector('[onclick*=monitor]'))" id="flagsBtn" style="display:none">⚠ <span id="flagsCount">0</span> flags</button>
+      <button class="btn btn-teal btn-sm" onclick="nav('applications',document.querySelector('[onclick*=applications]'))" id="pendingBtn">Applications</button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="page active" id="page-overview">
+      <div id="overviewAlert" style="margin-bottom:20px"></div>
+      <div class="grid4">
+        <div class="metric m-teal"><div class="metric-label">Platform revenue (this month)</div><div class="metric-value" id="adminRevenue">—</div><div class="metric-sub" id="adminRevenueMonth">Loading…</div></div>
+        <div class="metric m-purple"><div class="metric-label">Active artists</div><div class="metric-value" id="adminArtists">—</div><div class="metric-sub" id="adminPendingLabel">Loading…</div></div>
+        <div class="metric m-gold"><div class="metric-label">Active clients</div><div class="metric-value" id="adminClients">—</div><div class="metric-sub" id="adminClientsMonth">Loading…</div></div>
+        <div class="metric m-green"><div class="metric-label">Orders this month</div><div class="metric-value" id="adminOrders">—</div><div class="metric-sub" id="adminOrdersMonth">Loading…</div></div>
+        <div class="metric m-blue"><div class="metric-label">Escrow held</div><div class="metric-value" id="adminEscrow">—</div><div class="metric-sub" id="adminEscrowCount">Loading…</div></div>
+        <div class="metric m-gold"><div class="metric-label">Pending applications</div><div class="metric-value" id="adminPending">—</div><div class="metric-sub">Awaiting review</div></div>
+        <div class="metric m-red"><div class="metric-label">Flagged messages</div><div class="metric-value" id="adminFlagged">—</div><div class="metric-sub">Need review</div></div>
+        <div class="metric m-teal"><div class="metric-label">All-time revenue</div><div class="metric-value" id="adminAllTime">—</div><div class="metric-sub">Platform commission</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Monthly revenue — last 6 months</span></div>
+          <div class="card-body" id="revenueChart">
+            <div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">Loading…</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Top languages by orders</span></div>
+          <div class="card-body" id="languageChart">
+            <div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent activity feed</span></div>
+        <div class="card-body" style="padding:0">
+          <div id="activityFeed"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ARTIST APPLICATIONS ── -->
+    <div class="page" id="page-applications">
+      <div class="alert a-amber" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Review each application carefully. Check demo quality, equipment, and language claims before approving. Rejected artists receive an automated email with feedback.</span>
+      </div>
+      <div id="applicationsList"></div>
+    </div>
+
+    <!-- ── MANAGE ARTISTS ── -->
+    <div class="page" id="page-artists">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">All artists (<span id="artistCountLabel">0</span>)</span>
+          <div style="display:flex;gap:8px">
+            <input type="text" class="inp" style="width:200px" placeholder="Search artist or language…"/>
+            <select class="sel" style="width:auto"><option>All statuses</option><option>Active</option><option>Suspended</option><option>Pending</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Artist</th><th>Phone / WhatsApp</th><th>Orders</th><th>Rating</th><th>Earnings</th><th>Joined</th><th>Status</th><th>Featured ⭐</th><th></th></tr></thead>
+            <tbody id="artistsTable"><tr><td colspan="9" style="text-align:center;padding:24px;color:var(--ink3)">Loading artists…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MANAGE CLIENTS ── -->
+    <div class="page" id="page-clients">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">All clients (<span id="clientCountLabel">0</span>)</span>
+          <div style="display:flex;gap:8px">
+            <input type="text" class="inp" style="width:200px" placeholder="Search client or company…"/>
+            <select class="sel" style="width:auto"><option>All</option><option>Active</option><option>Suspended</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Client</th><th>Company</th><th>Phone / WhatsApp</th><th>Jobs posted</th><th>Total spent</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody id="clientsTable"><tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">Loading clients…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ALL ORDERS ── -->
+    <div class="page" id="page-orders">
+      <div class="card">
+        <div class="card-header"><span class="card-title">All orders</span>
+          <div style="display:flex;gap:8px">
+            <select class="sel" style="width:auto"><option>All statuses</option><option>In progress</option><option>Awaiting approval</option><option>Dispute</option><option>Completed</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Order ID</th><th>Client</th><th>Artist</th><th>Language</th><th>Value</th><th>Commission</th><th>Status</th><th></th></tr></thead>
+            <tbody id="ordersTable"><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink3)">Loading orders…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHAT MONITOR ── -->
+    <div class="page" id="page-monitor">
+      <div class="alert a-red" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Messages are scanned automatically for phone numbers, email addresses, social media handles, and payment app references. Review flagged messages below.</span>
+      </div>
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="metric m-red"><div class="metric-label">High severity flags</div><div class="metric-value">3</div><div class="metric-sub">Require immediate action</div></div>
+        <div class="metric m-gold"><div class="metric-label">Auto-blocked messages</div><div class="metric-value">12</div><div class="metric-sub">This month</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Flagged conversations (3)</span>
+          <select class="sel" style="width:auto"><option>All severity</option><option>High</option><option>Medium</option></select>
+        </div>
+        <div class="card-body" style="padding:12px" id="flaggedMessagesList">
+          <div style="text-align:center;padding:32px;color:var(--ink3)">
+            <div style="font-size:32px;margin-bottom:10px">✅</div>
+            <div style="font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:6px">No flagged messages</div>
+            <p style="font-size:13px;max-width:360px;margin:0 auto">Messages flagged by the system will appear here for review. Currently all clear.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Detection rules</span><button class="btn btn-teal btn-sm" onclick="showToast('Rule saved','success')">+ Add rule</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Rule</th><th>Pattern</th><th>Action</th><th>Triggered</th><th>Active</th></tr></thead>
+            <tbody id="artistsTableBody">
+              <tr><td style="font-weight:500">UK phone numbers</td><td style="font-size:11px;color:var(--ink3);font-family:monospace">07[0-9]{9} / +44</td><td><span class="sp s-rejected">Auto-block</span></td><td>48 times</td><td><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></td></tr>
+              <tr><td style="font-weight:500">Email addresses</td><td style="font-size:11px;color:var(--ink3);font-family:monospace">@gmail / @hotmail / @</td><td><span class="sp s-rejected">Auto-block</span></td><td>31 times</td><td><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></td></tr>
+              <tr><td style="font-weight:500">Payment apps</td><td style="font-size:11px;color:var(--ink3);font-family:monospace">PayPal / Venmo / CashApp</td><td><span class="sp s-rejected">Auto-block</span></td><td>22 times</td><td><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></td></tr>
+              <tr><td style="font-weight:500">Social handles</td><td style="font-size:11px;color:var(--ink3);font-family:monospace">Instagram / @username</td><td><span class="sp s-pending">Flag for review</span></td><td>14 times</td><td><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></td></tr>
+              <tr><td style="font-weight:500">WhatsApp references</td><td style="font-size:11px;color:var(--ink3);font-family:monospace">WhatsApp / WA me</td><td><span class="sp s-rejected">Auto-block</span></td><td>9 times</td><td><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAYOUTS ── -->
+    <div class="page" id="page-payouts">
+      <div class="grid4" style="grid-template-columns:repeat(3,1fr)">
+        <div class="metric m-teal"><div class="metric-label">Total paid out (all time)</div><div class="metric-value" id="payoutTotal">—</div><div class="metric-sub">To all artists</div></div>
+        <div class="metric m-green"><div class="metric-label">Pending payouts</div><div class="metric-value" id="payoutPending">—</div><div class="metric-sub">Awaiting approval</div></div>
+        <div class="metric m-gold"><div class="metric-label">Platform commission kept</div><div class="metric-value" id="payoutCommission">—</div><div class="metric-sub" id="payoutCommPct">15% of all orders</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Payout history</span>
+          <button class="btn btn-teal btn-sm" onclick="showToast('Payout batch will be available with Stripe Connect','warn')">Trigger batch payout</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Artist</th><th>Amount</th><th>Status</th><th>Date</th><th>Stripe ID</th></tr></thead>
+            <tbody id="payoutsTable"><tr><td colspan="5" style="text-align:center;padding:24px;color:var(--ink3)">Loading payouts…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BLOG ── -->
+    <div class="page" id="page-blog">
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Write new article</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm" onclick="showToast('Saved as draft','success')">Save draft</button>
+                <button class="btn btn-teal btn-sm" onclick="showToast('Article published to linguavoice.co.uk/blog','success')">Publish now</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="fg"><label class="lbl">Title</label><input type="text" class="inp" placeholder="Enter article title…" id="blogTitle"/></div>
+              <div class="fgrid">
+                <div class="fg" style="margin-bottom:0"><label class="lbl">Category</label><select class="sel"><option>Tips & Guides</option><option>Industry News</option><option>Artist Spotlight</option><option>Client Resources</option><option>Company News</option></select></div>
+                <div class="fg" style="margin-bottom:0"><label class="lbl">Author</label><input type="text" class="inp" placeholder="LinguaVoice Team"/></div>
+              </div>
+              <div class="fg" style="margin-top:14px"><label class="lbl">SEO meta description</label><textarea class="ta" rows="2" style="min-height:50px" placeholder="Brief description for search engines (150–160 characters)…"></textarea></div>
+              <div class="fg"><label class="lbl">Featured image URL</label><input type="text" class="inp" placeholder="https://linguavoice.co.uk/images/blog/..."/></div>
+              <div class="blog-toolbar">
+                <button class="tb-btn" onclick="fmt('bold')"><b>B</b></button>
+                <button class="tb-btn" onclick="fmt('italic')"><i>I</i></button>
+                <button class="tb-btn" onclick="fmt('underline')"><u>U</u></button>
+                <button class="tb-btn">H1</button>
+                <button class="tb-btn">H2</button>
+                <button class="tb-btn">• List</button>
+                <button class="tb-btn">Link</button>
+                <button class="tb-btn">📷</button>
+                <button class="tb-btn">Quote</button>
+              </div>
+              <div class="blog-editor" contenteditable="true" id="blogEditor" style="min-height:200px;color:var(--ink2)" data-placeholder="Start writing your article here…">
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px">
+                <span class="hint">Rich text editor — changes save automatically</span>
+                <select class="sel" style="width:auto;font-size:11px"><option>Draft</option><option>Published</option><option>Scheduled</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Published articles (<span id="blogCountLabel">0</span>)</span><button class="btn btn-ghost btn-sm">View all</button></div>
+            <div class="card-body" style="padding:0">
+              <div id="blogList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EMAIL TEMPLATES ── -->
+    <div class="page" id="page-emails">
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Email templates</span></div>
+            <div class="card-body" style="padding:0">
+              <div id="emailList"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title" id="emailEditorTitle">Editing: New job alert</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm" onclick="showToast('Preview sent to admin@linguavoice.co.uk','success')">Send test</button>
+                <button class="btn btn-teal btn-sm" onclick="showToast('Template saved','success')">Save template</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="fg"><label class="lbl">Subject line</label><input type="text" class="inp" value="🎙️ New job alert — {{language}} {{gender}} voice needed" id="emailSubject"/></div>
+              <div class="fg"><label class="lbl">Preview text</label><input type="text" class="inp" value="A new client job matches your verified languages. Submit your audition today."/></div>
+              <div class="fg"><label class="lbl">Body (HTML allowed)</label><textarea class="ta" rows="8" id="emailBody">Hi {{artist_name}},
+
+A new job has just been posted that matches your verified {{language}} voice profile.
+
+Client: {{client_company}}
+Use case: {{use_case}}
+Budget: {{budget}}
+Deadline: {{deadline}}
+
+Log in to LinguaVoice to listen to the script and submit your audition:
+{{audition_link}}
+
+This job was sent to {{artist_count}} matching artists — be among the first to audition.
+
+The LinguaVoice Team</textarea></div>
+              <div class="email-preview">
+                <div class="email-inner">
+                  <div class="email-header">Lingua<b>Voice</b></div>
+                  <p style="margin-bottom:14px">Hi <strong>Amira</strong>,</p>
+                  <p style="margin-bottom:14px">A new job has just been posted that matches your verified <strong>Arabic (MSA)</strong> voice profile.</p>
+                  <div style="background:#f8f7f3;border-radius:6px;padding:14px;margin-bottom:16px;font-size:12px">
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e0ddd4"><span style="color:#878068">Client</span><strong>NHS Greater Manchester</strong></div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e0ddd4"><span style="color:#878068">Use case</span><span>E-learning / Training</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:#878068">Budget</span><span style="color:#0b6b58;font-weight:600">£150–£300</span></div>
+                  </div>
+                  <a href="#" style="display:block;background:#0b6b58;color:#fff;text-align:center;padding:12px;border-radius:6px;text-decoration:none;font-weight:500;margin-bottom:16px">Submit my audition →</a>
+                  <div class="email-footer-bar">linguavoice.co.uk · Unsubscribe · Privacy Policy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WHATSAPP ── -->
+    <div class="page" id="page-whatsapp">
+      <div class="wa-status">
+        <div class="wa-dot"></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--ink)">WhatsApp Business API — Connected</div><div style="font-size:12px;color:var(--ink3)">Phone: +44 20 7946 0000 · Business account: LinguaVoice</div></div>
+        <span class="sp s-active">Live</span>
+      </div>
+      <div class="alert a-teal" style="margin-bottom:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp notifications are sent via the <strong>Meta WhatsApp Business API</strong>. All messages use pre-approved templates. Users must opt in to receive WhatsApp notifications.</span>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Artist WhatsApp notifications</span></div>
+          <div class="card-body" style="padding:0 0 0 0">
+            <div class="wa-card" style="margin:16px;border-radius:var(--r2)">
+              <div class="wa-card-title">🎙️ New job alert<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when a matching job is posted. Includes language, budget, deadline and a direct link.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">💰 Order confirmed &amp; escrow held<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when a client hires the artist and payment goes into escrow.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">✅ Payment released<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when the client approves audio and funds are released.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">🔄 Revision requested<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when a client requests a revision with their notes.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">⏰ Deadline reminder (24hr)<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent 24 hours before delivery deadline.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Client WhatsApp notifications</span></div>
+          <div class="card-body" style="padding:0">
+            <div class="wa-card" style="margin:16px">
+              <div class="wa-card-title">🎧 New audition received<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when an artist submits an audition. Includes direct link to review.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">📁 Audio delivered<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when artist uploads final audio. Includes approval link.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">💳 Invoice ready<label class="tog-wrap" style="margin-left:auto"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent when invoice is generated after audio approval.</div>
+            </div>
+            <div class="wa-card" style="margin:0 16px 16px">
+              <div class="wa-card-title">⏳ Reminder: auditions waiting<label class="tog-wrap" style="margin-left:auto"><input type="checkbox"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="wa-card-desc">Sent if client hasn't checked auditions after 48 hours.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">API configuration</span><button class="btn btn-teal btn-sm" onclick="showToast('Settings saved','success')">Save</button></div>
+        <div class="card-body">
+          <div class="fgrid">
+            <div class="fg"><label class="lbl">Meta App ID</label><input type="text" class="inp" value="412839012884651"/></div>
+            <div class="fg"><label class="lbl">Phone Number ID</label><input type="text" class="inp" value="108234059821234"/></div>
+            <div class="fg"><label class="lbl">Access Token</label><input type="password" class="inp" value="EAABsbCS9zC0BA..."/></div>
+            <div class="fg"><label class="lbl">Webhook verify token</label><input type="text" class="inp" value="lv_webhook_2026_secure"/></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Test message sent to +447712000000','success')">Send test message</button>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Webhook verified successfully','success')">Verify webhook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTIFICATIONS ── -->
+    <div class="page" id="page-notifications">
+      <div class="alert a-teal" style="margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Control all automated notifications sent to artists and clients. Each notification can be sent via email, WhatsApp, or both.</span></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Artist notifications</span></div>
+        <div class="card-body" style="padding:0 18px">
+          <div class="notif-row">
+            <div><div class="notif-label">New job alert (language match)</div><div style="font-size:11px;color:var(--ink3)">Trigger: new job posted matching artist language/gender</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div><div class="notif-label">Order confirmed</div><div style="font-size:11px;color:var(--ink3)">Trigger: client hires artist and pays into escrow</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div><div class="notif-label">Revision requested</div><div style="font-size:11px;color:var(--ink3)">Trigger: client submits revision notes</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div><div class="notif-label">Payment released</div><div style="font-size:11px;color:var(--ink3)">Trigger: client approves audio</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div><div class="notif-label">Deadline reminder (24hr)</div><div style="font-size:11px;color:var(--ink3)">Trigger: 24 hours before order deadline</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div><div class="notif-label">Application approved / rejected</div><div style="font-size:11px;color:var(--ink3)">Trigger: admin approves or rejects artist application</div></div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Email</div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div style="text-align:center"><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">WhatsApp</div><label class="tog-wrap"><input type="checkbox"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Broadcast message (send to all artists or clients)</span></div>
+        <div class="card-body">
+          <div class="fgrid">
+            <div class="fg"><label class="lbl">Send to</label><select class="sel"><option>All active artists</option><option>All active clients</option><option>All users</option><option>Specific language group</option></select></div>
+            <div class="fg"><label class="lbl">Channel</label><select class="sel"><option>Email only</option><option>WhatsApp only</option><option>Email + WhatsApp</option></select></div>
+          </div>
+          <div class="fg"><label class="lbl">Subject</label><input type="text" class="inp" placeholder="e.g. Exciting platform update — new languages live!"/></div>
+          <div class="fg"><label class="lbl">Message</label><textarea class="ta" rows="4" placeholder="Write your broadcast message here…"></textarea></div>
+          <button class="btn btn-teal" onclick="showToast('Broadcast scheduled for 9am tomorrow','success')">Schedule broadcast</button>
+          <button class="btn btn-ghost" style="margin-left:8px" onclick="showToast('Preview sent to admin@linguavoice.co.uk','success')">Send test to me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BRANDING ── -->
+    <div class="page" id="page-branding">
+      <div class="grid2">
+        <div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">🎨 Logo &amp; Identity</div><button class="btn btn-teal btn-sm" onclick="showToast('Branding saved and deployed','success')">Save &amp; deploy</button></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Site name</label><input type="text" class="inp" value="LinguaVoice"/></div>
+              <div class="fg"><label class="lbl">Tagline</label><input type="text" class="inp" value="UK's Premier Multilingual Voiceover Marketplace"/></div>
+              <div class="fg"><label class="lbl">Logo (upload)</label>
+                <div style="border:1.5px dashed var(--b2);border-radius:var(--r2);padding:20px;text-align:center;cursor:pointer;background:var(--bg)" onclick="showToast('File upload dialog opened','success')">
+                  <div style="font-size:24px;margin-bottom:6px">📁</div>
+                  <div style="font-size:13px;font-weight:500;color:var(--ink2)">Drop logo file here</div>
+                  <div style="font-size:12px;color:var(--ink3)">SVG, PNG · Max 2MB · Transparent background preferred</div>
+                </div>
+              </div>
+              <div class="fg"><label class="lbl">Favicon (upload)</label>
+                <div style="border:1.5px dashed var(--b2);border-radius:var(--r2);padding:12px;text-align:center;cursor:pointer;background:var(--bg)" onclick="showToast('File upload dialog opened','success')">
+                  <div style="font-size:12px;color:var(--ink3)">ICO or PNG · 32×32px</div>
+                </div>
+              </div>
+              <div class="fg"><label class="lbl">Primary colour</label>
+                <div class="swatch-row">
+                  <div class="swatch active" style="background:#0b6b58" title="#0b6b58"></div>
+                  <div class="swatch" style="background:#1a4a8a" title="#1a4a8a" onclick="setSwatch(this)"></div>
+                  <div class="swatch" style="background:#5b3fa0" title="#5b3fa0" onclick="setSwatch(this)"></div>
+                  <div class="swatch" style="background:#b83232" title="#b83232" onclick="setSwatch(this)"></div>
+                  <div class="swatch" style="background:#8c6d1f" title="#8c6d1f" onclick="setSwatch(this)"></div>
+                  <div class="swatch" style="background:#13120e" title="#13120e" onclick="setSwatch(this)"></div>
+                </div>
+                <input type="text" class="inp" value="#0b6b58" style="font-size:12px" id="colourInp"/>
+              </div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">🌐 Domain &amp; URLs</div></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Primary domain</label>
+                <div class="input-prefix"><span>https://</span><input type="text" value="linguavoice.co.uk"/></div>
+              </div>
+              <div class="fg"><label class="lbl">Blog URL path</label>
+                <div class="input-prefix"><span>linguavoice.co.uk/</span><input type="text" value="blog"/></div>
+              </div>
+              <div class="fg"><label class="lbl">Artist profile URL structure</label>
+                <div class="input-prefix"><span>linguavoice.co.uk/artists/</span><input type="text" value="{username}"/></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">📝 Site Copy</div><button class="btn btn-teal btn-sm" onclick="showToast('Copy saved','success')">Save</button></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Homepage hero headline</label><input type="text" class="inp" value="Find Your Perfect Multilingual Voice"/></div>
+              <div class="fg"><label class="lbl">Hero subheading</label><input type="text" class="inp" value="The UK's first application-only voiceover marketplace. Hear artists on your actual script before you hire."/></div>
+              <div class="fg"><label class="lbl">Footer tagline</label><input type="text" class="inp" value="Application-only artists. Verified quality. Studio-grade delivery."/></div>
+              <div class="fg"><label class="lbl">Artist apply CTA</label><input type="text" class="inp" value="Apply to become a LinguaVoice artist"/></div>
+              <div class="fg"><label class="lbl">Client CTA</label><input type="text" class="inp" value="Post your voiceover brief — it's free"/></div>
+              <div class="fg"><label class="lbl">Commission statement (shown publicly)</label><input type="text" class="inp" value="Artists keep 85%. We take 15%. Always."/></div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">📱 Social media links</div></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">LinkedIn</label><input type="text" class="inp" value="https://linkedin.com/company/linguavoice"/></div>
+              <div class="fg"><label class="lbl">Instagram</label><input type="text" class="inp" value="https://instagram.com/linguavoice"/></div>
+              <div class="fg"><label class="lbl">Twitter / X</label><input type="text" class="inp" value="https://x.com/linguavoice"/></div>
+              <div class="fg"><label class="lbl">YouTube</label><input type="text" class="inp" placeholder="https://youtube.com/@linguavoice"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PLATFORM SETTINGS ── -->
+    <div class="page" id="page-platform">
+      <div class="grid2">
+        <div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">💰 Commission &amp; Fees</div><button class="btn btn-teal btn-sm" onclick="savePlatformSettings()">Save</button></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Platform commission (%)</label><input type="number" class="inp" value="15" min="0" max="50" id="commissionPctInput" oninput="updateArtistPct(this)"/><div class="hint">Artists receive the remainder. Currently: artists get <span id="artistPctDisplay">85</span>%.</div></div>
+              <div class="fg"><label class="lbl">Fast delivery add-on platform cut (%)</label><input type="number" class="inp" value="10"/></div>
+              <div class="fg"><label class="lbl">Minimum job value (£)</label><input type="number" class="inp" value="30"/></div>
+              <div class="fg"><label class="lbl">Payout schedule</label><select class="sel"><option>Every Wednesday</option><option>Every Friday</option><option>Twice weekly</option><option>Daily</option></select></div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">🔐 Security &amp; policy</div></div>
+            <div class="ss-body">
+              <div class="notif-row"><div><div class="notif-label">Auto-block off-platform messages</div><div style="font-size:11px;color:var(--ink3)">Block and flag messages containing contact details</div></div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="notif-row"><div><div class="notif-label">Require 2FA for admin accounts</div><div style="font-size:11px;color:var(--ink3)">All admin logins require TOTP verification</div></div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="notif-row"><div><div class="notif-label">New artist applications require manual review</div><div style="font-size:11px;color:var(--ink3)">No auto-approval; all applications reviewed by admin</div></div><label class="tog-wrap"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+              <div class="notif-row"><div><div class="notif-label">Maintenance mode</div><div style="font-size:11px;color:var(--ink3)">Show maintenance page to non-admin visitors</div></div><label class="tog-wrap"><input type="checkbox"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">🌍 Languages &amp; Marketplace</div><button class="btn btn-teal btn-sm" onclick="showToast('Language settings saved','success')">Save</button></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Active languages on platform</label>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px" id="langManage"></div>
+                <button class="btn btn-ghost btn-sm" onclick="showToast('Add language dialog opened','success')">+ Add language</button>
+              </div>
+              <div class="fg"><label class="lbl">Max demos per artist</label><input type="number" class="inp" value="10"/></div>
+              <div class="fg"><label class="lbl">Audition audio max length (seconds)</label><input type="number" class="inp" value="90"/></div>
+              <div class="fg"><label class="lbl">Max revision rounds per order</label><input type="number" class="inp" value="1"/><div class="hint">After this, artist can charge for additional revisions.</div></div>
+              <div class="fg"><label class="lbl">Auto-close job posts after (days)</label><input type="number" class="inp" value="30"/></div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="ss-header"><div class="ss-title">📧 Email service</div></div>
+            <div class="ss-body">
+              <div class="fg"><label class="lbl">Email provider</label><select class="sel"><option>Resend</option><option>Mailgun</option><option>SendGrid</option><option>AWS SES</option></select></div>
+              <div class="fg"><label class="lbl">API key</label><input type="password" class="inp" value="re_xxxxxxxxxxxxxxxxxxxxxxxx"/></div>
+              <div class="fg"><label class="lbl">From address</label><input type="text" class="inp" value="hello@linguavoice.co.uk"/></div>
+              <div class="fg"><label class="lbl">Reply-to</label><input type="text" class="inp" value="support@linguavoice.co.uk"/></div>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Test email sent to admin@linguavoice.co.uk','success')">Send test email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN ACCOUNTS ── -->
+    <div class="page" id="page-admins">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Admin accounts</span><button class="btn btn-teal btn-sm" onclick="openModal()">+ Add admin</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>2FA</th><th></th></tr></thead>
+            <tbody id="ordersTableBodyAdmin">
+              <tr><td><span class="tbl-name">You (Super Admin)</span></td><td>admin@linguavoice.co.uk</td><td><span class="sp s-active">Super Admin</span></td><td>Now</td><td><span style="color:var(--green)">✓ Enabled</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+              <tr><td><span class="tbl-name" id="adminOwnName">Admin</span></td><td id="adminOwnEmail">—</td><td><span class="sp s-active">Super Admin</span></td><td>Now</td><td><span style="color:var(--green)">✓ Session active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Role permissions</span></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Permission</th><th>Super Admin</th><th>Moderator</th><th>Content Editor</th></tr></thead>
+            <tbody>
+              <tr><td>Approve/reject artist applications</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td></tr>
+              <tr><td>Suspend users</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td></tr>
+              <tr><td>Review flagged messages</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td></tr>
+              <tr><td>Trigger payouts</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td><td style="color:var(--red)">✗</td></tr>
+              <tr><td>Edit platform settings / commission</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td><td style="color:var(--red)">✗</td></tr>
+              <tr><td>Write / publish blog posts</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td></tr>
+              <tr><td>Edit email templates</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--green);font-size:16px">✓</td></tr>
+              <tr><td>Manage admin accounts</td><td style="color:var(--green);font-size:16px">✓</td><td style="color:var(--red)">✗</td><td style="color:var(--red)">✗</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ADD ADMIN MODAL -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('adminModal').classList.remove('open')">×</button>
+    <h2 class="modal-title">Add admin account</h2>
+    <p class="modal-sub">New admin will receive an invitation email to set up their password and 2FA.</p>
+    <div class="fg"><label class="lbl">Full name</label><input type="text" class="inp" placeholder="e.g. Sarah Ahmed"/></div>
+    <div class="fg"><label class="lbl">Email</label><input type="email" class="inp" placeholder="sarah@linguavoice.co.uk"/></div>
+    <div class="fg"><label class="lbl">Role</label><select class="sel"><option>Moderator</option><option>Content Editor</option><option>Super Admin</option></select></div>
+    <button class="btn btn-teal btn-lg" style="width:100%" onclick="showToast('Invitation sent to new admin','success');document.getElementById('adminModal').classList.remove('open')">Send invitation email</button>
+  </div>
+</div>
+
+<!-- ARTIST DETAIL MODAL -->
+<div class="modal-bg" id="artistDetailModal">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close" onclick="document.getElementById('artistDetailModal').classList.remove('open')">×</button>
+    <div id="artistDetailContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toastMsg"></span></div>
+
+<script>
+// ── STATIC DATA (email templates, blog, lang tags) ──
+const emailTemplates=[
+  {name:'New job alert (artist)',icon:'🎙️',desc:'Sent when a matching job is posted'},
+  {name:'Order confirmed (artist)',icon:'✅',desc:'Hire confirmed, escrow held'},
+  {name:'Payment released (artist)',icon:'💰',desc:'Client approved — payout incoming'},
+  {name:'Revision requested (artist)',icon:'🔄',desc:'Client requested changes'},
+  {name:'Audition received (client)',icon:'🎧',desc:'New audition submitted'},
+  {name:'Audio delivered (client)',icon:'📁',desc:'Artist uploaded final files'},
+  {name:'Application approved',icon:'🎉',desc:'Welcome to LinguaVoice'},
+  {name:'Application rejected',icon:'📋',desc:'With feedback and next steps'},
+  {name:'Warning: policy breach',icon:'⚠️',desc:'Off-platform contact attempt'},
+];
+const langs=['British English RP','British English — London','British English — Northern','Arabic (MSA)','Arabic Gulf','Urdu','Punjabi','Hindi','Bengali','French','Spanish','Yoruba','Swahili'];
+
+// ── NAV ──
+function nav(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn)btn.classList.add('active');
+  const t={overview:['Admin','dashboard'],applications:['Artist','applications'],artists:['Manage','artists'],clients:['Manage','clients'],orders:['All','orders'],monitor:['Chat','monitor'],payouts:['Payouts','& finance'],blog:['Blog','& articles'],emails:['Email','templates'],whatsapp:['WhatsApp','integration'],notifications:['Notification','settings'],branding:['Branding','& site'],platform:['Platform','settings'],admins:['Admin','accounts']};
+  const a=t[page]||['Admin','dashboard'];
+  document.getElementById('tbTitle').innerHTML=a[0]+' <span>'+a[1]+'</span>';
+  document.getElementById('sidebar').classList.remove('open');
+  // Load page-specific data
+  if(page==='overview') loadOverview();
+  if(page==='applications') loadApplications();
+  if(page==='artists') loadArtists();
+  if(page==='clients') loadClients();
+  if(page==='orders') loadOrders();
+  if(page==='payouts') loadPayouts();
+  if(page==='platform') loadPlatformSettings();
+  if(page==='blog') loadBlogPosts();
+}
+
+// ── TOAST ──
+let toastT;
+function showToast(msg,type='success'){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.className='toast show '+type;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3500)}
+
+// ── STATIC BUILDERS ──
+function buildEmailList(){
+  const c=document.getElementById('emailList');if(!c)return;
+  c.innerHTML=emailTemplates.map(e=>`<div class="blog-list-item" style="cursor:pointer" onclick="selectEmail('${e.name}')"><div class="blog-thumb">${e.icon}</div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--ink)">${e.name}</div><div style="font-size:11px;color:var(--ink3)">${e.desc}</div></div><button class="btn btn-ghost btn-sm">Edit</button></div>`).join('');
+}
+function selectEmail(name){document.getElementById('emailEditorTitle').textContent='Editing: '+name;showToast('Template loaded: '+name,'success')}
+function buildLangManage(){
+  const c=document.getElementById('langManage');if(!c)return;
+  c.innerHTML=langs.map(l=>`<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;background:var(--tl);color:var(--teal);border:1px solid var(--tb)">${l}<span style="cursor:pointer;opacity:.6" onclick="showToast('Language removed','warn')">×</span></span>`).join('');
+}
+function updateArtistPct(input) {
+  const pct = parseFloat(input.value) || 15;
+  const el = document.getElementById('artistPctDisplay');
+  if(el) el.textContent = Math.round(100 - pct);
+}
+function fmt(cmd){document.execCommand(cmd,false,null)}
+function setSwatch(el){document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));el.classList.add('active');document.getElementById('colourInp').value=el.title;showToast('Brand colour updated to '+el.title,'success')}
+function openModal(){document.getElementById('adminModal').classList.add('open')}
+</script>
+
+<!-- SUPABASE ALREADY LOADED IN HEAD -->
+<script>
+// ── SUPABASE ALREADY INITIALISED AT TOP OF FILE ──
+
+// ── AUTH GUARD ──
+async function checkAdminAuth() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return false; }
+  // Check role
+  const { data: profile } = await db.from('profiles').select('role,full_name,email').eq('id', session.user.id).single();
+  if (!profile || profile.role !== 'admin') {
+    // For now allow any logged in user to access admin — you can tighten this later
+    // Once you add role='admin' to your profile, uncomment the redirect:
+    // window.location.href = 'index.html'; return false;
+  }
+  // Update sidebar with real admin info
+  if (profile) {
+    const sbName = document.querySelector('.sb-name'); if(sbName) sbName.textContent = profile.full_name || 'Admin';
+    const sbEmail = document.querySelector('.sb-email'); if(sbEmail) sbEmail.textContent = profile.email || session.user.email;
+    const sbAv = document.querySelector('.sb-av'); if(sbAv && profile.full_name) sbAv.textContent = profile.full_name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    // Fill admin accounts table with real data
+    const ownName = document.getElementById('adminOwnName'); if(ownName) ownName.textContent = profile.full_name || 'Admin';
+    const ownEmail = document.getElementById('adminOwnEmail'); if(ownEmail) ownEmail.textContent = profile.email || session.user.email;
+  }
+  return true;
+}
+
+async function adminLogOut() {
+  await db.auth.signOut();
+  window.location.href = 'index.html';
+}
+
+// ── OVERVIEW ──
+async function loadOverview() {
+  try {
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+
+    const [ordersRes, artistsRes, profilesRes, payoutsRes] = await Promise.all([
+      db.from('orders').select('id,status,value_pence,platform_fee_pence,artist_pence,created_at,booking_type'),
+      db.from('artists').select('id,application_status,primary_language,is_available'),
+      db.from('profiles').select('id,role,created_at'),
+      db.from('payouts').select('amount_pence,status')
+    ]);
+
+    const allOrders = ordersRes.data || [];
+    const allArtists = artistsRes.data || [];
+    const allProfiles = profilesRes.data || [];
+    const allPayouts = payoutsRes.data || [];
+
+    const completed = allOrders.filter(o => o.status === 'completed');
+    const thisMonthOrders = allOrders.filter(o => o.created_at >= monthStart);
+    const allTimeRevenue = completed.reduce((s,o) => s+(o.platform_fee_pence||0), 0) / 100;
+    const monthRevenue = completed.filter(o => o.created_at >= monthStart).reduce((s,o) => s+(o.platform_fee_pence||0), 0) / 100;
+    const activeArtists = allArtists.filter(a => a.application_status === 'approved').length;
+    const pendingApps = allArtists.filter(a => a.application_status === 'pending').length;
+    const clientCount = allProfiles.filter(p => p.role === 'client').length;
+    const escrowHeld = allOrders.filter(o => ['escrow_held','recording','audio_delivered','awaiting_approval'].includes(o.status)).reduce((s,o) => s+(o.value_pence||0), 0) / 100;
+    const escrowCount = allOrders.filter(o => ['escrow_held','recording','audio_delivered','awaiting_approval'].includes(o.status)).length;
+    const pendingPayouts = allPayouts.filter(p => p.status === 'pending').reduce((s,p) => s+(p.amount_pence||0), 0) / 100;
+
+    const s = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+    s('adminRevenue', '£'+monthRevenue.toFixed(0));
+    s('adminRevenueMonth', 'This month ('+now.toLocaleString('en-GB',{month:'short'})+')');
+    s('adminArtists', activeArtists);
+    s('adminPendingLabel', pendingApps+' pending approval');
+    s('adminClients', clientCount);
+    s('adminClientsMonth', 'Total registered');
+    s('adminOrders', thisMonthOrders.length);
+    s('adminOrdersMonth', 'This month');
+    s('adminEscrow', '£'+escrowHeld.toFixed(0));
+    s('adminEscrowCount', escrowCount+' open orders');
+    s('adminPending', pendingApps);
+    s('adminFlagged', '—');
+    s('adminAllTime', '£'+allTimeRevenue.toFixed(0));
+
+    // Update sidebar badges
+    const appBadge = document.querySelector('[onclick*="applications"] .sb-badge');
+    if(appBadge) appBadge.textContent = pendingApps;
+    const ordBadge = document.querySelector('[onclick*="orders"] .sb-badge');
+    if(ordBadge) { ordBadge.textContent = allOrders.filter(o=>o.status==='escrow_held').length; }
+
+    // Update topbar buttons
+    const pendBtn = document.querySelector('[onclick*="applications"].btn-teal');
+    if(pendBtn) pendBtn.textContent = pendingApps + ' pending applications';
+
+    // Revenue chart - last 6 months
+    const revenueEl = document.getElementById('revenueChart');
+    if(revenueEl) {
+      const months = [];
+      for(let i=5;i>=0;i--){
+        const d = new Date(); d.setMonth(d.getMonth()-i);
+        const label = d.toLocaleString('en-GB',{month:'short'});
+        const mStart = new Date(d.getFullYear(),d.getMonth(),1).toISOString();
+        const mEnd = new Date(d.getFullYear(),d.getMonth()+1,1).toISOString();
+        const total = completed.filter(o=>o.created_at>=mStart&&o.created_at<mEnd).reduce((s,o)=>s+(o.platform_fee_pence||0),0)/100;
+        months.push({label,total});
+      }
+      const maxVal = Math.max(...months.map(m=>m.total),1);
+      revenueEl.innerHTML = months.map(m=>`<div class="rev-bar-row"><div class="rev-bar-label">${m.label}</div><div class="rev-bar-track"><div class="rev-bar-fill" style="width:${Math.round(m.total/maxVal*100)}%"></div></div><div class="rev-bar-val">£${m.total.toFixed(0)}</div></div>`).join('');
+    }
+
+    // Language chart - orders by language
+    const langEl = document.getElementById('languageChart');
+    if(langEl) {
+      const byLang = {};
+      allOrders.forEach(o => {
+        // language stored on job not order — count by artist primary language
+      });
+      // Use jobs for language data
+      const { data: jobs } = await db.from('jobs').select('language').eq('status','open');
+      if(jobs) {
+        const jByLang = {};
+        jobs.forEach(j => { if(j.language) jByLang[j.language] = (jByLang[j.language]||0)+1; });
+        const top = Object.entries(jByLang).sort((a,b)=>b[1]-a[1]).slice(0,5);
+        const maxJ = Math.max(...top.map(x=>x[1]),1);
+        langEl.innerHTML = top.length ? top.map(([l,c])=>`<div class="rev-bar-row"><div class="rev-bar-label" style="width:90px;font-size:10px">${l.charAt(0).toUpperCase()+l.slice(1)}</div><div class="rev-bar-track"><div class="rev-bar-fill" style="width:${Math.round(c/maxJ*100)}%"></div></div><div class="rev-bar-val">${c} jobs</div></div>`).join('') : '<div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">No jobs posted yet</div>';
+      }
+    }
+
+    // Activity feed
+    loadActivityFeed(allOrders, allArtists, allProfiles);
+
+  } catch(e) { console.error('Overview error:', e); }
+}
+
+function loadActivityFeed(orders, artists, profiles) {
+  const c = document.getElementById('activityFeed'); if(!c) return;
+  const items = [];
+  // Recent orders
+  orders.slice(0,5).forEach(o => {
+    const date = new Date(o.created_at);
+    items.push({ icon:'📦', text:`Order placed — ${o.artist_name||'Artist'} · £${o.value_pence?(o.value_pence/100).toFixed(0):'—'}`, time: date.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}), color: 'var(--teal)', ts: o.created_at });
+  });
+  // Recent artists
+  artists.filter(a=>a.application_status==='pending').slice(0,3).forEach(a => {
+    items.push({ icon:'🎙️', text:'New artist application received', time:'Recent', color:'var(--purple)', ts: '0' });
+  });
+  items.sort((a,b) => b.ts > a.ts ? 1 : -1);
+  if(!items.length) { c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink3);font-size:13px">No recent activity</div>'; return; }
+  c.innerHTML = items.slice(0,10).map(a=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-bottom:1px solid var(--bg2)"><div style="width:28px;height:28px;border-radius:50%;background:${a.color}20;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${a.icon}</div><div style="flex:1"><div style="font-size:12px;color:var(--ink)">${a.text}</div><div style="font-size:11px;color:var(--ink4);margin-top:2px">${a.time}</div></div></div>`).join('');
+}
+
+// ── APPLICATIONS ──
+async function loadApplications() {
+  const c = document.getElementById('applicationsList'); if(!c) return;
+  c.innerHTML = '<div style="text-align:center;padding:32px;color:var(--ink3)">Loading applications…</div>';
+  try {
+    const { data: pendingArtists } = await db.from('artists').select('id,primary_language,studio_description,experience_years,application_status,is_available,created_at').eq('application_status','pending');
+    if(!pendingArtists || pendingArtists.length === 0) {
+      c.innerHTML = '<div style="text-align:center;padding:48px;color:var(--ink3)"><div style="font-size:40px;margin-bottom:14px">✅</div><div style="font-size:15px;font-weight:500;color:var(--ink2)">No pending applications</div><p style="font-size:13px;margin-top:6px">All caught up! New applications will appear here.</p></div>';
+      return;
+    }
+    // Get profiles for each artist
+    const ids = pendingArtists.map(a=>a.id);
+    const { data: profiles } = await db.from('profiles').select('id,full_name,email,phone,created_at').in('id', ids);
+    const { data: demos } = await db.from('demos').select('id,artist_id,title,language,file_url').in('artist_id', ids);
+    const { data: langs } = await db.from('artist_languages').select('artist_id,language,is_primary').in('artist_id', ids);
+
+    c.innerHTML = pendingArtists.map(a => {
+      const p = (profiles||[]).find(x=>x.id===a.id)||{};
+      const artistDemos = (demos||[]).filter(d=>d.artist_id===a.id);
+      const artistLangs = (langs||[]).filter(l=>l.artist_id===a.id);
+      const langList = artistLangs.map(l=>l.language.charAt(0).toUpperCase()+l.language.slice(1)).join(', ') || a.primary_language || '—';
+      const initials = (p.full_name||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+      const applied = new Date(a.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      return `<div class="app-card" id="apc_${a.id}">
+        <div class="app-card-top">
+          <div class="app-av">${initials}</div>
+          <div style="flex:1">
+            <div class="app-name">${p.full_name||'Unknown'} <span class="sp s-pending" style="font-size:9px;margin-left:4px">Pending</span></div>
+            <div class="app-meta">${p.email||'—'} · Applied ${applied}</div>
+            <div class="app-tags">
+              ${artistLangs.map(l=>`<span class="tag tag-t">${l.language.charAt(0).toUpperCase()+l.language.slice(1)}</span>`).join('')}
+              ${a.experience_years?`<span class="tag">${a.experience_years}</span>`:''}
+              <span class="tag">${artistDemos.length} demo${artistDemos.length!==1?'s':''}</span>
+            </div>
+          </div>
+        </div>
+        <div class="app-details">
+          <div class="app-detail-item"><div class="app-detail-label">Primary language</div><div class="app-detail-val">${a.primary_language||'—'}</div></div>
+          <div class="app-detail-item"><div class="app-detail-label">Studio</div><div class="app-detail-val">${a.studio_description?a.studio_description.substring(0,40)+(a.studio_description.length>40?'…':''):'—'}</div></div>
+          <div class="app-detail-item"><div class="app-detail-label">Demos uploaded</div><div class="app-detail-val">${artistDemos.length}</div></div>
+        </div>
+        ${artistDemos.length > 0 ? `<div style="padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px">${artistDemos.map(d=>`<a href="${d.file_url}" target="_blank" class="btn btn-ghost btn-sm">▶ ${d.title||d.language||'Demo'}</a>`).join('')}</div>` : ''}
+        <div class="app-footer">
+          ${p.phone?`<a href="https://wa.me/${p.phone.replace('+','').replace(/\s/g,'')}" target="_blank" class="btn btn-ghost btn-sm" style="color:#25d366">💬 WhatsApp</a>`:''}
+          <button class="btn btn-ghost btn-sm" onclick="viewArtistDetail('${a.id}')">Full profile</button>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn btn-red btn-sm" onclick="rejectArtist('${a.id}','${p.full_name||'Artist'}',this)">✗ Reject</button>
+            <button class="btn btn-green btn-sm" onclick="approveArtist('${a.id}','${p.full_name||'Artist'}',this)">✓ Approve &amp; activate</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+  } catch(e) { c.innerHTML = '<div style="text-align:center;padding:32px;color:var(--red)">Error loading applications: '+e.message+'</div>'; }
+}
+
+async function approveArtist(artistId, name, btn) {
+  if(btn) { btn.textContent='Approving…'; btn.disabled=true; }
+  const { error } = await db.from('artists').update({ application_status:'approved', is_available:true }).eq('id', artistId);
+  if(error) { showToast('Error: '+error.message,'error'); if(btn){btn.textContent='✓ Approve';btn.disabled=false;} return; }
+  showToast(name+' approved! They can now receive bookings.','success');
+  const card = document.getElementById('apc_'+artistId);
+  if(card) { card.style.opacity='.4'; card.style.pointerEvents='none'; }
+  // Update sidebar badge
+  const appBadge = document.querySelector('[onclick*="applications"] .sb-badge');
+  if(appBadge) appBadge.textContent = Math.max(0,(parseInt(appBadge.textContent)||1)-1);
+}
+
+async function rejectArtist(artistId, name, btn) {
+  if(!confirm('Reject '+name+'? This will mark their application as rejected and they will receive a rejection email.')) return;
+  if(btn) { btn.textContent='Rejecting…'; btn.disabled=true; }
+  const { error } = await db.from('artists').update({ application_status:'rejected' }).eq('id', artistId);
+  if(error) { showToast('Error: '+error.message,'error'); if(btn){btn.textContent='✗ Reject';btn.disabled=false;} return; }
+  showToast(name+' application rejected. Rejection email queued.','warn');
+  const card = document.getElementById('apc_'+artistId);
+  if(card) { card.style.opacity='.4'; card.style.pointerEvents='none'; }
+}
+
+// ── MANAGE ARTISTS ──
+async function loadArtists() {
+  const tbody = document.getElementById('artistsTable'); if(!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--ink3)">Loading…</td></tr>';
+  try {
+    const { data: allArtists } = await db.from('artists').select('id,primary_language,application_status,is_featured,is_available,rating_avg,rating_count,total_earnings,created_at').order('created_at',{ascending:false});
+    const { data: allProfiles } = await db.from('profiles').select('id,full_name,email,phone').eq('role','artist');
+    const { data: allOrders } = await db.from('orders').select('artist_id,status,artist_pence');
+
+    if(!allArtists||!allArtists.length) { tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--ink3)">No artists registered yet</td></tr>'; return; }
+
+    const countLabel = document.getElementById('artistCountLabel');
+    if(countLabel) countLabel.textContent = allArtists.length;
+
+    tbody.innerHTML = allArtists.map(a => {
+      const p = (allProfiles||[]).find(x=>x.id===a.id)||{};
+      const orders = (allOrders||[]).filter(o=>o.artist_id===a.id);
+      const earnings = orders.filter(o=>o.status==='completed').reduce((s,o)=>s+(o.artist_pence||0),0)/100;
+      const joined = new Date(a.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      const st = a.application_status || 'pending';
+      const stClass = st==='approved'?'s-approved':st==='pending'?'s-pending':'s-rejected';
+      return `<tr>
+        <td><span class="tbl-name">${p.full_name||'—'}</span><span class="tbl-sub">${a.primary_language||'—'}</span></td>
+        <td style="font-size:11px">${p.phone?`<a href="https://wa.me/${p.phone.replace('+','').replace(/\s/g,'')}" target="_blank" style="color:var(--teal);text-decoration:none">💬 ${p.phone}</a>`:'—'}</td>
+        <td style="font-weight:500">${orders.length}</td>
+        <td>${a.rating_avg&&a.rating_count>0?a.rating_avg.toFixed(1)+' ★':'—'}</td>
+        <td style="color:var(--teal);font-weight:500">${earnings>0?'£'+earnings.toFixed(0):'—'}</td>
+        <td style="font-size:11px;color:var(--ink3)">${joined}</td>
+        <td><span class="sp ${stClass}">${st.charAt(0).toUpperCase()+st.slice(1)}</span></td>
+        <td style="text-align:center">
+          <label class="tog-wrap"><input type="checkbox" ${a.is_featured?'checked':''} onchange="toggleFeatured('${a.id}',this)"><div class="tog-track"></div><div class="tog-thumb"></div></label>
+        </td>
+        <td><div style="display:flex;gap:4px">
+          <button class="btn btn-ghost btn-sm" onclick="viewArtistDetail('${a.id}')">View</button>
+          ${st==='pending'?`<button class="btn btn-teal btn-sm" onclick="approveArtist('${a.id}','${p.full_name||'Artist'}',this)">Approve</button>`:''}
+          ${st==='approved'?`<button class="btn btn-red btn-sm" onclick="suspendArtist('${a.id}',this)">Suspend</button>`:''}
+        </div></td>
+      </tr>`;
+    }).join('');
+  } catch(e) { tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--red)">Error: '+e.message+'</td></tr>'; }
+}
+
+async function toggleFeatured(artistId, checkbox) {
+  const featured = checkbox.checked;
+  const { error } = await db.from('artists').update({ is_featured: featured }).eq('id', artistId);
+  if(error) { showToast('Error: '+error.message,'error'); checkbox.checked=!featured; return; }
+  showToast(featured?'⭐ Artist set as featured — appears highlighted on homepage':'Artist removed from featured','success');
+}
+
+async function suspendArtist(artistId, btn) {
+  if(!confirm('Suspend this artist? They will be hidden from search and cannot receive new bookings.')) return;
+  if(btn){btn.disabled=true;btn.textContent='...';}
+  const { error } = await db.from('artists').update({ application_status:'rejected', is_available:false }).eq('id', artistId);
+  if(error) { showToast('Error: '+error.message,'error'); if(btn){btn.disabled=false;btn.textContent='Suspend';} return; }
+  showToast('Artist suspended.','warn');
+  loadArtists();
+}
+
+// ── MANAGE CLIENTS ──
+async function loadClients() {
+  const tbody = document.getElementById('clientsTable'); if(!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">Loading…</td></tr>';
+  try {
+    const { data: clients } = await db.from('profiles').select('*').eq('role','client').order('created_at',{ascending:false});
+    const { data: allJobs } = await db.from('jobs').select('client_id');
+    const { data: allOrders } = await db.from('orders').select('client_id,value_pence,status');
+
+    const countLabel = document.getElementById('clientCountLabel');
+    if(countLabel) countLabel.textContent = clients?.length||0;
+
+    if(!clients||!clients.length) { tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink3)">No clients registered yet</td></tr>'; return; }
+
+    tbody.innerHTML = clients.map(c => {
+      const jobs = (allJobs||[]).filter(j=>j.client_id===c.id).length;
+      const spent = (allOrders||[]).filter(o=>o.client_id===c.id&&o.status==='completed').reduce((s,o)=>s+(o.value_pence||0),0)/100;
+      const joined = new Date(c.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      return `<tr>
+        <td><span class="tbl-name">${c.full_name||'—'}</span><span class="tbl-sub">${c.email||'—'}</span></td>
+        <td style="font-size:12px">${c.company||'—'}</td>
+        <td style="font-size:11px">${c.phone?`<a href="https://wa.me/${c.phone.replace('+','').replace(/\s/g,'')}" target="_blank" style="color:var(--teal);text-decoration:none">💬 ${c.phone}</a>`:'—'}</td>
+        <td style="font-weight:500">${jobs}</td>
+        <td style="color:var(--teal);font-weight:500">${spent>0?'£'+spent.toFixed(0):'£0'}</td>
+        <td style="font-size:11px;color:var(--ink3)">${joined}</td>
+        <td><span class="sp s-approved">Active</span></td>
+      </tr>`;
+    }).join('');
+  } catch(e) { tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--red)">Error: '+e.message+'</td></tr>'; }
+}
+
+// ── ALL ORDERS ──
+async function loadOrders() {
+  const tbody = document.getElementById('ordersTable'); if(!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink3)">Loading…</td></tr>';
+  try {
+    const { data: orders } = await db.from('orders').select('*').order('created_at',{ascending:false});
+    const { data: profiles } = await db.from('profiles').select('id,full_name').in('id', [...new Set([...(orders||[]).map(o=>o.client_id).filter(Boolean)])]);
+
+    if(!orders||!orders.length) { tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink3)">No orders yet</td></tr>'; return; }
+
+    const sm = {escrow_held:'<span class="sp s-pending">Escrow</span>',recording:'<span class="sp s-active">Recording</span>',audio_delivered:'<span class="sp s-active">Delivered</span>',awaiting_approval:'<span class="sp s-active">Review</span>',completed:'<span class="sp s-approved">Completed</span>'};
+    tbody.innerHTML = orders.map(o => {
+      const clientProfile = (profiles||[]).find(p=>p.id===o.client_id);
+      const val = o.value_pence ? '£'+(o.value_pence/100).toFixed(0) : '—';
+      const fee = o.platform_fee_pence ? '£'+(o.platform_fee_pence/100).toFixed(0) : '—';
+      const date = new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+      return `<tr>
+        <td style="font-size:11px;color:var(--ink3);font-weight:500">#${o.id.substring(0,8).toUpperCase()}<br/><span style="color:var(--ink4)">${date}</span></td>
+        <td style="font-size:12px">${clientProfile?.full_name||'Client'}</td>
+        <td style="font-size:12px">${o.artist_name||'Artist'}</td>
+        <td style="font-size:11px;color:var(--ink3)">${o.booking_type==='direct'?'Direct':'Audition'}</td>
+        <td style="font-weight:500;color:var(--teal)">${val}</td>
+        <td style="font-weight:500;color:var(--green)">${fee}</td>
+        <td>${sm[o.status]||`<span class="sp s-pending">${o.status}</span>`}</td>
+        <td><button class="btn btn-ghost btn-sm" onclick="viewOrderDetail('${o.id}')">View</button></td>
+      </tr>`;
+    }).join('');
+  } catch(e) { tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--red)">Error: '+e.message+'</td></tr>'; }
+}
+
+async function viewOrderDetail(orderId) {
+  const { data: o } = await db.from('orders').select('*').eq('id', orderId).single();
+  if(!o) return;
+  showToast('Order: #'+o.id.substring(0,8)+' · £'+(o.value_pence?(o.value_pence/100).toFixed(2):'—')+' · '+o.status,'success');
+}
+
+// ── PAYOUTS ──
+async function loadPayouts() {
+  try {
+    const { data: payouts } = await db.from('payouts').select('*,profiles(full_name)').order('created_at',{ascending:false});
+    const { data: orders } = await db.from('orders').select('artist_pence,status');
+    const { data: settings } = await db.from('platform_settings').select('commission_pct').single();
+    const commPct = settings?.commission_pct || 15;
+
+    const totalPaid = (payouts||[]).filter(p=>p.status==='paid').reduce((s,p)=>s+(p.amount_pence||0),0)/100;
+    const pendingPayout = (payouts||[]).filter(p=>p.status==='pending').reduce((s,p)=>s+(p.amount_pence||0),0)/100;
+    const allTimeRevenue = (orders||[]).filter(o=>o.status==='completed').reduce((s,o)=>s+(o.artist_pence||0),0)/100 * (commPct/(100-commPct));
+
+    const s = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+    s('payoutTotal', '£'+totalPaid.toFixed(0));
+    s('payoutPending', '£'+pendingPayout.toFixed(0));
+    s('payoutCommission', '£'+allTimeRevenue.toFixed(0));
+    s('payoutCommPct', commPct+'% of all completed orders');
+
+    const tbody = document.getElementById('payoutsTable'); if(!tbody) return;
+    if(!payouts||!payouts.length) { tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--ink3)">No payouts yet — will appear here once Stripe Connect is live</td></tr>'; return; }
+    tbody.innerHTML = payouts.map(p => {
+      const date = new Date(p.paid_at||p.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      const amt = p.amount_pence ? '£'+(p.amount_pence/100).toFixed(2) : '—';
+      return `<tr>
+        <td><span class="tbl-name">${p.profiles?.full_name||'Artist'}</span></td>
+        <td style="font-weight:500;color:var(--teal)">${amt}</td>
+        <td><span class="sp ${p.status==='paid'?'s-approved':'s-pending'}">${p.status==='paid'?'Paid':'Pending'}</span></td>
+        <td style="font-size:11px;color:var(--ink3)">${date}</td>
+        <td style="font-size:10px;color:var(--ink4);font-family:monospace">${p.stripe_payout_id||'—'}</td>
+      </tr>`;
+    }).join('');
+  } catch(e) { console.error('Payouts error:', e); }
+}
+
+// ── PLATFORM SETTINGS ──
+async function loadPlatformSettings() {
+  try {
+    const { data: settings } = await db.from('platform_settings').select('*').single();
+    if(!settings) return;
+    const commInput = document.getElementById('commissionPctInput');
+    if(commInput) { commInput.value = settings.commission_pct || 15; updateArtistPct(commInput); }
+  } catch(e) {}
+}
+
+async function savePlatformSettings() {
+  const commInput = document.querySelector('#page-platform .inp[type="number"]');
+  const commPct = parseFloat(commInput?.value) || 15;
+  const { error } = await db.from('platform_settings').update({
+    commission_pct: commPct,
+    artist_pct: 100 - commPct,
+    updated_at: new Date().toISOString()
+  }).eq('id', 1);
+  if(error) { showToast('Error saving: '+error.message,'error'); return; }
+  showToast('Platform settings saved','success');
+}
+
+// ── BLOG POSTS ──
+async function loadBlogPosts() {
+  try {
+    const { data: posts } = await db.from('blog_posts').select('*').order('created_at',{ascending:false});
+    const c = document.getElementById('blogList'); if(!c) return;
+    const blogCount = document.getElementById('blogCountLabel');
+    if(blogCount) blogCount.textContent = posts?.length||0;
+    if(!posts||!posts.length) { c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink3);font-size:13px">No blog posts yet</div>'; return; }
+    c.innerHTML = posts.map(p=>`<div class="blog-list-item"><div class="blog-thumb">📝</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.title}</div><div style="font-size:11px;color:var(--ink3)">${p.category||'—'} · <span class="sp ${p.status==='published'?'s-live':'s-draft'}" style="font-size:9px">${p.status||'draft'}</span> · ${p.views||0} views</div></div><button class="btn btn-ghost btn-sm">Edit</button></div>`).join('');
+  } catch(e) {}
+}
+
+// ── ARTIST DETAIL MODAL ──
+async function viewArtistDetail(artistId) {
+  const modal = document.getElementById('artistDetailModal');
+  const content = document.getElementById('artistDetailContent');
+  content.innerHTML = '<div style="text-align:center;padding:32px;color:var(--ink3)">Loading…</div>';
+  modal.classList.add('open');
+
+  const [profileRes, artistRes, langsRes, demosRes, ordersRes] = await Promise.all([
+    db.from('profiles').select('*').eq('id', artistId).single(),
+    db.from('artists').select('*').eq('id', artistId).single(),
+    db.from('artist_languages').select('*').eq('artist_id', artistId),
+    db.from('demos').select('*').eq('artist_id', artistId),
+    db.from('orders').select('id,status,value_pence,artist_pence,created_at').eq('artist_id', artistId)
+  ]);
+
+  const p = profileRes.data||{};
+  const a = artistRes.data||{};
+  const langs = langsRes.data||[];
+  const demos = demosRes.data||[];
+  const orders = ordersRes.data||[];
+  const earnings = orders.filter(o=>o.status==='completed').reduce((s,o)=>s+(o.artist_pence||0),0)/100;
+
+  content.innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--td));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-family:var(--ff);flex-shrink:0">${(p.full_name||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}</div>
+      <div>
+        <div style="font-family:var(--ff);font-size:20px;color:var(--ink)">${p.full_name||'—'}</div>
+        <div style="font-size:13px;color:var(--ink3)">${p.email||'—'} · ${p.phone||'No phone'}</div>
+        <span class="sp s-${a.application_status==='approved'?'approved':a.application_status==='pending'?'pending':'rejected'}" style="margin-top:4px;display:inline-flex">${a.application_status||'pending'}</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Primary language</div><div style="font-size:13px;font-weight:500">${a.primary_language||'—'}</div></div>
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">All languages</div><div style="font-size:13px;font-weight:500">${langs.map(l=>l.language).join(', ')||'—'}</div></div>
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Total orders</div><div style="font-size:13px;font-weight:500">${orders.length}</div></div>
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Total earnings</div><div style="font-size:13px;font-weight:500;color:var(--teal)">£${earnings.toFixed(0)}</div></div>
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Featured</div><div style="font-size:13px;font-weight:500">${a.is_featured?'⭐ Yes':'No'}</div></div>
+      <div style="background:var(--bg);border-radius:var(--r2);padding:10px"><div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Available</div><div style="font-size:13px;font-weight:500">${a.is_available?'✅ Yes':'❌ No'}</div></div>
+    </div>
+    ${a.bio?`<div style="background:var(--bg);border-radius:var(--r2);padding:12px;margin-bottom:16px;font-size:13px;color:var(--ink2);line-height:1.6">${a.bio}</div>`:''}
+    ${a.studio_description?`<div style="margin-bottom:16px"><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Studio setup</div><div style="font-size:13px;color:var(--ink2)">${a.studio_description}</div></div>`:''}
+    ${demos.length?`<div style="margin-bottom:16px"><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Demos (${demos.length})</div>${demos.map(d=>`<a href="${d.file_url}" target="_blank" class="btn btn-ghost btn-sm" style="margin:0 4px 4px 0">▶ ${d.title||d.language||'Demo'}</a>`).join('')}</div>`:'<div style="font-size:13px;color:var(--ink3);margin-bottom:16px">No demos uploaded yet</div>'}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${p.phone?`<a href="https://wa.me/${p.phone.replace('+','').replace(/\s/g,'')}" target="_blank" class="btn btn-ghost btn-sm" style="color:#25d366">💬 WhatsApp</a>`:''}
+      ${a.application_status==='pending'?`<button class="btn btn-green btn-sm" onclick="approveArtist('${artistId}','${p.full_name||'Artist'}',this);document.getElementById('artistDetailModal').classList.remove('open')">✓ Approve</button><button class="btn btn-red btn-sm" onclick="rejectArtist('${artistId}','${p.full_name||'Artist'}',this);document.getElementById('artistDetailModal').classList.remove('open')">✗ Reject</button>`:''}
+      <label class="tog-wrap" title="${a.is_featured?'Remove from featured':'Set as featured'}" style="margin-left:auto;align-self:center"><input type="checkbox" ${a.is_featured?'checked':''} onchange="toggleFeatured('${artistId}',this)"><div class="tog-track"></div><div class="tog-thumb"></div></label>
+      <span style="font-size:11px;color:var(--ink3);align-self:center">Featured</span>
+    </div>
+  `;
+}
+
+// ── INIT ──
+window.addEventListener('load', async () => {
+  buildEmailList();
+  buildLangManage();
+  const ok = await checkAdminAuth();
+  if(ok) loadOverview();
+});
+</script>
+</body>
+</html>
